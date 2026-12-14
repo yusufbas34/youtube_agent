@@ -230,9 +230,12 @@ def _produce_tarih(chat_id: str, topic: str = None):
     threading.Thread(target=run, daemon=True).start()
 
 
-def _produce_tarih_long(chat_id: str, topic: str = None):
+def _produce_tarih_long(chat_id: str, topic: str = None, manual_content_path: str = None):
     """10 dakikalık, 16:9 uzun format video üretir (haftada 1-2 kez önerilir —
-    her segment için TTS + render gerektiğinden kısa formattan çok daha uzun sürer)."""
+    her segment için TTS + render gerektiğinden kısa formattan çok daha uzun sürer).
+    manual_content_path verilirse AI senaryo üretimi tamamen atlanır, o JSON dosyasındaki
+    elle yazılmış içerik doğrudan render+yükleme adımlarına verilir (AI sağlayıcılarından
+    bağımsız örnek/test videosu üretmek için)."""
     if _running.get("tarih_long"):
         send("⚠️ Zaten bir uzun format üretim çalışıyor, bekleyin.", chat_id)
         return
@@ -247,8 +250,13 @@ def _produce_tarih_long(chat_id: str, topic: str = None):
             from channel_config import TARIH_CHANNEL_ID, CHANNELS
             import json as _json
 
-            send("🤖 Uzun senaryo üretiliyor (Wikipedia doğrulamalı)...", chat_id)
-            content = generate_history_content_long(topic=topic)
+            if manual_content_path:
+                send("📄 Elle yazılmış senaryo kullanılıyor (AI atlanıyor)...", chat_id)
+                with open(manual_content_path, "r", encoding="utf-8") as f:
+                    content = _json.load(f)
+            else:
+                send("🤖 Uzun senaryo üretiliyor (Wikipedia doğrulamalı)...", chat_id)
+                content = generate_history_content_long(topic=topic)
             send(f"📝 Konu: <b>{content['title'][:70]}</b> ({len(content.get('segments',[]))} segment)", chat_id)
             send("🎥 Türkçe video render ediliyor (~20-40 dk, çok daha uzun sürer)...", chat_id)
 
@@ -274,6 +282,9 @@ def _produce_tarih_long(chat_id: str, topic: str = None):
             _save_history("tarih", video_path, result, cp["title"])
             send(f"✅ <b>Tarih (uzun format)</b> yüklendi!\n🏛 {cp['title'][:80]}\n🔗 {result['url']}", chat_id)
 
+            if manual_content_path:
+                send("ℹ️ Elle yazılmış içerikte İngilizce çeviri atlandı (sadece Tarih kanalı için örnek).", chat_id)
+                return
             send("🇬🇧 Notes of History için İngilizce üretiliyor (uzun format)...", chat_id)
             try:
                 from english_history_content_generator import generate_english_history_content
@@ -377,6 +388,7 @@ def cmd_yardim(chat_id: str):
         "/tarih &lt;konu&gt; — Belirli konuda tarih videosu\n"
         "/uzuntarih — 10dk'lık uzun format (16:9) video üret + yükle (haftada 1-2 kez önerilir)\n"
         "/uzuntarih &lt;konu&gt; — Belirli konuda uzun format video\n"
+        "/uzunornek — Elle yazılmış örnek senaryoyla (Pompeii) AI'ya hiç dokunmadan uzun video üret + sadece Tarih kanalına yükle\n"
         "/durum — Kanal durumları\n"
         "/iptal — Çalışan işlemi durdur\n"
         "/yardim — Bu mesaj",
@@ -426,6 +438,8 @@ def handle_update(update: dict):
             cmd_tarih(chat_id)
     elif command == "/uzuntarih":
         _produce_tarih_long(chat_id, topic=args or None)
+    elif command == "/uzunornek":
+        _produce_tarih_long(chat_id, manual_content_path="sample_content/pompeii_long_tr.json")
     elif command == "/durum":
         cmd_durum(chat_id)
     elif command == "/iptal":
