@@ -1,9 +1,10 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {flicker, lerpColor, mulberry32, OUTLINE} from '../helpers';
+import {flicker, lerpColor, mulberry32, OUTLINE, creepTransform} from '../helpers';
 import {Flag} from '../components/Flag';
 import {Bird} from '../components/Bird';
-import {Character} from '../components/Character';
+import {CharacterToon} from '../components/CharacterToon';
+import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -35,20 +36,26 @@ export const CastleSceneWide: React.FC<{accent: [number, number, number]; seed: 
 					<stop offset="0%" stopColor={moon} stopOpacity="0.55" />
 					<stop offset="100%" stopColor={moon} stopOpacity="0" />
 				</radialGradient>
+				<ToonFilterDefs />
 			</defs>
+			<g transform={creepTransform(frame, W / 2, H / 2)}>
 			<rect width={W} height={H * 0.68} fill="url(#skyW)" />
+			<PaintOverlay x={0} y={0} w={W} h={H * 0.68} />
 			<rect y={H * 0.58} width={W} height={H * 0.42} fill="#0a0609" />
 			<circle cx={W * 0.18} cy={H * 0.26} r={280} fill="url(#moonGlowW)" />
 			<circle cx={W * 0.18} cy={H * 0.26} r={80} fill={moon} />
-			{stars.map((s, i) => (
-				<circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#e8eaff" opacity={flicker(frame, s.phase, 0.6, 0.4)} />
-			))}
+			<g filter="url(#dofBlur)">
+				{stars.map((s, i) => (
+					<circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#e8eaff" opacity={flicker(frame, s.phase, 0.6, 0.4)} />
+				))}
+			</g>
 			{towers.map(([cx, w, h], i) => {
 				const x = W * cx; const tw = W * w; const th = H * h;
 				const windowRows = [];
 				for (let wy = baseY - th + 25; wy < baseY + 20; wy += 45) windowRows.push(wy);
+				const far = i <= 1 || i >= 4; // en uçtaki kuleler bulanık, kapıya yakın olanlar keskin
 				return (
-					<g key={i}>
+					<g key={i} filter={far ? 'url(#dofBlurSoft)' : undefined}>
 						<rect x={x - tw / 2} y={baseY - th} width={tw} height={th + 40} fill="#08050c" stroke={OUTLINE} strokeWidth={7} />
 						<polygon points={`${x - tw / 2 - 10},${baseY - th} ${x + tw / 2 + 10},${baseY - th} ${x},${baseY - th - th * 0.4}`} fill="#08050c" stroke={OUTLINE} strokeWidth={6} />
 						{windowRows.map((wy, j) => ((i + j) % 2 === 0) && (
@@ -58,13 +65,17 @@ export const CastleSceneWide: React.FC<{accent: [number, number, number]; seed: 
 				);
 			})}
 			<Flag x={W * 0.45} topY={baseY - H * towers[2][2] - H * towers[2][2] * 0.4 - 60} height={55} color={lerpColor(accent, [255, 255, 255], 0.2)} />
-			{[0, 1, 2, 3, 4].map((i) => (
-				<Bird key={i} startX={-200 + i * 420} y={H * (0.14 + 0.035 * i)} scale={10} color="#14101a" speed={1 + i * 0.12} />
-			))}
+			<g filter="url(#dofBlurSoft)">
+				{[0, 1, 2, 3, 4].map((i) => (
+					<Bird key={i} startX={-200 + i * 420} y={H * (0.14 + 0.035 * i)} scale={10} color="#14101a" speed={1 + i * 0.12} />
+				))}
+			</g>
 			<rect y={baseY + 20} width={W} height={H - baseY - 20} fill="#08050c" />
+			<PaintOverlay x={0} y={baseY + 20} w={W} h={H - baseY - 20} />
 			{[0, 1, 2, 3].map((i) => (
-				<Character key={i} x={W * towers[2][0] - 100 + i * 65} baseY={baseY + 30} height={90 - i * 5} cloth={cloths[i % cloths.length]} phase={i * 1.3} walking />
+				<CharacterToon key={i} x={W * towers[2][0] - 100 + i * 65} baseY={baseY + 30} height={95 - i * 5} cloth={cloths[i % cloths.length]} phase={i * 1.3} walking mood="happy" />
 			))}
+			</g>
 		</svg>
 	);
 };

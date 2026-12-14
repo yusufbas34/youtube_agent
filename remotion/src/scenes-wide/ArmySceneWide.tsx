@@ -1,8 +1,9 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {lerpColor, mulberry32, flicker} from '../helpers';
+import {lerpColor, mulberry32, flicker, creepTransform} from '../helpers';
 import {Flag} from '../components/Flag';
-import {Character} from '../components/Character';
+import {CharacterToon} from '../components/CharacterToon';
+import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -33,18 +34,27 @@ export const ArmySceneWide: React.FC<{accent: [number, number, number]; seed: nu
 					<stop offset="0%" stopColor={lerpColor(accent, [255, 210, 140], 0.4)} stopOpacity="0.5" />
 					<stop offset="100%" stopColor={lerpColor(accent, [255, 210, 140], 0.4)} stopOpacity="0" />
 				</radialGradient>
+				<ToonFilterDefs />
 			</defs>
+			<g transform={creepTransform(frame, W / 2, H / 2)}>
 			<rect width={W} height={H * 0.5} fill="url(#armySkyW)" />
+			<PaintOverlay x={0} y={0} w={W} h={H * 0.5} />
 			<rect y={H * 0.45} width={W} height={H * 0.55} fill="#0a0606" />
 			<circle cx={W * 0.82} cy={H * 0.14} r={300} fill="url(#armyGlowW)" />
-			{dust.map((d, i) => (
-				<ellipse key={i} cx={d.x + Math.sin(frame * 0.05 + i) * 20} cy={d.y} rx={d.r} ry={d.r * 0.28} fill="#a08060" opacity={flicker(frame, d.phase, 0.12, 0.08)} />
-			))}
+			<g filter="url(#dofBlurSoft)">
+				{dust.map((d, i) => (
+					<ellipse key={i} cx={d.x + Math.sin(frame * 0.05 + i) * 20} cy={d.y} rx={d.r} ry={d.r * 0.28} fill="#a08060" opacity={flicker(frame, d.phase, 0.12, 0.08)} />
+				))}
+			</g>
 			{soldiers.map((s, i) => (
-				<Character key={i} x={s.x} baseY={baseY} height={170 * s.scale} cloth={s.cloth} phase={s.phase} withSpear walking />
+				<g key={i} filter={s.scale < 0.85 ? 'url(#dofBlurSoft)' : undefined}>
+					<CharacterToon x={s.x} baseY={baseY} height={170 * s.scale} cloth={s.cloth} phase={s.phase} withSpear walking mood="determined" />
+				</g>
 			))}
 			<Flag x={soldiers[Math.floor(n / 2)].x + 20} topY={baseY - 270} height={55} color={lerpColor(accent, [255, 230, 200], 0.3)} />
 			<rect y={baseY + 14} width={W} height={H - baseY - 14} fill="#060404" />
+			<PaintOverlay x={0} y={baseY + 14} w={W} h={H - baseY - 14} />
+			</g>
 		</svg>
 	);
 };

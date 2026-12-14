@@ -1,6 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {lerpColor, mulberry32} from '../helpers';
+import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -31,8 +32,10 @@ export const AbstractSceneWide: React.FC<{accent: [number, number, number]; seed
 					<stop offset="0%" stopColor={`rgb(${bg1.join(',')})`} />
 					<stop offset="100%" stopColor={`rgb(${bg2.join(',')})`} />
 				</linearGradient>
+				<ToonFilterDefs />
 			</defs>
 			<rect width={W} height={H} fill="url(#abstractBgW)" />
+			<PaintOverlay x={0} y={0} w={W} h={H} />
 			{rings.map((r, i) => (
 				<circle key={i} cx={cx} cy={cy} r={r} fill={lerpColor(bg2, accent, (1 - r / 520) * 0.55)} />
 			))}
