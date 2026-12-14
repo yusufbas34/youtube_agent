@@ -8,6 +8,15 @@ from pathlib import Path
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+SAMPLE_CONTENTS = {
+    "pompeii":   "sample_content/pompeii_long_tr.json",
+    "istanbul":  "sample_content/istanbul_fetih_tr.json",
+    "truva":     "sample_content/truva_savasi_tr.json",
+    "iskender":  "sample_content/iskender_tr.json",
+    "piramit":   "sample_content/piramitler_tr.json",
+}
+
+
 def get_bot_token():
     return os.environ.get("TELEGRAM_BOT_TOKEN", "")
 
@@ -388,7 +397,8 @@ def cmd_yardim(chat_id: str):
         "/tarih &lt;konu&gt; — Belirli konuda tarih videosu\n"
         "/uzuntarih — 10dk'lık uzun format (16:9) video üret + yükle (haftada 1-2 kez önerilir)\n"
         "/uzuntarih &lt;konu&gt; — Belirli konuda uzun format video\n"
-        "/uzunornek — Elle yazılmış örnek senaryoyla (Pompeii) AI'ya hiç dokunmadan uzun video üret + sadece Tarih kanalına yükle\n"
+        "/uzunornek &lt;isim&gt; — Elle yazılmış hazır senaryoyla AI'ya hiç dokunmadan uzun video üret + sadece Tarih kanalına yükle. "
+        "İsim: pompeii, istanbul, truva, iskender, piramit (boş bırakılırsa pompeii)\n"
         "/durum — Kanal durumları\n"
         "/iptal — Çalışan işlemi durdur\n"
         "/yardim — Bu mesaj",
@@ -439,7 +449,13 @@ def handle_update(update: dict):
     elif command == "/uzuntarih":
         _produce_tarih_long(chat_id, topic=args or None)
     elif command == "/uzunornek":
-        _produce_tarih_long(chat_id, manual_content_path="sample_content/pompeii_long_tr.json")
+        key = (args or "pompeii").strip().lower()
+        path = SAMPLE_CONTENTS.get(key)
+        if not path:
+            opts = ", ".join(SAMPLE_CONTENTS.keys())
+            send(f"❌ Geçersiz örnek: '{key}'. Kullanılabilir: {opts}", chat_id)
+        else:
+            _produce_tarih_long(chat_id, manual_content_path=path)
     elif command == "/durum":
         cmd_durum(chat_id)
     elif command == "/iptal":

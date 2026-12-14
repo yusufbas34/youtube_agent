@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {lerpColor, flicker, creepTransform} from '../helpers';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -54,6 +54,7 @@ export const CrownSceneWide: React.FC<{accent: [number, number, number]; seed: n
 				</g>
 			))}
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };

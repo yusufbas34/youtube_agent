@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import {lerpColor, mulberry32, flicker, creepTransform} from '../helpers';
 import {Flag} from '../components/Flag';
 import {CharacterToon} from '../components/CharacterToon';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -55,6 +55,7 @@ export const ArmySceneWide: React.FC<{accent: [number, number, number]; seed: nu
 			<rect y={baseY + 14} width={W} height={H - baseY - 14} fill="#060404" />
 			<PaintOverlay x={0} y={baseY + 14} w={W} h={H - baseY - 14} />
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };

@@ -6,10 +6,11 @@ tamamen ayrı bir modül, aynı görsel dil (kalın ana hat, yüzsüz karakterle
 atmosfer katmanları) ama geniş ekran için yeniden kurgulanmış sahneler.
 """
 import random
-from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 W, H = 1920, 1080
-OUTLINE = (18, 15, 14)
+OUTLINE = (11, 10, 12)  # yumurta-stili: mürekkep çizgileri #0b0a0c, saf siyah değil
 HEAD_SKIN = (240, 222, 196)
 
 
@@ -51,8 +52,41 @@ def _add_vignette(img):
     vd = ImageDraw.Draw(vign)
     vd.ellipse([-W * 0.15, -H * 0.4, W * 1.15, H * 1.4], fill=255)
     vign = vign.filter(ImageFilter.GaussianBlur(260))
-    dark = Image.new("RGB", (W, H), (0, 0, 0))
+    # yumurta-stili kuralı: saf siyah yok, en koyu ton lacivert/mor
+    dark = Image.new("RGB", (W, H), (11, 10, 20))
     return Image.composite(img, dark, vign)
+
+
+def _cinematic_grade(img: Image.Image) -> Image.Image:
+    """yumurta-stili ölçümlerine yakınlaştırma: kontrast (p95-p5 medyan ~0,62,
+    aralık 0,57-0,81), sıcak ışık/soğuk gölge split-tone, saf siyah yok
+    (taban lacivert/mor). Şablonların doğal parlaklık aralığı birbirinden çok
+    farklı olduğu için sabit bir çarpan yerine, her sahnenin kendi p5/p95
+    parlaklığını ölçüp hedef aralığa geren bir perde-germe (percentile
+    stretch) kullanılıyor — böylece her şablon tutarlı bir kontrasta ulaşıyor."""
+    arr = np.asarray(img).astype(np.float32) / 255.0
+    lum = arr.mean(axis=2)
+    p5_in, p95_in = np.percentile(lum, 5), np.percentile(lum, 95)
+    target_low, target_high = 0.07, 0.80
+    scale = (target_high - target_low) / max(1e-4, (p95_in - p5_in))
+    arr = (arr - p5_in) * scale + target_low
+    arr = np.clip(arr, 0.0, 1.0)
+
+    lum2 = arr.mean(axis=2, keepdims=True)
+    cool = np.array([0.08, 0.05, 0.18], dtype=np.float32)
+    warm = np.array([1.0, 0.78, 0.45], dtype=np.float32)
+    shadow_w = np.clip((0.5 - lum2) * 1.3, 0.0, 0.32)
+    highlight_w = np.clip((lum2 - 0.55) * 0.9, 0.0, 0.16)
+    arr = arr * (1 - shadow_w) + cool * shadow_w
+    arr = arr * (1 - highlight_w) + warm * highlight_w
+
+    floor = np.array([0.045, 0.040, 0.075], dtype=np.float32)
+    arr = np.clip(arr, 0.0, 1.0)
+    arr = floor + arr * (1 - floor)
+    arr = np.clip(arr, 0.0, 1.0)
+
+    out = Image.fromarray((arr * 255).astype(np.uint8), "RGB")
+    return ImageEnhance.Color(out).enhance(1.12)
 
 
 def _soft_layer(draw_fn, blur=40):
@@ -456,6 +490,7 @@ def generate_illustration_wide(visual_desc: str, accent_hex: str, seg_idx: int =
     key = pick_template(visual_desc, seg_idx)
     rnd = random.Random(hash((visual_desc or "", seg_idx, "wide")) & 0xFFFFFFFF)
     img = TEMPLATES[key](accent, rnd)
+    img = _cinematic_grade(img)
     img = _add_vignette(img)
     img = _add_grain(img)
     return img

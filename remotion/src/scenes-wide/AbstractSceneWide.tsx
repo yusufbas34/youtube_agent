@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {lerpColor, mulberry32} from '../helpers';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -45,6 +45,7 @@ export const AbstractSceneWide: React.FC<{accent: [number, number, number]; seed
 			{particles.map((p, i) => (
 				<circle key={i} cx={p.x} cy={p.y + Math.sin(frame * 0.04 + p.phase) * 10} r={p.r} fill={lerpColor(accent, [255, 255, 255], 0.6)} />
 			))}
+			<CinematicGrade w={W} h={H} />
 		</svg>
 	);
 };

@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {lerpColor, flicker, mulberry32, creepTransform} from '../helpers';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -47,6 +47,7 @@ export const ScrollSceneWide: React.FC<{accent: [number, number, number]; seed: 
 			))}
 			<polygon points={`${candleX - 5},${candleY - 22} ${candleX + 5},${candleY - 22} ${candleX},${candleY - 22 - 24 * flameScale}`} fill="#ffc85a" />
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };
