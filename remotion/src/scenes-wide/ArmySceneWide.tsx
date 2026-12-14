@@ -1,0 +1,50 @@
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {lerpColor, mulberry32, flicker} from '../helpers';
+import {Flag} from '../components/Flag';
+import {Character} from '../components/Character';
+
+const W = 1920;
+const H = 1080;
+
+export const ArmySceneWide: React.FC<{accent: [number, number, number]; seed: number}> = ({accent, seed}) => {
+	const frame = useCurrentFrame();
+	const rnd = mulberry32(seed);
+	const baseY = H * 0.72;
+	const cloths = ['#822523', '#3c4664', '#78643c', '#505a46', '#643c5a'];
+	const n = 30;
+	const soldiers = Array.from({length: n}, (_, i) => ({
+		x: (W * (i / (n - 1))) + (rnd() - 0.5) * 20,
+		scale: 0.75 + rnd() * 0.3,
+		cloth: cloths[i % cloths.length],
+		phase: rnd() * 10,
+	}));
+	const dust = Array.from({length: 14}, () => ({x: rnd() * W, y: baseY - rnd() * 60, r: 70 + rnd() * 90, phase: rnd() * 10}));
+
+	return (
+		<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+			<defs>
+				<linearGradient id="armySkyW" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0%" stopColor="#1e0e0a" />
+					<stop offset="45%" stopColor="#5a2d14" />
+					<stop offset="100%" stopColor="#0a0606" />
+				</linearGradient>
+				<radialGradient id="armyGlowW">
+					<stop offset="0%" stopColor={lerpColor(accent, [255, 210, 140], 0.4)} stopOpacity="0.5" />
+					<stop offset="100%" stopColor={lerpColor(accent, [255, 210, 140], 0.4)} stopOpacity="0" />
+				</radialGradient>
+			</defs>
+			<rect width={W} height={H * 0.5} fill="url(#armySkyW)" />
+			<rect y={H * 0.45} width={W} height={H * 0.55} fill="#0a0606" />
+			<circle cx={W * 0.82} cy={H * 0.14} r={300} fill="url(#armyGlowW)" />
+			{dust.map((d, i) => (
+				<ellipse key={i} cx={d.x + Math.sin(frame * 0.05 + i) * 20} cy={d.y} rx={d.r} ry={d.r * 0.28} fill="#a08060" opacity={flicker(frame, d.phase, 0.12, 0.08)} />
+			))}
+			{soldiers.map((s, i) => (
+				<Character key={i} x={s.x} baseY={baseY} height={170 * s.scale} cloth={s.cloth} phase={s.phase} withSpear walking />
+			))}
+			<Flag x={soldiers[Math.floor(n / 2)].x + 20} topY={baseY - 270} height={55} color={lerpColor(accent, [255, 230, 200], 0.3)} />
+			<rect y={baseY + 14} width={W} height={H - baseY - 14} fill="#060404" />
+		</svg>
+	);
+};

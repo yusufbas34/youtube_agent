@@ -905,6 +905,58 @@ def run_nightly_production(slot_hour=None):
         _thr.Thread(target=fn, daemon=True).start()
 
 
+def run_weekly_long_production():
+    """Haftada 1-2 kez: 10 dakikalık uzun format (16:9) video üretir ve yükler.
+    Günlük Shorts üretimine (run_nightly_production) dokunmaz, ayrı bir hat."""
+    import threading as _thr
+    send_telegram("Haftalık uzun format (10dk) üretim başladı")
+
+    def produce():
+        try:
+            from history_content_generator import generate_history_content_long
+            from history_video_generator_long import create_long_history_video
+            from uploader import run_upload
+            from channel_config import TARIH_CHANNEL_ID, CHANNELS
+
+            content = generate_history_content_long()
+            ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+            out = "output/tarih/tarih_long_%s.mp4" % ts
+            Path("output/tarih").mkdir(parents=True, exist_ok=True)
+            create_long_history_video(content, out, channel="tarih")
+            meta = load_json(out.replace(".mp4", ".json"), {})
+            cp = {"title": meta.get("title", content["title"])[:90],
+                  "description": meta.get("description", ""),
+                  "tags": meta.get("tags", []), "hashtags": meta.get("hashtags", [])}
+            result = run_upload(cp, out, scheduled_time=None, channel_id=TARIH_CHANNEL_ID, channel="tarih")
+            add_to_history("tarih", out, result.get("video_id", ""), result["url"], cp["title"])
+            send_telegram("Uzun format (Tarih) yuklendi -> %s" % result["url"])
+
+            try:
+                from english_history_content_generator import generate_english_history_content
+                en = generate_english_history_content(turkish_content=content, long=True)
+                if en:
+                    ts2 = datetime.now().strftime("%Y%m%d_%H%M%S") + "_en"
+                    out2 = "output/notesofhistory/notes_long_%s.mp4" % ts2
+                    Path("output/notesofhistory").mkdir(parents=True, exist_ok=True)
+                    create_long_history_video(en, out2, channel="notesofhistory")
+                    meta2 = load_json(out2.replace(".mp4", ".json"), {})
+                    ch_id2 = CHANNELS.get("notesofhistory", {}).get("channel_id", "")
+                    if os.path.exists("token_notesofhistory.json") and ch_id2:
+                        cp2 = {"title": meta2.get("title", en["title"])[:90],
+                               "description": meta2.get("description", ""),
+                               "tags": meta2.get("tags", []), "hashtags": meta2.get("hashtags", [])}
+                        r2 = run_upload(cp2, out2, scheduled_time=None, channel_id=ch_id2, channel="notesofhistory")
+                        add_to_history("notesofhistory", out2, r2.get("video_id", ""), r2["url"], cp2["title"])
+                        send_telegram("Uzun format (Notes) yuklendi -> %s" % r2["url"])
+            except Exception as ne:
+                send_telegram("Uzun format Notes hatasi: %s" % str(ne)[:150])
+        except Exception as e:
+            send_telegram("Haftalik uzun format hatasi: %s" % str(e)[:150])
+            import traceback; traceback.print_exc()
+
+    _thr.Thread(target=produce, daemon=True).start()
+
+
 if __name__ == "__main__":
     for d in ["output/tarih", "output/notesofhistory", "data", "music_cache"]:
         Path(d).mkdir(parents=True, exist_ok=True)
@@ -943,8 +995,12 @@ if __name__ == "__main__":
         night_scheduler.add_job(lambda: run_nightly_production(21), "cron", hour=21, minute=0,  id="night_21")
         night_scheduler.add_job(lambda: run_nightly_production(22), "cron", hour=22, minute=0,  id="night_22")
         night_scheduler.add_job(lambda: run_nightly_production(23), "cron", hour=23, minute=0,  id="night_23")
+        # Haftada 2 kez (Pazartesi, Perşembe 20:00): 10dk'lık uzun format video.
+        # Günlük Shorts üretimine dokunmaz, ayrı ve daha az sıklıkta çalışır.
+        night_scheduler.add_job(run_weekly_long_production, "cron", day_of_week="mon,thu", hour=20, minute=0, id="weekly_long")
         night_scheduler.start()
         print("  🌙 Gece zamanlayıcısı: Tarih 21:00(19:00), 22:00(15:00), 23:00(09:00)")
+        print("  📅 Haftalık uzun format: Pazartesi, Perşembe 20:00")
     except Exception as e:
         print(f"  ⚠ Gece zamanlayıcısı kurulamadı: {e}")
 

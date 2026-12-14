@@ -282,9 +282,37 @@ def wiki_search_topic(query: str, lang: str = "tr") -> dict | None:
             "title":   data.get("title", title),
             "extract": extract,
             "url":     data.get("content_urls", {}).get("desktop", {}).get("page", ""),
+            "lang":    lang,
         }
     except Exception as e:
         print(f"  ⚠ Wikipedia arama hatası ({lang}): {e}")
+        return None
+
+
+def wiki_full_extract(title: str, lang: str = "tr", max_chars: int = 7000) -> str | None:
+    """
+    Uzun format (10dk) senaryolar için REST özeti yetersiz kalır — maddenin
+    tam düz-metin içeriğini (action API, explaintext) çeker. Bulamazsa None.
+    """
+    import requests
+    try:
+        r = requests.get(
+            f"https://{lang}.wikipedia.org/w/api.php",
+            params={"action": "query", "prop": "extracts", "explaintext": 1,
+                    "titles": title, "format": "json"},
+            timeout=15, verify=False,
+            headers={"User-Agent": "TarihKanaliBot/1.0"}
+        )
+        if r.status_code != 200:
+            return None
+        pages = r.json().get("query", {}).get("pages", {})
+        for page in pages.values():
+            text = page.get("extract", "")
+            if text and len(text) > 200:
+                return text[:max_chars]
+        return None
+    except Exception as e:
+        print(f"  ⚠ Wikipedia tam metin hatası ({lang}): {e}")
         return None
 
 
@@ -349,6 +377,23 @@ def pick_verified_topic(hint: str = None, max_attempts: int = 2) -> dict | None:
     return None
 
 
+def pick_verified_topic_long(hint: str = None, max_attempts: int = 2) -> dict | None:
+    """
+    Uzun format (10dk) için konu doğrular; kısa özet yerine maddenin tam
+    metnini çeker, böylece 1300-1500 kelimelik senaryo uydurma detay
+    eklemeden yeterli doğrulanmış malzemeye sahip olur.
+    """
+    base = pick_verified_topic(hint, max_attempts)
+    if not base:
+        return None
+    wiki = base["wiki"]
+    full = wiki_full_extract(wiki["title"], lang=wiki.get("lang", "tr"), max_chars=7000)
+    if full and len(full) > len(wiki["extract"]):
+        wiki = {**wiki, "extract": full}
+    base["wiki"] = wiki
+    return base
+
+
 def generate_with_groq(prompt):
     """Groq API ile içerik üretir (son çare)."""
     try:
@@ -378,30 +423,10 @@ def generate_with_groq(prompt):
         raise Exception(f"Groq hata: {e}")
 
 
-def generate_history_content(topic: str = None, format_type: str = "timeline") -> dict:
-    today = datetime.now().strftime("%d %B")
-
-    # Konuyu Wikipedia ile doğrula — script yazılmadan ÖNCE
-    print("  → Konu doğrulanıyor (Wikipedia)...")
-    verified = pick_verified_topic(hint=topic)
-    if verified:
-        topic_final    = verified["topic"]
-        source_extract = verified["wiki"]["extract"]
-        source_title   = verified["wiki"]["title"]
-        source_url     = verified["wiki"]["url"]
-    else:
-        print("  ⚠ Kaynak doğrulanamadı, genel bilgi kısıtıyla devam ediliyor")
-        topic_final    = topic
-        source_extract = None
-        source_title   = None
-        source_url     = None
-
-    prompt = build_prompt(topic_final, format_type, today, source_extract, source_title)
-
-    # Claude → Gemini → Groq sırayla denenir. Boş yanıt veya JSON parse hatası da
-    # o sağlayıcının "başarısız" sayılmasına yol açar, bir sonrakine geçilir —
-    # aksi halde (eski davranış) sadece API çağrısı hata vermeyip boş/bozuk metin
-    # dönerse ham bir JSONDecodeError kullanıcıya kadar sızıyordu.
+def _run_provider_cascade(prompt: str) -> dict:
+    """Claude → Gemini → Groq sırayla dener. Boş yanıt veya JSON parse hatası
+    da o sağlayıcının başarısız sayılmasına yol açar, bir sonrakine geçilir.
+    Hepsi başarısız olursa anlaşılır bir Türkçe mesajla Exception fırlatır."""
     providers = [
         ("Claude", generate_with_claude),
         ("Gemini", generate_with_gemini),
@@ -428,11 +453,131 @@ def generate_history_content(topic: str = None, format_type: str = "timeline") -
             errors.get("Gemini", "denenmedi"),
             errors.get("Groq", "denenmedi"),
         ))
+    return content
+
+
+def generate_history_content(topic: str = None, format_type: str = "timeline") -> dict:
+    today = datetime.now().strftime("%d %B")
+
+    # Konuyu Wikipedia ile doğrula — script yazılmadan ÖNCE
+    print("  → Konu doğrulanıyor (Wikipedia)...")
+    verified = pick_verified_topic(hint=topic)
+    if verified:
+        topic_final    = verified["topic"]
+        source_extract = verified["wiki"]["extract"]
+        source_title   = verified["wiki"]["title"]
+        source_url     = verified["wiki"]["url"]
+    else:
+        print("  ⚠ Kaynak doğrulanamadı, genel bilgi kısıtıyla devam ediliyor")
+        topic_final    = topic
+        source_extract = None
+        source_title   = None
+        source_url     = None
+
+    prompt  = build_prompt(topic_final, format_type, today, source_extract, source_title)
+    content = _run_provider_cascade(prompt)
     content["format"]       = format_type
     content["generated_at"] = datetime.now().isoformat()
     content["verified"]     = bool(source_url)
     content["source_url"]   = source_url
     # Konuyu kaydet
+    save_used_topic(content.get("topic", content.get("title", "bilinmiyor")))
+    return content
+
+
+def build_prompt_long(topic, today, source_extract: str = None, source_title: str = None):
+    """10 dakikalık uzun-format video için senaryo prompt'u — build_prompt'un
+    daha fazla segment/kelime hedefleyen, uzun Wikipedia metnine dayanan hali."""
+    used = load_used_topics()
+    used_list = ", ".join([t["topic"] for t in used[-50:]]) if used else "yok"
+    yt_topics = load_youtube_uploaded_topics()
+    yt_list = ", ".join(yt_topics[-30:]) if yt_topics else "yok"
+    topic_prompt = f'Konu: "{topic}"' if topic else "İlginç, derinlemesine anlatılabilecek bir tarih konusu seç."
+
+    if source_extract:
+        source_block = f"""
+KAYNAK (Wikipedia — "{source_title}", maddenin tam metni):
+\"\"\"
+{source_extract}
+\"\"\"
+
+KRİTİK — DOĞRULUK KURALI:
+- Senaryodaki TÜM tarih, isim, sayı, olay ve iddialar SADECE yukarıdaki kaynaktan gelmeli.
+- Kaynakta olmayan hiçbir spesifik detayı (tarih, rakam, isim) UYDURMA.
+- Kaynak 10 dakikalık anlatım için yeterli değilse, metni UZATMAK için şunları kullan:
+  sahnenin atmosferini betimleme, olayın önemini/etkisini tartışma, dönemin genel
+  bağlamını açıklama, izleyiciye yönelik düşündürücü sorular — ama bunu yaparken
+  YENİ bir somut tarihi iddia (tarih, rakam, isim) UYDURMA.
+"""
+    else:
+        source_block = """
+KRİTİK — DOĞRULUK KURALI:
+- Bu konu için doğrulanmış bir kaynak bulunamadı.
+- SADECE yaygın olarak bilinen, tartışmasız, ansiklopedik düzeyde kesin tarihi olgulara dayan.
+- Emin olmadığın, nadir/tartışmalı/spesifik detayları (kesin tarih, rakam, alıntı) UYDURMA.
+"""
+
+    return f"""
+Sen YouTube için Türkçe, 10 dakikalık uzun-format tarih videoları üreten bir içerik üreticisisin.
+
+{topic_prompt}
+{source_block}
+KRİTİK KURALLAR:
+1. Bu UZUN FORMAT bir video — Shorts değil, 16:9 normal YouTube videosu.
+2. full_narration TOPLAM 1300-1600 KELİME olmalı (yaklaşık 10 dakikalık konuşma).
+3. segments listesi 16-20 segment içermeli, her biri ~45-60 saniyelik bir bölüm.
+4. Belgesel anlatıcı tonu — gerilim, merak, dramatik duraklamalar kullan.
+5. narration alanı TTS için doğal konuşma dili olmalı.
+6. Türkçe karakterleri doğru kullan: ğ, ü, ş, ı, ö, ç.
+7. Her segment için "visual" alanını İNGİLİZCE yaz (sahne illüstrasyonu için).
+8. Son segment izleyiciye yönelik bir soru/çağrı ile bitmeli.
+
+Daha önce yüklediklerim (KULLANMA): {yt_list}
+Son kullandığım konular (KULLANMA): {used_list}
+
+Sadece JSON döndür (başka hiçbir şey yazma):
+{{
+  "title": "Video başlığı (max 90 karakter, merak uyandıran)",
+  "hook": "İlk 5 saniye - izleyiciyi bağlayacak giriş cümlesi",
+  "segments": [
+    {{"text": "Bölüm özeti", "narration": "TTS metni (~80-100 kelime)", "visual": "English visual description"}}
+  ],
+  "full_narration": "Tam anlatım metni (TTS için, 1300-1600 kelime)",
+  "description": "YouTube açıklaması (300-500 karakter)",
+  "tags": ["tarih", "belgesel", "ilginç"],
+  "hashtags": ["#tarih", "#belgesel"],
+  "topic": "konu adı",
+  "period": "dönem (örn: Osmanlı, Roma, Modern)",
+  "format": "longform",
+  "background_color": "#1a0a05",
+  "accent_color": "#d97706"
+}}"""
+
+
+def generate_history_content_long(topic: str = None) -> dict:
+    """10 dakikalık uzun-format (16:9) video için senaryo üretir."""
+    today = datetime.now().strftime("%d %B")
+
+    print("  → Konu doğrulanıyor (Wikipedia, uzun metin)...")
+    verified = pick_verified_topic_long(hint=topic)
+    if verified:
+        topic_final    = verified["topic"]
+        source_extract = verified["wiki"]["extract"]
+        source_title   = verified["wiki"]["title"]
+        source_url     = verified["wiki"]["url"]
+    else:
+        print("  ⚠ Kaynak doğrulanamadı, genel bilgi kısıtıyla devam ediliyor")
+        topic_final    = topic
+        source_extract = None
+        source_title   = None
+        source_url     = None
+
+    prompt  = build_prompt_long(topic_final, today, source_extract, source_title)
+    content = _run_provider_cascade(prompt)
+    content["format"]       = "longform"
+    content["generated_at"] = datetime.now().isoformat()
+    content["verified"]     = bool(source_url)
+    content["source_url"]   = source_url
     save_used_topic(content.get("topic", content.get("title", "bilinmiyor")))
     return content
 

@@ -40,16 +40,19 @@ def _parse_translation(text: str) -> dict:
     return json.loads(text.strip())
 
 
-def translate_content_to_english(turkish_content: dict) -> dict:
-    """Türkçe içeriği İngilizce'ye çevirir. Claude → Gemini → Groq."""
+def translate_content_to_english(turkish_content: dict, long: bool = False) -> dict:
+    """Türkçe içeriği İngilizce'ye çevirir. Claude → Gemini → Groq.
+    long=True: uzun format (10dk, 16-20 segment, 1300-1600 kelime) içerik —
+    çıktı JSON'u kısa formatın çok üzerinde olduğu için token bütçesi artırılır."""
     prompt = _build_translate_prompt(turkish_content)
+    max_tok = 8000 if long else 3000
 
     # 1. Claude
     try:
         client = get_client()
         msg = client.messages.create(
             model="claude-sonnet-4-5",
-            max_tokens=3000,
+            max_tokens=max_tok,
             messages=[{"role": "user", "content": prompt}]
         )
         result = _parse_translation(msg.content[0].text.strip())
@@ -71,7 +74,7 @@ def translate_content_to_english(turkish_content: dict) -> dict:
                 try:
                     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
                     r = requests.post(url, json={"contents":[{"parts":[{"text":prompt}]}],
-                        "generationConfig":{"maxOutputTokens":3000,"temperature":0.3}},
+                        "generationConfig":{"maxOutputTokens":max_tok,"temperature":0.3}},
                         timeout=30, verify=False)
                     if r.status_code==200:
                         text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -95,7 +98,7 @@ def translate_content_to_english(turkish_content: dict) -> dict:
             r = requests.post("https://api.groq.com/openai/v1/chat/completions",
                 headers={"Authorization":f"Bearer {key}","Content-Type":"application/json"},
                 json={"model":"openai/gpt-oss-120b","messages":[{"role":"user","content":prompt}],
-                      "max_tokens":3000,"temperature":0.3}, timeout=30, verify=False)
+                      "max_tokens":max_tok,"temperature":0.3}, timeout=30, verify=False)
             if r.status_code==200:
                 text = r.json()["choices"][0]["message"]["content"].strip()
                 result = _parse_translation(text)
@@ -109,15 +112,16 @@ def translate_content_to_english(turkish_content: dict) -> dict:
 
 
 def generate_english_history_content(topic: str = None, format_type: str = "timeline",
-                                      turkish_content: dict = None) -> dict:
+                                      turkish_content: dict = None, long: bool = False) -> dict:
     """
     İngilizce tarih içeriği üretir.
     turkish_content verilirse MUTLAKA onu çevirir, asla yeni içerik üretmez.
+    long=True: uzun format (10dk) Türkçe içeriği çevirirken token bütçesi artırılır.
     """
     if turkish_content:
         # Türkçe içeriği çevir — 3 deneme
         for attempt in range(3):
-            english = translate_content_to_english(turkish_content)
+            english = translate_content_to_english(turkish_content, long=long)
             if english:
                 english["channel"] = "notesofhistory"
                 english["generated_at"] = datetime.now().isoformat()
