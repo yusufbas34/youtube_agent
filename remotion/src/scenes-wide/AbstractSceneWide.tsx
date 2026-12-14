@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {lerpColor, mulberry32} from '../helpers';
-import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, KeyLight} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -9,8 +9,10 @@ const H = 1080;
 export const AbstractSceneWide: React.FC<{accent: [number, number, number]; seed: number}> = ({accent, seed}) => {
 	const frame = useCurrentFrame();
 	const rnd = mulberry32(seed);
-	const bg1: [number, number, number] = [10, 10, 20];
-	const bg2: [number, number, number] = [30, 15, 10];
+	// Rehber: en koyu yüzey ~0,15 parlaklık, saf siyah yok; sıcak ve soğuk
+	// kareyi paylaşıyor — üst lacivert, alt sıcak.
+	const bg1: [number, number, number] = [26, 24, 52];
+	const bg2: [number, number, number] = [72, 44, 40];
 	const cx = W / 2;
 	const cy = H / 2;
 	const rings = Array.from({length: 26}, (_, i) => 520 - i * 20);
@@ -34,6 +36,7 @@ export const AbstractSceneWide: React.FC<{accent: [number, number, number]; seed
 				</linearGradient>
 				<ToonFilterDefs />
 			</defs>
+			<rect width={W} height={H} fill="#2a2450" />
 			<rect width={W} height={H} fill="url(#abstractBgW)" />
 			<PaintOverlay x={0} y={0} w={W} h={H} />
 			{rings.map((r, i) => (
@@ -45,7 +48,7 @@ export const AbstractSceneWide: React.FC<{accent: [number, number, number]; seed
 			{particles.map((p, i) => (
 				<circle key={i} cx={p.x} cy={p.y + Math.sin(frame * 0.04 + p.phase) * 10} r={p.r} fill={lerpColor(accent, [255, 255, 255], 0.6)} />
 			))}
-			<CinematicGrade w={W} h={H} />
+			<KeyLight x={cx} y={cy} r={520} core={30} />
 		</svg>
 	);
 };
