@@ -4,7 +4,7 @@ import {flicker, lerpColor, mulberry32, OUTLINE, creepTransform} from '../helper
 import {Flag} from '../components/Flag';
 import {Bird} from '../components/Bird';
 import {CharacterToon} from '../components/CharacterToon';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -76,6 +76,7 @@ export const CastleSceneWide: React.FC<{accent: [number, number, number]; seed: 
 				<CharacterToon key={i} x={W * towers[2][0] - 100 + i * 65} baseY={baseY + 30} height={95 - i * 5} cloth={cloths[i % cloths.length]} phase={i * 1.3} walking mood="happy" />
 			))}
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };

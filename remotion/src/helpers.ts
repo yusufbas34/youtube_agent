@@ -33,7 +33,7 @@ export function mulberry32(seed: number) {
 	};
 }
 
-export const OUTLINE = '#120f0e';
+export const OUTLINE = '#0b0a0c'; // yumurta-stili: mürekkep çizgileri, saf siyah değil
 
 /** Üç farklı frekanslı sinüsün toplamıyla organik, deterministik bir "titreme" değeri üretir (0..1 civarı). */
 export function flicker(frame: number, phase: number, base = 0.75, amp = 0.25): number {
@@ -49,9 +49,15 @@ export function flicker(frame: number, phase: number, base = 0.75, amp = 0.25): 
  * başına ~%0,25-0,37 sürekli itme + hafif kayma). Bir sahnenin tüm içeriğini
  * saran <g> öğesine bu transform'u verince asla statik durmaz.
  */
-export function creepTransform(frame: number, cx: number, cy: number, rate = 0.0015, panRate = 0.25): string {
-	const scale = 1 + frame * rate;
-	const panX = Math.sin(frame * 0.012) * panRate * 10;
-	const panY = Math.cos(frame * 0.009) * panRate * 4;
+// yumurta-stili ölçümü: kamera hiç durmuyor, itme hızı kare başına %0,25-0,37
+// (medyan %0,28). Bizim segmentler (20-40 sn, tek kesimsiz çekim) referanstaki
+// 60 sn'lik, birden çok kesimli videolardan çok daha uzun sürdüğü için bu hızı
+// olduğu gibi lineer uygulamak sahneyi dakikalar içinde anlamsız bir yakınlaşmaya
+// götürür; bunun yerine aynı anlık itme hissini SINIRLI bir nefes alma
+// döngüsüyle (zoom in → zoom out, asla tam durmadan) veriyoruz.
+export function creepTransform(frame: number, cx: number, cy: number, ampl = 0.18, period = 220, panAmpl = 18): string {
+	const scale = 1 + ampl * (0.5 - 0.5 * Math.cos((2 * Math.PI * frame) / period));
+	const panX = Math.sin(frame * 0.012) * panAmpl;
+	const panY = Math.cos(frame * 0.009) * panAmpl * 0.4;
 	return `translate(${cx} ${cy}) scale(${scale}) translate(${-cx + panX} ${-cy + panY})`;
 }

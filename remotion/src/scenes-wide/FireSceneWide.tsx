@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {lerpColor, flicker, mulberry32, creepTransform} from '../helpers';
 import {CharacterToon} from '../components/CharacterToon';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -72,6 +72,7 @@ export const FireSceneWide: React.FC<{accent: [number, number, number]; seed: nu
 				<CharacterToon key={i} x={x} baseY={baseY + 28} height={90} cloth={['#5a3732', '#464160', '#785f3c'][i % 3]} phase={i * 2} walking mood="surprised" />
 			))}
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };

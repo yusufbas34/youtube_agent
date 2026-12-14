@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import {lerpColor, OUTLINE, creepTransform} from '../helpers';
 import {Flag} from '../components/Flag';
 import {Bird} from '../components/Bird';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -63,6 +63,7 @@ export const ShipSceneWide: React.FC<{accent: [number, number, number]; seed: nu
 				<Bird startX={-400} y={H * 0.16} scale={9} color="#0a0a0f" speed={1.1} />
 			</g>
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };

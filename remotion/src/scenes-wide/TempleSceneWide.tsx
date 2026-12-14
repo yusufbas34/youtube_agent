@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import {lerpColor, creepTransform} from '../helpers';
 import {Bird} from '../components/Bird';
 import {CharacterToon} from '../components/CharacterToon';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -57,6 +57,7 @@ export const TempleSceneWide: React.FC<{accent: [number, number, number]; seed: 
 			<CharacterToon x={W * 0.2} baseY={baseY + 30} height={100} cloth="#a03732" phase={1} walking mood="neutral" />
 			<CharacterToon x={W * 0.82} baseY={baseY + 30} height={100} cloth="#3c557d" phase={3} walking mood="neutral" />
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };

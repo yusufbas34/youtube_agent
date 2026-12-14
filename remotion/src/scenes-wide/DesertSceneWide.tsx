@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {lerpColor, mulberry32, creepTransform} from '../helpers';
 import {Camel} from '../components/Camel';
-import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
+import {ToonFilterDefs, PaintOverlay, CinematicGrade} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -52,6 +52,7 @@ export const DesertSceneWide: React.FC<{accent: [number, number, number]; seed: 
 				</g>
 			))}
 			</g>
-		</svg>
+				<CinematicGrade w={W} h={H} />
+</svg>
 	);
 };
