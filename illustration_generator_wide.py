@@ -72,13 +72,14 @@ def _cinematic_grade(img: Image.Image) -> Image.Image:
     arr = (arr - p5_in) * scale + target_low
     arr = np.clip(arr, 0.0, 1.0)
 
+    # Sadece gölge tarafı soğuğa kaydırılır (rehber: "Gölgelerin rengi Lab b*
+    # −9; eksi = maviye", "Gölge kahverengi değil"). Aydınlık tarafa SICAK
+    # BASILMAZ — sahneler zaten sıcak renkli ve rehber "turuncu ışık turuncu
+    # duvara vurmuyor", "tek renge boyanmış kare yok" diyor.
     lum2 = arr.mean(axis=2, keepdims=True)
     cool = np.array([0.08, 0.05, 0.18], dtype=np.float32)
-    warm = np.array([1.0, 0.78, 0.45], dtype=np.float32)
     shadow_w = np.clip((0.5 - lum2) * 1.3, 0.0, 0.32)
-    highlight_w = np.clip((lum2 - 0.55) * 0.9, 0.0, 0.16)
     arr = arr * (1 - shadow_w) + cool * shadow_w
-    arr = arr * (1 - highlight_w) + warm * highlight_w
 
     floor = np.array([0.045, 0.040, 0.075], dtype=np.float32)
     arr = np.clip(arr, 0.0, 1.0)

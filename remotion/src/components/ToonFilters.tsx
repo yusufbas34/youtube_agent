@@ -18,16 +18,22 @@ export const ToonFilterDefs: React.FC = () => (
 			<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
 			<feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0" />
 		</filter>
-		{/* yumurta-stili ölçümü: sıcak ışık / soğuk gölge split-tone + saf siyah
-		    olmayan (lacivert/mor) vinyet. Ekrana sabit, kamera hareketinden bağımsız. */}
-		<radialGradient id="gradeWarm" cx="50%" cy="36%" r="60%">
-			<stop offset="0%" stopColor="#ffb347" stopOpacity="0.18" />
-			<stop offset="55%" stopColor="#ffb347" stopOpacity="0.05" />
-			<stop offset="100%" stopColor="#ffb347" stopOpacity="0" />
+		{/* Hale düşüşü rehberde ölçülmüş: 1080 genişlikte 20 px ötede tepe
+		    parlaklığın 0,45'i, 40 px ötede 0,37'si — yani alışılmadık biçimde
+		    DÜZ. 1920 genişlik için ~1,78 kat ölçeklendi. */}
+		<radialGradient id="keyHaloWarm">
+			<stop offset="0%" stopColor="#fff1c8" stopOpacity="0.95" />
+			<stop offset="14%" stopColor="#ffd98a" stopOpacity="0.45" />
+			<stop offset="27%" stopColor="#ffc46a" stopOpacity="0.37" />
+			<stop offset="60%" stopColor="#f0a24e" stopOpacity="0.17" />
+			<stop offset="100%" stopColor="#e08840" stopOpacity="0" />
 		</radialGradient>
-		<radialGradient id="gradeVignette" cx="50%" cy="48%" r="72%">
-			<stop offset="50%" stopColor="#0b0a14" stopOpacity="0" />
-			<stop offset="100%" stopColor="#0b0a14" stopOpacity="0.5" />
+		<radialGradient id="keyHaloCool">
+			<stop offset="0%" stopColor="#f2f6ff" stopOpacity="0.95" />
+			<stop offset="14%" stopColor="#cddcff" stopOpacity="0.45" />
+			<stop offset="27%" stopColor="#aec4f5" stopOpacity="0.37" />
+			<stop offset="60%" stopColor="#7e9ad8" stopOpacity="0.17" />
+			<stop offset="100%" stopColor="#5f7cc0" stopOpacity="0" />
 		</radialGradient>
 	</>
 );
@@ -37,11 +43,22 @@ export const PaintOverlay: React.FC<{x: number; y: number; w: number; h: number}
 	<rect x={x} y={y} width={w} height={h} filter="url(#paintTex)" style={{mixBlendMode: 'overlay'}} />
 );
 
-/** Tüm sahnenin üstüne, kameradan bağımsız sıcak/soğuk ton + vinyet bindirir.
- * creepTransform'un UYGULANMADIĞI dış katmanda, <g> kapandıktan sonra kullanılır. */
-export const CinematicGrade: React.FC<{w: number; h: number}> = ({w, h}) => (
-	<>
-		<rect width={w} height={h} fill="url(#gradeWarm)" style={{mixBlendMode: 'soft-light'}} />
-		<rect width={w} height={h} fill="url(#gradeVignette)" />
-	</>
+/** Sahnenin tek ana ışık kaynağı: güneş, ay, meşale, kandil. Rehber her sahnede
+ * görünen bir kaynak istiyor ("karelerin dörtte üçünde ekranda parlayan bir
+ * kaynak var") ve kaynağın beyazdan parlak verilmesini, çevresine geniş-düz bir
+ * hale taşımasını söylüyor. Kaynak olmadan sahneler "boyanmış karton" gibi
+ * düz çıkıyor ve kontrast ölçümü tutmuyor. */
+export const KeyLight: React.FC<{
+	x: number;
+	y: number;
+	r: number;
+	cool?: boolean;
+	/** Beyaz çekirdeğin yarıçapı; 0 ise kaynak gövdesi sahnede başka bir şeyle çiziliyor demektir. */
+	core?: number;
+	opacity?: number;
+}> = ({x, y, r, cool = false, core = 0, opacity = 1}) => (
+	<g style={{mixBlendMode: 'screen'}} opacity={opacity}>
+		<circle cx={x} cy={y} r={r} fill={`url(#${cool ? 'keyHaloCool' : 'keyHaloWarm'})`} />
+		{core > 0 && <circle cx={x} cy={y} r={core} fill={cool ? '#f7faff' : '#fff8e2'} />}
+	</g>
 );
