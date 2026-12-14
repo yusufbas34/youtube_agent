@@ -175,19 +175,23 @@ def parse_response(text):
 
 
 def _explain_ai_failure(e_claude, e_gemini, e_groq) -> str:
-    """3 sağlayıcının da başarısız olma sebebini anlaşılır bir Türkçe mesaja çevirir."""
+    """3 sağlayıcının da başarısız olma sebebini anlaşılır bir Türkçe mesaja çevirir.
+    Hangi kategoriye uysa da sonunda üçünün ham hata metnini de ekler — böylece
+    Railway loglarına bakmadan, doğrudan bu mesajdan hangi sağlayıcının neden
+    başarısız olduğu görülebilir (örn. biri bütçe, diğeri yanlış model adı olabilir)."""
     all_text = f"{e_claude} | {e_gemini} | {e_groq}".lower()
+    detail = f"\n\nAyrıntı — Claude: {str(e_claude)[:200]} | Gemini: {str(e_gemini)[:200]} | Groq: {str(e_groq)[:200]}"
 
     if "you have reached your" in all_text or "spend limit" in all_text or "credit balance" in all_text:
         return ("Anthropic hesabının kullanım/harcama limiti dolmuş görünüyor. "
-                "console.anthropic.com → Settings → Billing/Limits'ten kontrol et.")
+                "console.anthropic.com → Plans & Billing'ten kredi yükle." + detail)
     if "rate_limit" in all_text or "429" in all_text or "too many requests" in all_text:
-        return "API istek limiti (rate limit) doldu — birkaç dakika sonra tekrar denenmeli."
+        return "API istek limiti (rate limit) doldu — birkaç dakika sonra tekrar denenmeli." + detail
     if "gemini_api_key bulunamadı" in all_text and "groq_api_key bulunamadı" in all_text:
         return ("Claude başarısız oldu ve GEMINI_API_KEY / GROQ_API_KEY tanımlı değil, "
                 "yani gerçek bir yedek sağlayıcı yok. Railway'de bu key'lerden birini "
-                "eklersen Claude limite takıldığında sistem otomatik ona geçer.")
-    return f"Claude, Gemini ve Groq hepsi başarısız: {e_claude} | {e_gemini} | {e_groq}"
+                "eklersen Claude limite takıldığında sistem otomatik ona geçer." + detail)
+    return f"Claude, Gemini ve Groq hepsi başarısız:{detail}"
 
 
 def generate_with_claude(prompt):

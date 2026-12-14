@@ -221,7 +221,7 @@ def _produce_tarih(chat_id: str, topic: str = None):
                 send(f"❌ Notes hatası: {str(ne)[:150]}", chat_id)
 
         except Exception as e:
-            send(f"❌ Tarih hatası: {str(e)[:200]}", chat_id)
+            send(f"❌ Tarih hatası: {str(e)[:700]}", chat_id)
             print(f"  ⚠ telegram tarih hata: {e}")
             import traceback; traceback.print_exc()
         finally:
@@ -310,7 +310,7 @@ def _produce_tarih_long(chat_id: str, topic: str = None):
                 send(f"❌ Notes (uzun) hatası: {str(ne)[:150]}", chat_id)
 
         except Exception as e:
-            send(f"❌ Uzun format hatası: {str(e)[:200]}", chat_id)
+            send(f"❌ Uzun format hatası: {str(e)[:700]}", chat_id)
             print(f"  ⚠ telegram uzun format hata: {e}")
             import traceback; traceback.print_exc()
         finally:

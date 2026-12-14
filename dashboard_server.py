@@ -897,7 +897,7 @@ def run_nightly_production(slot_hour=None):
             except Exception as ne:
                 send_telegram("Notes hatasi: %s" % str(ne)[:150])
         except Exception as e:
-            send_telegram("Gece Tarih hatasi: %s" % str(e)[:150])
+            send_telegram("Gece Tarih hatasi: %s" % str(e)[:700])
             import traceback; traceback.print_exc()
 
     fn = {"tarih": produce_tarih_slot}.get(channel)
@@ -951,7 +951,7 @@ def run_weekly_long_production():
             except Exception as ne:
                 send_telegram("Uzun format Notes hatasi: %s" % str(ne)[:150])
         except Exception as e:
-            send_telegram("Haftalik uzun format hatasi: %s" % str(e)[:150])
+            send_telegram("Haftalik uzun format hatasi: %s" % str(e)[:700])
             import traceback; traceback.print_exc()
 
     _thr.Thread(target=produce, daemon=True).start()
