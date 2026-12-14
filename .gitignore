@@ -13,3 +13,7 @@ data/
 music_cache/
 dashboard.html
 *.log
+
+# Remotion (Node bağımlılıkları ve indirilen headless Chrome — Docker build'te kurulur)
+remotion/node_modules/
+remotion/.remotion/

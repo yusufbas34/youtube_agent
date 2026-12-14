@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 from moviepy.editor import (
-    VideoClip, AudioFileClip, CompositeAudioClip,
+    VideoClip, VideoFileClip, AudioFileClip, CompositeAudioClip,
     concatenate_audioclips, concatenate_videoclips
 )
 import edge_tts
@@ -30,7 +30,8 @@ NOTES_OUTRO_PATH_WIN = "notesofhistory.png"
 NOTES_OUTRO_PATH_LIN = "/app/notesofhistory.png"
 
 from platform_helper import FONT_PATHS, LOGO_PATH, ensure_dirs
-from illustration_generator import generate_illustration
+from illustration_generator import generate_illustration, pick_template
+from remotion_bridge import render_remotion_scene
 ensure_dirs()
 
 
@@ -436,6 +437,8 @@ def create_history_video(content: dict, output_path: str = None, channel: str = 
     # Klipleri üret (her segment kendi süresinde)
     dirs  = ["center","left","right","up","down","center"]
     clips = []
+    remotion_clips_to_close = []
+    remotion_tmp_paths = []
     for i, seg in enumerate(segments):
         # 1. Seedance AI video dene
         ai_frame = None
@@ -451,36 +454,69 @@ def create_history_video(content: dict, output_path: str = None, channel: str = 
 
         # Bu segmentin kendi arama sorgusu — segment.visual artık İngilizce üretiliyor
         visual_raw = seg.get("visual", "") or seg.get("text", "")
+        sd = seg_durations[i]
 
-        # 2. AI video yoksa yerel illüstrasyon üret (stok arama yok — hep aynı konuyla alakalı)
+        remotion_video = None
+        img_arr = None
+        zoom_in = True
+
         if ai_frame is not None:
+            # AI video varsa doğrudan onu kullan
             img_arr = ai_frame
             zoom_in = False
         else:
+            # 2. Remotion ile gerçek animasyonlu sahne dene (bayrak, yürüyüş, ateş vb.)
             try:
-                img_arr = np.array(generate_illustration(visual_raw, accent_hex, i))
+                tmpl_key = pick_template(visual_raw, i)
+                seed = abs(hash((visual_raw, i))) % 100000
+                remotion_path = render_remotion_scene(tmpl_key, accent_hex, sd, seed=seed)
+                if remotion_path:
+                    remotion_video = VideoFileClip(remotion_path)
+                    remotion_clips_to_close.append(remotion_video)
+                    remotion_tmp_paths.append(remotion_path)
             except Exception as e:
-                print(f"    ⚠ İllüstrasyon hatası, gradyan kullanılıyor: {e}")
-                img_arr = np.array(make_fallback_image(accent_hex, i))
-            zoom_in = (i % 2 == 0)
+                print(f"    ⚠ Remotion sahnesi atlandı: {e}")
+                remotion_video = None
+
+            # 3. Remotion da yoksa/başarısızsa yerel statik illüstrasyon (son çare)
+            if remotion_video is None:
+                try:
+                    img_arr = np.array(generate_illustration(visual_raw, accent_hex, i))
+                except Exception as e:
+                    print(f"    ⚠ İllüstrasyon hatası, gradyan kullanılıyor: {e}")
+                    img_arr = np.array(make_fallback_image(accent_hex, i))
+                zoom_in = (i % 2 == 0)
 
         direction = dirs[i % len(dirs)]
         seg_text  = seg.get("text","")
         show_hdr  = (i == 0)
-        sd        = seg_durations[i]
 
         _seg_txt = seg.get("narration") or seg.get("text","")
 
-        def make_frame(t, _img=img_arr,
-                       _txt=_seg_txt,
-                       _sd=sd, _zi=zoom_in, _dir=direction, _i=i, _sh=show_hdr):
-            frame = ken_burns(Image.fromarray(_img), t, _sd, _zi, _dir)
-            return add_overlay(
-                frame, t, _txt, _sd, accent_hex,
-                title=title if _sh else "",
-                period=period if _sh else "",
-                seg_idx=_i, total=len(segments)
-            )
+        if remotion_video is not None:
+            def make_frame(t, _rv=remotion_video, _txt=_seg_txt,
+                           _sd=sd, _i=i, _sh=show_hdr):
+                safe_t = min(t, max(0.0, _rv.duration - 1.0 / FPS))
+                raw = _rv.get_frame(safe_t)
+                if raw.shape[1::-1] != (W, H):
+                    raw = np.array(Image.fromarray(raw.astype("uint8")).resize((W, H), Image.LANCZOS))
+                return add_overlay(
+                    raw, t, _txt, _sd, accent_hex,
+                    title=title if _sh else "",
+                    period=period if _sh else "",
+                    seg_idx=_i, total=len(segments)
+                )
+        else:
+            def make_frame(t, _img=img_arr,
+                           _txt=_seg_txt,
+                           _sd=sd, _zi=zoom_in, _dir=direction, _i=i, _sh=show_hdr):
+                frame = ken_burns(Image.fromarray(_img), t, _sd, _zi, _dir)
+                return add_overlay(
+                    frame, t, _txt, _sd, accent_hex,
+                    title=title if _sh else "",
+                    period=period if _sh else "",
+                    seg_idx=_i, total=len(segments)
+                )
 
         # Ses: 0.3s gecikmeyle başlat, segmentin kendi TTS'i
         # Audio: 0.3s gecikmeli başlat, sona 0.3s fade out ekle
@@ -565,6 +601,14 @@ def create_history_video(content: dict, output_path: str = None, channel: str = 
 
     # Temp ses dosyalarını temizle
     for f in [intro_tts_path] + seg_tts_paths:
+        try: os.remove(f)
+        except: pass
+
+    # Remotion sahne kliplerini kapat ve geçici mp4'leri sil
+    for rv in remotion_clips_to_close:
+        try: rv.close()
+        except: pass
+    for f in remotion_tmp_paths:
         try: os.remove(f)
         except: pass
 
