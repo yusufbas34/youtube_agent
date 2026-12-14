@@ -1,0 +1,45 @@
+// Tarih sahneleri için ortak renk/rastgelelik yardımcıları.
+
+export function hexToRgb(hex: string): [number, number, number] {
+	const h = hex.replace('#', '');
+	return [
+		parseInt(h.substring(0, 2), 16),
+		parseInt(h.substring(2, 4), 16),
+		parseInt(h.substring(4, 6), 16),
+	];
+}
+
+export function lerpColor(a: [number, number, number], b: [number, number, number], t: number): string {
+	const r = Math.round(a[0] * (1 - t) + b[0] * t);
+	const g = Math.round(a[1] * (1 - t) + b[1] * t);
+	const bl = Math.round(a[2] * (1 - t) + b[2] * t);
+	return `rgb(${r}, ${g}, ${bl})`;
+}
+
+export function rgbStr(c: [number, number, number]): string {
+	return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+}
+
+// Basit, seed'li sözde-rastgele üretici — segmentler arası tutarlı ama
+// birbirinden farklı varyasyon üretmek için (Python tarafındaki seg_idx ile aynı).
+export function mulberry32(seed: number) {
+	let a = seed;
+	return function () {
+		a |= 0;
+		a = (a + 0x6d2b79f5) | 0;
+		let t = Math.imul(a ^ (a >>> 15), 1 | a);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+export const OUTLINE = '#120f0e';
+
+/** Üç farklı frekanslı sinüsün toplamıyla organik, deterministik bir "titreme" değeri üretir (0..1 civarı). */
+export function flicker(frame: number, phase: number, base = 0.75, amp = 0.25): number {
+	const v =
+		0.5 * Math.sin(frame * 0.23 + phase) +
+		0.3 * Math.sin(frame * 0.71 + phase * 1.7) +
+		0.2 * Math.sin(frame * 1.31 + phase * 2.3);
+	return Math.max(0, Math.min(1, base + amp * v));
+}
