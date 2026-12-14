@@ -69,8 +69,10 @@ function divanKur(scene) {
 		painted(stoneTex({ base: '#e6d6b8', seam: '#bda883', bw: 160, bh: 96, rep: [5, 5] })));
 	zemin.rotation.x = -Math.PI / 2; g.add(zemin);
 
+	// Halı açık tutuluyor: koyu kırmızı bir halı karenin alt üçte birini siyaha
+	// yakın yapıyordu (ölçümde karanlık piksellerin kaynağı buydu).
 	const hali = new THREE.Mesh(new THREE.PlaneGeometry(9, 14),
-		painted(carpetTex({ base: '#9d3340', band: '#d9a441', rep: [2, 3] })));
+		painted(carpetTex({ base: '#c25a56', band: '#e8c070', rep: [2, 3] })));
 	hali.rotation.x = -Math.PI / 2; hali.position.set(1.5, 0.02, 1.0); g.add(hali);
 
 	// --- duvarlar: bej taş. Arka duvar pencereli (tek parça delikli duvar: taşlar
@@ -93,7 +95,7 @@ function divanKur(scene) {
 	// --- pencerenin arkasındaki manzara: bakış yönüne göre örneklenen boyalı panorama
 	//     (rehber: "pencerenin dışı düz renk olmasın")
 	const manzara = new THREE.Mesh(new THREE.PlaneGeometry(14, 9),
-		vistaMat(dayGardenTex(), { yaw: Math.atan2(PENCERE.x - 6, PENCERE.z - 8), el: [-0.15, 0.5] }));
+		vistaMat(dayGardenTex(), { yaw: Math.atan2(PENCERE.x - 6, PENCERE.z - 8), el: [-0.15, 0.5], gain: 1.3 }));
 	manzara.position.set(-7.2, 4.6, -9.3); g.add(manzara);
 
 	// --- rehber: "Duvarlar boş kalmasın." Çini kuşağı ve boyalı friz, duvardan
@@ -108,18 +110,22 @@ function divanKur(scene) {
 
 	// --- ahşap sedir: karakterlerin önünde bir hacim, hem gölge düşürür
 	const sedir = new THREE.Mesh(new THREE.BoxGeometry(10, 0.9, 2.4),
-		painted(woodTex({ base: '#9a6a3c', rep: [3, 1] })));
+		painted(woodTex({ base: '#c08a52', rep: [3, 1] })));
 	sedir.position.set(4.5, 0.45, -6.2); g.add(sedir);
 
 	// --- IŞIK
 	// soğuk dolgu: gökten mavi, yerden bej sekme. Motorun notu: sRGB kodlaması
 	// yapılmadığı için aydınlık bir yüzeyin "aydınlık" okunması ~0,6-0,9 radyans
 	// istiyor; bu yüzden değerler alışılmıştan yüksek.
-	const dolgu = new THREE.HemisphereLight(0x93b8ea, 0xd6c49a, 1.9);
+	// Rehberin formülü: ortam SOĞUK, ışık sıcak havuzlar yapar ("sıcak ışık soğuk
+	// gölgeye karşı", "bir sahnede sıcak renklerin payı %75'i geçmiyor"). Daha
+	// önce yer sekmesi de sıcaktı ve bej duvarlarla birleşince kare %78 sıcak
+	// çıkıyordu; sekme de soğuğa çevrildi.
+	const dolgu = new THREE.HemisphereLight(0x6f9ae0, 0x8d93b8, 2.6);
 	scene.add(dolgu);
 
 	// ana ışık: pencereden giren güneş, kafes maskesiyle, gerçek gölgeli
-	const gunes = new THREE.SpotLight(0xffe6b8, 5.5, 0, 0.95, 0.3, 0);
+	const gunes = new THREE.SpotLight(0xffe7bc, 9.0, 0, 0.95, 0.28, 0);
 	gunes.position.copy(GUNES); gunes.target.position.set(3, 1.5, -1);
 	gunes.castShadow = true;
 	gunes.shadow.mapSize.set(2048, 2048);
@@ -141,10 +147,19 @@ function divanKur(scene) {
 	// Çini kuşağının üstündeki duvar hiç ışık almıyordu ve karenin beşte biri
 	// siyaha yakın çıkıyordu. Rehber "karanlık piksel %1'in altında" diyor; bu
 	// iki zayıf lamba üst duvarı ve tavanı sadece okunur hale getiriyor.
-	const ustDolgu1 = new THREE.PointLight(0xffd9ad, 4.2, 30, 1.1);
+	// Üst dolgular da soğuk: sıcaklık yalnızca pencereden ve kandilden gelsin.
+	const ustDolgu1 = new THREE.PointLight(0xaec6f2, 4.6, 32, 1.1);
 	ustDolgu1.position.set(-2.0, 8.2, -2.0); scene.add(ustDolgu1);
-	const ustDolgu2 = new THREE.PointLight(0xe4d0ff, 3.0, 28, 1.2);
+	const ustDolgu2 = new THREE.PointLight(0xc3b8ec, 3.4, 28, 1.2);
 	ustDolgu2.position.set(6.0, 8.6, 1.5); scene.add(ustDolgu2);
+
+	// Kameraya bakan yüzeyler (sedirin ön yüzü, karakterlerin önü) hiçbir
+	// ışık almıyordu ve karenin %14'ü siyaha yakın çıkıyordu. Bu zayıf soğuk
+	// lamba odanın kendi sekmesi gibi davranıp o yüzleri okunur yapıyor.
+	const sekme = new THREE.PointLight(0xa8bcea, 4.0, 26, 1.2);
+	sekme.position.set(3.0, 3.4, 4.5); scene.add(sekme);
+	const koseDolgu = new THREE.PointLight(0xb7c8f0, 3.2, 26, 1.1);
+	koseDolgu.position.set(10.5, 9.0, -2.0); scene.add(koseDolgu);
 
 	golgeler(g);
 	return g;
@@ -206,7 +221,7 @@ export function frame(t, ctx) {
 		ink: 1,
 		focus: 9.5, coc: 1.5, range: 7,     // yakın plandaki sedir ve uzak duvar yumuşasın
 		bloom: 0.85,                         // yalnızca 1'in üstündeki kandil alevi parlar
-		lift: [0.05, 0.042, 0.085],          // saf siyah yok: en koyu ton lacivert/mora kalkar
+		lift: [0.088, 0.078, 0.128],          // saf siyah yok: en koyu ton lacivert/mora kalkar
 		contrast: 1.06, sat: 1.05,
 		vignette: 0.12,
 		captions: false,
