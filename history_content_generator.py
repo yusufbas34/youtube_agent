@@ -398,30 +398,36 @@ def generate_history_content(topic: str = None, format_type: str = "timeline") -
 
     prompt = build_prompt(topic_final, format_type, today, source_extract, source_title)
 
-    # 1. Claude dene
-    text = None
-    try:
-        print("  → Claude ile içerik üretiliyor...")
-        text = generate_with_claude(prompt)
-        print("  ✅ Claude başarılı")
-    except Exception as e:
-        print(f"  ⚠ Claude hata: {e}")
-        # 2. Gemini dene
-        print("  → Gemini'ye geçiliyor...")
+    # Claude → Gemini → Groq sırayla denenir. Boş yanıt veya JSON parse hatası da
+    # o sağlayıcının "başarısız" sayılmasına yol açar, bir sonrakine geçilir —
+    # aksi halde (eski davranış) sadece API çağrısı hata vermeyip boş/bozuk metin
+    # dönerse ham bir JSONDecodeError kullanıcıya kadar sızıyordu.
+    providers = [
+        ("Claude", generate_with_claude),
+        ("Gemini", generate_with_gemini),
+        ("Groq",   generate_with_groq),
+    ]
+    errors  = {}
+    content = None
+    for name, fn in providers:
         try:
-            text = generate_with_gemini(prompt)
-            print("  ✅ Gemini başarılı")
-        except Exception as e2:
-            print(f"  ⚠ Gemini hata: {e2}")
-            # 3. Groq dene
-            print("  → Groq'a geçiliyor...")
-            try:
-                text = generate_with_groq(prompt)
-                print("  ✅ Groq başarılı")
-            except Exception as e3:
-                raise Exception(_explain_ai_failure(e, e2, e3))
+            print(f"  → {name} ile içerik üretiliyor...")
+            text = fn(prompt)
+            if not text or not text.strip():
+                raise Exception(f"{name} boş yanıt döndürdü")
+            content = parse_response(text)
+            print(f"  ✅ {name} başarılı")
+            break
+        except Exception as e:
+            print(f"  ⚠ {name} hata: {e}")
+            errors[name] = e
 
-    content = parse_response(text)
+    if content is None:
+        raise Exception(_explain_ai_failure(
+            errors.get("Claude", "denenmedi"),
+            errors.get("Gemini", "denenmedi"),
+            errors.get("Groq", "denenmedi"),
+        ))
     content["format"]       = format_type
     content["generated_at"] = datetime.now().isoformat()
     content["verified"]     = bool(source_url)
