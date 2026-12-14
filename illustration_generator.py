@@ -8,6 +8,10 @@ sorunlarının kök nedenini (stok arama güvenilmezliği) ortadan kaldırır.
 v2: çok-durak gradyanlar, atmosfer katmanları (sis/bulut/toz, ay/güneş
 parıltısı, yıldızlar), daha ayrıntılı insan/hayvan siluetleri, bayrak
 ve duman efektleriyle sahnelere derinlik ve gerçekçilik katar.
+
+v3: kalın siyah ana hat (ink outline) ve yüzsüz/yuvarlak başlı, renkli
+kıyafetli basit insan figürleriyle "düz-vektör çizgi film" hissi verir
+(referans: AI üretimi anlatı tarzı YouTube tarih kanalları).
 """
 import random
 from PIL import Image, ImageDraw, ImageFilter
@@ -22,6 +26,22 @@ def hex_to_rgb(h):
 
 def _lerp(a, b, t):
     return tuple(int(a[i] * (1 - t) + b[i] * t) for i in range(3))
+
+
+# Çizgi film / flat-vector hissi için kalın siyah ana hat (ink outline)
+OUTLINE = (18, 15, 14)
+
+
+def _poly(draw, pts, fill, width=6):
+    draw.polygon(pts, fill=fill, outline=OUTLINE, width=width)
+
+
+def _rect(draw, box, fill, width=6):
+    draw.rectangle(box, fill=fill, outline=OUTLINE, width=width)
+
+
+def _ellip(draw, box, fill, width=6):
+    draw.ellipse(box, fill=fill, outline=OUTLINE, width=width)
 
 
 def _vgrad(draw, top, bottom, y0=0, y1=H):
@@ -144,42 +164,63 @@ def _flag(draw, x, top_y, height, color, rnd):
     ], fill=color)
 
 
-def _soldier(draw, x, base_y, height, color, rnd, with_spear=True):
-    """Yürüyen asker siluet: bacaklar, pelerinli gövde, baş, mızrak."""
-    head_r = height * 0.09
-    body_h = height * 0.50
-    leg_h = height * 0.38
-    stride = head_r * rnd.uniform(0.8, 1.6)
+HEAD_SKIN = (240, 222, 196)
+
+
+def _character(draw, x, base_y, height, cloth_color, rnd, with_spear=False, hat=None):
+    """Yüzsüz, yuvarlak başlı, kalın ana hatlı basit insan figürü
+    (düz-vektör çizgi film tarzı — referans: yazlık sinema sahneleri)."""
+    head_r = height * 0.11
+    body_h = height * 0.46
+    leg_h = height * 0.40
+    stride = head_r * rnd.uniform(0.7, 1.4)
     shoulder_y = base_y - leg_h
     top_y = shoulder_y - body_h
-    lw = max(3, int(head_r * 0.5))
-    draw.line([(x - head_r * 0.5 - stride, base_y), (x - head_r * 0.5, shoulder_y)], fill=color, width=lw)
-    draw.line([(x + head_r * 0.5 + stride, base_y), (x + head_r * 0.5, shoulder_y)], fill=color, width=lw)
-    draw.polygon([
-        (x - head_r * 1.7, shoulder_y), (x + head_r * 1.7, shoulder_y),
-        (x + head_r * 0.9, top_y), (x - head_r * 0.9, top_y),
-    ], fill=color)
-    draw.ellipse([x - head_r, top_y - head_r * 2, x + head_r, top_y], fill=color)
+    lw = max(4, int(head_r * 0.55))
+    draw.line([(x - head_r * 0.5 - stride, base_y), (x - head_r * 0.5, shoulder_y)],
+              fill=OUTLINE, width=lw + 2)
+    draw.line([(x + head_r * 0.5 + stride, base_y), (x + head_r * 0.5, shoulder_y)],
+              fill=OUTLINE, width=lw + 2)
+    draw.line([(x - head_r * 0.5 - stride, base_y), (x - head_r * 0.5, shoulder_y)],
+              fill=cloth_color, width=lw)
+    draw.line([(x + head_r * 0.5 + stride, base_y), (x + head_r * 0.5, shoulder_y)],
+              fill=cloth_color, width=lw)
+    _poly(draw, [
+        (x - head_r * 1.6, shoulder_y), (x + head_r * 1.6, shoulder_y),
+        (x + head_r * 1.0, top_y), (x - head_r * 1.0, top_y),
+    ], cloth_color, width=max(4, int(head_r * 0.4)))
+    _ellip(draw, [x - head_r, top_y - head_r * 2.1, x + head_r, top_y + head_r * 0.1],
+           HEAD_SKIN, width=max(4, int(head_r * 0.35)))
+    if hat:
+        hat_y = top_y - head_r * 1.9
+        _poly(draw, [(x - head_r * 1.1, hat_y + head_r * 0.7), (x + head_r * 1.1, hat_y + head_r * 0.7),
+                      (x + head_r * 0.7, hat_y), (x - head_r * 0.7, hat_y)], hat, width=3)
     if with_spear and rnd.random() < 0.7:
         spear_h = height * rnd.uniform(1.1, 1.4)
         sx = x + head_r * 1.5
-        draw.line([(sx, base_y + 14), (sx, top_y - spear_h * 0.55)], fill=color, width=3)
-        draw.polygon([(sx - 6, top_y - spear_h * 0.55), (sx + 6, top_y - spear_h * 0.55),
-                      (sx, top_y - spear_h * 0.55 - 20)], fill=color)
+        draw.line([(sx, base_y + 14), (sx, top_y - spear_h * 0.55)], fill=OUTLINE, width=5)
+        _poly(draw, [(sx - 6, top_y - spear_h * 0.55), (sx + 6, top_y - spear_h * 0.55),
+                      (sx, top_y - spear_h * 0.55 - 20)], (150, 150, 155), width=2)
 
 
 def _camel(draw, x, base_y, scale, color):
     """Basit kervan/deve siluet."""
     leg_h = scale * 0.7
+    lw = max(4, int(scale * 0.1))
     for lx in (-scale * 0.4, -scale * 0.1, scale * 0.15, scale * 0.42):
-        draw.line([(x + lx, base_y), (x + lx, base_y - leg_h)], fill=color, width=max(3, int(scale * 0.08)))
+        draw.line([(x + lx, base_y), (x + lx, base_y - leg_h)], fill=OUTLINE, width=lw + 2)
+        draw.line([(x + lx, base_y), (x + lx, base_y - leg_h)], fill=color, width=lw)
     body_y = base_y - leg_h
-    draw.ellipse([x - scale * 0.55, body_y - scale * 0.35, x + scale * 0.1, body_y + scale * 0.05], fill=color)
-    draw.polygon([(x - scale * 0.05, body_y - scale * 0.1), (x + scale * 0.12, body_y - scale * 0.55),
-                  (x + scale * 0.25, body_y - scale * 0.1)], fill=color)
+    _ellip(draw, [x - scale * 0.55, body_y - scale * 0.35, x + scale * 0.1, body_y + scale * 0.05],
+           color, width=4)
+    _poly(draw, [(x - scale * 0.05, body_y - scale * 0.1), (x + scale * 0.12, body_y - scale * 0.55),
+                  (x + scale * 0.25, body_y - scale * 0.1)], color, width=3)
     draw.line([(x + scale * 0.3, body_y - scale * 0.2), (x + scale * 0.5, body_y - scale * 0.6)],
-               fill=color, width=max(3, int(scale * 0.08)))
-    draw.ellipse([x + scale * 0.42, body_y - scale * 0.72, x + scale * 0.58, body_y - scale * 0.56], fill=color)
+               fill=OUTLINE, width=lw + 2)
+    draw.line([(x + scale * 0.3, body_y - scale * 0.2), (x + scale * 0.5, body_y - scale * 0.6)],
+               fill=color, width=lw)
+    _ellip(draw, [x + scale * 0.42, body_y - scale * 0.72, x + scale * 0.58, body_y - scale * 0.56],
+           color, width=3)
 
 
 # ── Şablonlar ────────────────────────────────────────────────────
@@ -205,9 +246,9 @@ def scene_castle(accent, rnd):
     window = _lerp(accent, (255, 210, 110), 0.6)
     for cx, w, h in towers:
         x = int(W * cx); tw = int(W * w); th = int(H * h)
-        d.rectangle([x - tw // 2, base_y - th, x + tw // 2, base_y + 40], fill=silh)
-        d.polygon([(x - tw // 2 - 10, base_y - th), (x + tw // 2 + 10, base_y - th),
-                    (x, base_y - th - int(th * 0.35))], fill=silh)
+        _rect(d, [x - tw // 2, base_y - th, x + tw // 2, base_y + 40], silh, width=7)
+        _poly(d, [(x - tw // 2 - 10, base_y - th), (x + tw // 2 + 10, base_y - th),
+                    (x, base_y - th - int(th * 0.35))], silh, width=6)
         for wy in range(base_y - th + 30, base_y + 20, 55):
             if rnd.random() < 0.5:
                 d.rectangle([x - 6, wy, x + 6, wy + 16], fill=window)
@@ -216,6 +257,11 @@ def scene_castle(accent, rnd):
     for i in range(4):
         _bird(d, rnd.uniform(W * 0.1, W * 0.9), rnd.uniform(H * 0.12, H * 0.3), 10, (20, 15, 20))
     d.rectangle([0, base_y + 20, W, H], fill=silh)
+    cloth_choices = [(170, 60, 55), (70, 90, 130), (190, 150, 70), (90, 120, 80)]
+    gate_x = int(W * towers[2][0])
+    for i in range(4):
+        cx2 = gate_x - 90 + i * 60 + rnd.uniform(-8, 8)
+        _character(d, cx2, base_y + 32, 95 - i * 6, rnd.choice(cloth_choices), rnd)
     return img
 
 
@@ -233,10 +279,11 @@ def scene_army(accent, rnd):
     silh = (6, 4, 4)
     base_y = int(H * 0.74)
     flag_color = _lerp(accent, (255, 230, 200), 0.3)
+    cloth_choices = [(130, 40, 35), (60, 70, 100), (120, 100, 60), (80, 90, 70), (100, 60, 90)]
     for i in range(22):
         x = int(W * (i / 21) + rnd.uniform(-16, 16))
         scale = rnd.uniform(0.85, 1.15)
-        _soldier(d, x, base_y + rnd.uniform(-6, 6), 190 * scale, silh, rnd)
+        _character(d, x, base_y + rnd.uniform(-6, 6), 190 * scale, rnd.choice(cloth_choices), rnd, with_spear=True)
         if i == 11:
             _flag(d, x + 20, base_y - 300, 60, flag_color, rnd)
     d.rectangle([0, base_y + 14, W, H], fill=silh)
@@ -269,11 +316,11 @@ def scene_ship(accent, rnd):
         for x in range(0, W, 120):
             d.line([(x, y + 4), (x + 50, y - 2)], fill=_lerp(shade, (255, 255, 255), 0.12), width=2)
     cx = int(W * 0.5); hull_y = base_y - 10
-    d.polygon([(cx - 170, hull_y), (cx + 170, hull_y), (cx + 120, hull_y + 70),
-                (cx - 120, hull_y + 70)], fill=silh)
+    _poly(d, [(cx - 170, hull_y), (cx + 170, hull_y), (cx + 120, hull_y + 70),
+                (cx - 120, hull_y + 70)], silh, width=7)
     d.line([(cx, hull_y), (cx, hull_y - 300)], fill=silh, width=8)
-    d.polygon([(cx, hull_y - 300), (cx, hull_y - 60), (cx + 150, hull_y - 70)], fill=silh)
-    d.polygon([(cx, hull_y - 260), (cx, hull_y - 60), (cx - 130, hull_y - 80)], fill=silh)
+    _poly(d, [(cx, hull_y - 300), (cx, hull_y - 60), (cx + 150, hull_y - 70)], silh, width=6)
+    _poly(d, [(cx, hull_y - 260), (cx, hull_y - 60), (cx - 130, hull_y - 80)], silh, width=6)
     _flag(d, cx, hull_y - 300, 50, _lerp(accent, (255, 255, 255), 0.25), rnd)
     for i in range(3):
         _bird(d, rnd.uniform(W * 0.1, W * 0.9), rnd.uniform(H * 0.1, H * 0.25), 9, (10, 10, 15))
@@ -298,13 +345,13 @@ def scene_crown(accent, rnd):
     pts = [(cx - 200, cy + 120), (cx - 200, cy - 10), (cx - 120, cy + 40), (cx - 60, cy - 120),
            (cx, cy + 10), (cx + 60, cy - 120), (cx + 120, cy + 40), (cx + 200, cy - 10),
            (cx + 200, cy + 120)]
-    d.polygon(pts, fill=gold)
+    _poly(d, pts, gold, width=7)
     highlight = _lerp(gold, (255, 255, 255), 0.5)
     d.line([(cx - 190, cy + 20), (cx - 70, cy - 90)], fill=highlight, width=6)
-    d.rectangle([cx - 200, cy + 120, cx + 200, cy + 170], fill=gold)
+    _rect(d, [cx - 200, cy + 120, cx + 200, cy + 170], gold, width=6)
     for px, py in [(cx - 200, cy - 10), (cx - 60, cy - 120), (cx + 60, cy - 120), (cx + 200, cy - 10)]:
         gem = _lerp(accent, (255, 80, 80), 0.5)
-        d.ellipse([px - 16, py - 16, px + 16, py + 16], fill=gem)
+        _ellip(d, [px - 16, py - 16, px + 16, py + 16], gem, width=3)
         d.ellipse([px - 6, py - 10, px + 2, py - 2], fill=(255, 220, 220))
     refl = _lerp((18, 8, 16), gold, 0.18)
     d.polygon([(cx - 200, cy + 190), (cx + 200, cy + 190), (cx + 160, cy + 280), (cx - 160, cy + 280)], fill=refl)
@@ -325,17 +372,20 @@ def scene_temple(accent, rnd):
     silh = (35, 22, 16)
     lit = _lerp(silh, (255, 210, 140), 0.25)
     base_y = int(H * 0.66)
-    d.rectangle([W * 0.1, base_y, W * 0.9, base_y + 36], fill=silh)
+    _rect(d, [W * 0.1, base_y, W * 0.9, base_y + 36], silh, width=6)
     n = 7
     for i in range(n):
         x = int(W * 0.14 + i * (W * 0.72 / (n - 1)))
         col = lit if i % 2 == 0 else silh
-        d.rectangle([x - 20, base_y - 280, x + 20, base_y], fill=col)
-        d.ellipse([x - 26, base_y - 300, x + 26, base_y - 260], fill=col)
-    d.polygon([(W * 0.08, base_y - 280), (W * 0.92, base_y - 280),
-                (W * 0.96, base_y - 320), (W * 0.04, base_y - 320)], fill=silh)
+        _rect(d, [x - 20, base_y - 280, x + 20, base_y], col, width=4)
+        _ellip(d, [x - 26, base_y - 300, x + 26, base_y - 260], col, width=4)
+    _poly(d, [(W * 0.08, base_y - 280), (W * 0.92, base_y - 280),
+                (W * 0.96, base_y - 320), (W * 0.04, base_y - 320)], silh, width=6)
     for i in range(3):
         _bird(d, rnd.uniform(W * 0.1, W * 0.9), rnd.uniform(H * 0.1, H * 0.3), 9, (60, 40, 30))
+    cloth_choices = [(160, 55, 50), (60, 85, 125), (170, 140, 65)]
+    _character(d, W * 0.28, base_y + 30, 100, rnd.choice(cloth_choices), rnd)
+    _character(d, W * 0.74, base_y + 34, 95, rnd.choice(cloth_choices), rnd)
     return img
 
 
@@ -372,23 +422,24 @@ def scene_scroll(accent, rnd):
     d = ImageDraw.Draw(img)
     parchment = _lerp((225, 205, 160), accent, 0.08)
     cx, cy = int(W * 0.5), int(H * 0.52)
-    d.rounded_rectangle([cx - 320, cy - 220, cx + 320, cy + 220], radius=24, fill=parchment)
+    d.rounded_rectangle([cx - 320, cy - 220, cx + 320, cy + 220], radius=24, fill=parchment,
+                         outline=OUTLINE, width=6)
     shadow = _lerp(parchment, (0, 0, 0), 0.12)
     for i in range(6):
         y = cy - 170 + i * 55
         d.line([(cx - 260, y), (cx + 260, y)], fill=shadow, width=3)
-    d.ellipse([cx - 340, cy - 230, cx - 260, cy + 230], fill=_lerp(parchment, (0, 0, 0), 0.25))
-    d.ellipse([cx + 260, cy - 230, cx + 340, cy + 230], fill=_lerp(parchment, (0, 0, 0), 0.25))
+    _ellip(d, [cx - 340, cy - 230, cx - 260, cy + 230], _lerp(parchment, (0, 0, 0), 0.25), width=5)
+    _ellip(d, [cx + 260, cy - 230, cx + 340, cy + 230], _lerp(parchment, (0, 0, 0), 0.25), width=5)
     seal = _lerp(accent, (180, 30, 30), 0.55)
-    d.ellipse([cx + 150, cy + 120, cx + 230, cy + 200], fill=seal)
+    _ellip(d, [cx + 150, cy + 120, cx + 230, cy + 200], seal, width=4)
     d.ellipse([cx + 168, cy + 138, cx + 212, cy + 182], fill=_lerp(seal, (0, 0, 0), 0.2))
     qx, qy = cx - 260, cy + 260
     d.line([(qx, qy), (qx + 90, qy - 160)], fill=(20, 15, 10), width=6)
-    d.polygon([(qx + 90, qy - 160), (qx + 102, qy - 150), (qx + 78, qy - 142)], fill=(230, 230, 220))
+    _poly(d, [(qx + 90, qy - 160), (qx + 102, qy - 150), (qx + 78, qy - 142)], (230, 230, 220), width=2)
     candle_x, candle_y = int(W * 0.8), int(H * 0.34)
-    d.rectangle([candle_x - 14, candle_y, candle_x + 14, candle_y + 90], fill=(235, 225, 200))
-    d.polygon([(candle_x - 3, candle_y - 22), (candle_x + 3, candle_y - 22), (candle_x, candle_y - 44)],
-              fill=(255, 200, 90))
+    _rect(d, [candle_x - 14, candle_y, candle_x + 14, candle_y + 90], (235, 225, 200), width=4)
+    _poly(d, [(candle_x - 3, candle_y - 22), (candle_x + 3, candle_y - 22), (candle_x, candle_y - 44)],
+              (255, 200, 90), width=2)
     return img
 
 
@@ -407,14 +458,17 @@ def scene_fire(accent, rnd):
     buildings = [(0.12, 0.18, 0.22), (0.35, 0.14, 0.14), (0.55, 0.20, 0.26), (0.78, 0.15, 0.17), (0.95, 0.12, 0.12)]
     for cx, w, h in buildings:
         x = int(W * cx); bw = int(W * w); bh = int(H * h)
-        d.rectangle([x - bw // 2, base_y - bh, x + bw // 2, base_y + 30], fill=silh)
+        _rect(d, [x - bw // 2, base_y - bh, x + bw // 2, base_y + 30], silh, width=6)
     rnd2 = random.Random(3)
     for _ in range(18):
         fx = rnd2.uniform(W * 0.15, W * 0.85)
         fh = rnd2.uniform(30, 90)
         flame = _lerp(fire, (255, 220, 120), rnd2.uniform(0, 0.4))
-        d.polygon([(fx - 10, base_y + 20), (fx + 10, base_y + 20), (fx, base_y + 20 - fh)], fill=flame)
+        _poly(d, [(fx - 10, base_y + 20), (fx + 10, base_y + 20), (fx, base_y + 20 - fh)], flame, width=2)
     d.rectangle([0, base_y + 20, W, H], fill=silh)
+    cloth_choices = [(90, 55, 50), (70, 65, 95), (120, 95, 60)]
+    for i, cx2 in enumerate([W * 0.22, W * 0.5, W * 0.82]):
+        _character(d, cx2 + rnd.uniform(-20, 20), base_y + 30, 90, rnd.choice(cloth_choices), rnd)
     return img
 
 
