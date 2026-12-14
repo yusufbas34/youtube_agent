@@ -43,3 +43,15 @@ export function flicker(frame: number, phase: number, base = 0.75, amp = 0.25): 
 		0.2 * Math.sin(frame * 1.31 + phase * 2.3);
 	return Math.max(0, Math.min(1, base + amp * v));
 }
+
+/**
+ * Kamera hiçbir zaman tam durmuyor (ölçülmüş viral-short analizinden: kare
+ * başına ~%0,25-0,37 sürekli itme + hafif kayma). Bir sahnenin tüm içeriğini
+ * saran <g> öğesine bu transform'u verince asla statik durmaz.
+ */
+export function creepTransform(frame: number, cx: number, cy: number, rate = 0.0015, panRate = 0.25): string {
+	const scale = 1 + frame * rate;
+	const panX = Math.sin(frame * 0.012) * panRate * 10;
+	const panY = Math.cos(frame * 0.009) * panRate * 4;
+	return `translate(${cx} ${cy}) scale(${scale}) translate(${-cx + panX} ${-cy + panY})`;
+}

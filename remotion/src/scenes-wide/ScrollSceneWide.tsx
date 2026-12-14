@@ -1,6 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {lerpColor, flicker, mulberry32} from '../helpers';
+import {lerpColor, flicker, mulberry32, creepTransform} from '../helpers';
+import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -28,8 +29,11 @@ export const ScrollSceneWide: React.FC<{accent: [number, number, number]; seed: 
 					<stop offset="0%" stopColor={lerpColor(accent, [255, 200, 120], 0.6)} stopOpacity="0.55" />
 					<stop offset="100%" stopColor={lerpColor(accent, [255, 200, 120], 0.6)} stopOpacity="0" />
 				</radialGradient>
+				<ToonFilterDefs />
 			</defs>
+			<g transform={creepTransform(frame, W / 2, H / 2)}>
 			<rect width={W} height={H} fill="url(#scrollBgW)" />
+			<PaintOverlay x={0} y={0} w={W} h={H} />
 			<circle cx={candleX} cy={candleY} r={300} fill="url(#candleGlowW)" />
 			<rect x={cx - 340} y={cy - 200} width={680} height={400} rx={24} fill={parchment} stroke="#120f0e" strokeWidth={6} />
 			{[0, 1, 2, 3, 4, 5].map((i) => (
@@ -42,6 +46,7 @@ export const ScrollSceneWide: React.FC<{accent: [number, number, number]; seed: 
 				<circle key={i} cx={m.x} cy={m.y} r={2} fill="#ffdca0" opacity={flicker(frame, m.phase, 0.3, 0.3)} />
 			))}
 			<polygon points={`${candleX - 5},${candleY - 22} ${candleX + 5},${candleY - 22} ${candleX},${candleY - 22 - 24 * flameScale}`} fill="#ffc85a" />
+			</g>
 		</svg>
 	);
 };

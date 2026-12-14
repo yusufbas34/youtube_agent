@@ -1,6 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {lerpColor, flicker} from '../helpers';
+import {lerpColor, flicker, creepTransform} from '../helpers';
+import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -32,12 +33,17 @@ export const CrownSceneWide: React.FC<{accent: [number, number, number]; seed: n
 					<stop offset="0%" stopColor={gold} stopOpacity="0.5" />
 					<stop offset="100%" stopColor={gold} stopOpacity="0" />
 				</radialGradient>
+				<ToonFilterDefs />
 			</defs>
+			<g transform={creepTransform(frame, W / 2, H / 2)}>
 			<rect width={W} height={H} fill="url(#crownBgW)" />
+			<PaintOverlay x={0} y={0} w={W} h={H} />
 			<circle cx={cx} cy={cy} r={460} fill="url(#crownGlowW)" />
-			{rays.map((r, i) => (
-				<line key={i} x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} stroke={lerpColor(accent, [18, 8, 16], 0.75)} strokeWidth={3} />
-			))}
+			<g filter="url(#dofBlurSoft)">
+				{rays.map((r, i) => (
+					<line key={i} x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} stroke={lerpColor(accent, [18, 8, 16], 0.75)} strokeWidth={3} />
+				))}
+			</g>
 			<polygon points={`${cx - 200},${cy + 120} ${cx - 200},${cy - 10} ${cx - 120},${cy + 40} ${cx - 60},${cy - 120} ${cx},${cy + 10} ${cx + 60},${cy - 120} ${cx + 120},${cy + 40} ${cx + 200},${cy - 10} ${cx + 200},${cy + 120}`} fill={gold} stroke="#120f0e" strokeWidth={7} />
 			<line x1={cx - 190} y1={cy + 20} x2={cx - 70} y2={cy - 90} stroke={lerpColor(accent, [255, 255, 255], 0.5)} strokeWidth={6} />
 			<rect x={cx - 200} y={cy + 120} width={400} height={50} fill={gold} stroke="#120f0e" strokeWidth={6} />
@@ -47,6 +53,7 @@ export const CrownSceneWide: React.FC<{accent: [number, number, number]; seed: n
 					<circle cx={px - 4} cy={py - 6} r={4} fill="#ffdcdc" />
 				</g>
 			))}
+			</g>
 		</svg>
 	);
 };

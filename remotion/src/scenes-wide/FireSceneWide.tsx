@@ -1,7 +1,8 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {lerpColor, flicker, mulberry32} from '../helpers';
-import {Character} from '../components/Character';
+import {lerpColor, flicker, mulberry32, creepTransform} from '../helpers';
+import {CharacterToon} from '../components/CharacterToon';
+import {ToonFilterDefs, PaintOverlay} from '../components/ToonFilters';
 
 const W = 1920;
 const H = 1080;
@@ -31,25 +32,34 @@ export const FireSceneWide: React.FC<{accent: [number, number, number]; seed: nu
 					<stop offset="0%" stopColor={fire} stopOpacity="0.6" />
 					<stop offset="100%" stopColor={fire} stopOpacity="0" />
 				</radialGradient>
+				<ToonFilterDefs />
 			</defs>
+			<g transform={creepTransform(frame, W / 2, H / 2)}>
 			<rect width={W} height={H * 0.58} fill="url(#fireSkyW)" />
+			<PaintOverlay x={0} y={0} w={W} h={H * 0.58} />
 			<rect y={H * 0.5} width={W} height={H * 0.5} fill="#080404" />
 			<circle cx={W * 0.22} cy={H * 0.6} r={260 * flicker(frame, 1, 1, 0.08)} fill="url(#fireGlowWa)" />
 			<circle cx={W * 0.55} cy={H * 0.64} r={220 * flicker(frame, 5, 1, 0.08)} fill="url(#fireGlowWa)" />
 			<circle cx={W * 0.82} cy={H * 0.6} r={200 * flicker(frame, 8, 1, 0.08)} fill="url(#fireGlowWa)" />
-			{[0, 1, 2, 3, 4].map((i) => {
-				const cx = W * 0.5 + (i - 2) * 100;
-				return Array.from({length: 5}, (_, j) => {
-					const t = (frame * 0.4 + j * 40) % 200;
-					const y = H * 0.45 - t;
-					const r = 60 + t * 0.4;
-					const op = Math.max(0, 0.35 - (t / 200) * 0.35);
-					return <circle key={`${i}-${j}`} cx={cx} cy={y} r={r} fill="#2c2828" opacity={op} />;
-				});
+			<g filter="url(#dofBlur)">
+				{[0, 1, 2, 3, 4].map((i) => {
+					const cx = W * 0.5 + (i - 2) * 100;
+					return Array.from({length: 5}, (_, j) => {
+						const t = (frame * 0.4 + j * 40) % 200;
+						const y = H * 0.45 - t;
+						const r = 60 + t * 0.4;
+						const op = Math.max(0, 0.35 - (t / 200) * 0.35);
+						return <circle key={`${i}-${j}`} cx={cx} cy={y} r={r} fill="#2c2828" opacity={op} />;
+					});
+				})}
+			</g>
+			{buildings.map(([cx, w, h], i) => {
+				const far = i <= 1 || i >= buildings.length - 2;
+				return (
+					<rect key={i} x={W * cx - (W * w) / 2} y={baseY - H * h} width={W * w} height={H * h + 30} fill="#0a0606" stroke="#120f0e" strokeWidth={6}
+						filter={far ? 'url(#dofBlurSoft)' : undefined} />
+				);
 			})}
-			{buildings.map(([cx, w, h], i) => (
-				<rect key={i} x={W * cx - (W * w) / 2} y={baseY - H * h} width={W * w} height={H * h + 30} fill="#0a0606" stroke="#120f0e" strokeWidth={6} />
-			))}
 			{flames.map((f, i) => {
 				const flick = flicker(frame, f.phase, 0.8, 0.4);
 				return (
@@ -57,9 +67,11 @@ export const FireSceneWide: React.FC<{accent: [number, number, number]; seed: nu
 				);
 			})}
 			<rect y={baseY + 20} width={W} height={H - baseY - 20} fill="#0a0606" />
+			<PaintOverlay x={0} y={baseY + 20} w={W} h={H - baseY - 20} />
 			{[W * 0.15, W * 0.4, W * 0.65, W * 0.88].map((x, i) => (
-				<Character key={i} x={x} baseY={baseY + 28} height={85} cloth={['#5a3732', '#464160', '#785f3c'][i % 3]} phase={i * 2} walking />
+				<CharacterToon key={i} x={x} baseY={baseY + 28} height={90} cloth={['#5a3732', '#464160', '#785f3c'][i % 3]} phase={i * 2} walking mood="surprised" />
 			))}
+			</g>
 		</svg>
 	);
 };
