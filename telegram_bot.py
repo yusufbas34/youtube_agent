@@ -230,6 +230,95 @@ def _produce_tarih(chat_id: str, topic: str = None):
     threading.Thread(target=run, daemon=True).start()
 
 
+def _produce_tarih_long(chat_id: str, topic: str = None):
+    """10 dakikalık, 16:9 uzun format video üretir (haftada 1-2 kez önerilir —
+    her segment için TTS + render gerektiğinden kısa formattan çok daha uzun sürer)."""
+    if _running.get("tarih_long"):
+        send("⚠️ Zaten bir uzun format üretim çalışıyor, bekleyin.", chat_id)
+        return
+    _running["tarih_long"] = True
+    send(f"🎬 Uzun format (10dk) video üretimi başladı{(' — ' + topic) if topic else ''}...", chat_id)
+
+    def run():
+        try:
+            from history_content_generator import generate_history_content_long
+            from history_video_generator_long import create_long_history_video
+            from uploader import run_upload
+            from channel_config import TARIH_CHANNEL_ID, CHANNELS
+            import json as _json
+
+            send("🤖 Uzun senaryo üretiliyor (Wikipedia doğrulamalı)...", chat_id)
+            content = generate_history_content_long(topic=topic)
+            send(f"📝 Konu: <b>{content['title'][:70]}</b> ({len(content.get('segments',[]))} segment)", chat_id)
+            send("🎥 Türkçe video render ediliyor (~20-40 dk, çok daha uzun sürer)...", chat_id)
+
+            ts  = datetime.now().strftime("%Y%m%d_%H%M%S")
+            out = f"output/tarih/tarih_long_{ts}.mp4"
+            Path("output/tarih").mkdir(parents=True, exist_ok=True)
+            video_path = create_long_history_video(content, out, channel="tarih")
+
+            send("📤 Tarih kanalına yükleniyor...", chat_id)
+            meta = {}
+            mp = video_path.replace(".mp4", ".json")
+            if os.path.exists(mp):
+                with open(mp, "r", encoding="utf-8") as f:
+                    meta = _json.load(f)
+            cp = {
+                "title":       meta.get("title", content["title"])[:90],
+                "description": meta.get("description", ""),
+                "tags":        meta.get("tags", []),
+                "hashtags":    meta.get("hashtags", []),
+            }
+            result = run_upload(cp, video_path, scheduled_time=None,
+                               channel_id=TARIH_CHANNEL_ID, channel="tarih")
+            _save_history("tarih", video_path, result, cp["title"])
+            send(f"✅ <b>Tarih (uzun format)</b> yüklendi!\n🏛 {cp['title'][:80]}\n🔗 {result['url']}", chat_id)
+
+            send("🇬🇧 Notes of History için İngilizce üretiliyor (uzun format)...", chat_id)
+            try:
+                from english_history_content_generator import generate_english_history_content
+                en_content = generate_english_history_content(turkish_content=content, long=True)
+                if not en_content:
+                    send("⚠️ İngilizce çeviri başarısız", chat_id)
+                else:
+                    ts2 = datetime.now().strftime("%Y%m%d_%H%M%S") + "_en"
+                    out2 = f"output/notesofhistory/notes_long_{ts2}.mp4"
+                    Path("output/notesofhistory").mkdir(parents=True, exist_ok=True)
+                    send("🎥 İngilizce uzun video render ediliyor...", chat_id)
+                    vpath2 = create_long_history_video(en_content, out2, channel="notesofhistory")
+                    meta2 = {}
+                    mp2 = vpath2.replace(".mp4", ".json")
+                    if os.path.exists(mp2):
+                        with open(mp2, "r", encoding="utf-8") as f:
+                            meta2 = _json.load(f)
+                    cp2 = {
+                        "title":       meta2.get("title", en_content["title"])[:90],
+                        "description": meta2.get("description", ""),
+                        "tags":        meta2.get("tags", []),
+                        "hashtags":    meta2.get("hashtags", []),
+                    }
+                    ch_id2 = CHANNELS.get("notesofhistory", {}).get("channel_id", "")
+                    if os.path.exists("token_notesofhistory.json") and ch_id2:
+                        send("📤 Notes of History kanalına yükleniyor...", chat_id)
+                        result2 = run_upload(cp2, vpath2, scheduled_time=None,
+                                            channel_id=ch_id2, channel="notesofhistory")
+                        _save_history("notesofhistory", vpath2, result2, cp2["title"])
+                        send(f"✅ <b>Notes of History (uzun format)</b> yüklendi!\n📖 {cp2['title'][:80]}\n🔗 {result2['url']}", chat_id)
+                    else:
+                        send("⚠️ Notes token/kanal ID eksik, yerel kaydedildi", chat_id)
+            except Exception as ne:
+                send(f"❌ Notes (uzun) hatası: {str(ne)[:150]}", chat_id)
+
+        except Exception as e:
+            send(f"❌ Uzun format hatası: {str(e)[:200]}", chat_id)
+            print(f"  ⚠ telegram uzun format hata: {e}")
+            import traceback; traceback.print_exc()
+        finally:
+            _running["tarih_long"] = False
+
+    threading.Thread(target=run, daemon=True).start()
+
+
 # ── Yardımcılar ───────────────────────────────────────────────────
 
 def _save_history(channel: str, video_path: str, result: dict, title: str):
@@ -286,6 +375,8 @@ def cmd_yardim(chat_id: str):
         "🤖 <b>YouTube Agent Bot</b>\n\n"
         "/tarih — Tarih videosu üret + yükle\n"
         "/tarih &lt;konu&gt; — Belirli konuda tarih videosu\n"
+        "/uzuntarih — 10dk'lık uzun format (16:9) video üret + yükle (haftada 1-2 kez önerilir)\n"
+        "/uzuntarih &lt;konu&gt; — Belirli konuda uzun format video\n"
         "/durum — Kanal durumları\n"
         "/iptal — Çalışan işlemi durdur\n"
         "/yardim — Bu mesaj",
@@ -333,6 +424,8 @@ def handle_update(update: dict):
             _produce_tarih(chat_id, topic=args)
         else:
             cmd_tarih(chat_id)
+    elif command == "/uzuntarih":
+        _produce_tarih_long(chat_id, topic=args or None)
     elif command == "/durum":
         cmd_durum(chat_id)
     elif command == "/iptal":

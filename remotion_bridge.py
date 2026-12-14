@@ -37,8 +37,10 @@ def remotion_available() -> bool:
 
 
 def render_remotion_scene(template: str, accent_hex: str, duration_s: float,
-                           seed: int = 0, timeout: int = 90) -> str | None:
+                           seed: int = 0, timeout: int = 90,
+                           composition: str = "Scene") -> str | None:
     """Belirtilen şablonu Remotion ile render edip çıktı mp4 yolunu döner.
+    composition: "Scene" (9:16, Shorts) veya "SceneWide" (16:9, uzun format).
     Kurulum yoksa veya render başarısız olursa None döner (sessizce)."""
     if not remotion_available():
         return None
@@ -55,7 +57,7 @@ def render_remotion_scene(template: str, accent_hex: str, duration_s: float,
     }
 
     cmd = [
-        "npx", "remotion", "render", "src/index.ts", "Scene", out_path,
+        "npx", "remotion", "render", "src/index.ts", composition, out_path,
         f"--props={json.dumps(props)}",
         "--log=error",
     ]
