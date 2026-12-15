@@ -231,12 +231,36 @@ def add_to_playlist(youtube, video_id: str, playlist_id: str):
     print(f"  → Playlist'e eklendi: {playlist_id}")
 
 
-def run_upload(content_plan: dict, video_path: str, scheduled_time: str = None, channel_id: str = None, channel: str = "sozler") -> dict:
+def set_thumbnail(youtube, video_id: str, thumbnail_path: str) -> bool:
+    """Videoya özel küçük resim yükler.
+
+    YouTube özel küçük resmi yalnızca doğrulanmış kanallara açıyor; kanal
+    doğrulanmamışsa API hata döner. Bu yüzden başarısızlık yüklemeyi
+    bozmuyor, sadece uyarı basılıyor — video zaten yüklenmiş oluyor.
+    """
+    if not thumbnail_path or not os.path.exists(thumbnail_path):
+        return False
+    try:
+        youtube.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(thumbnail_path, mimetype="image/jpeg"),
+        ).execute()
+        print(f"  🖼 Küçük resim yüklendi: {os.path.basename(thumbnail_path)}")
+        return True
+    except Exception as e:
+        print(f"  ⚠ Küçük resim yüklenemedi (kanal doğrulanmamış olabilir): {e}")
+        return False
+
+
+def run_upload(content_plan: dict, video_path: str, scheduled_time: str = None, channel_id: str = None, channel: str = "sozler", thumbnail_path: str = None) -> dict:
     """Tam yükleme pipeline'ını çalıştırır."""
     print("📤 YouTube yükleme başlatılıyor...")
 
     youtube = get_authenticated_service(channel)
     result = upload_video(youtube, video_path, content_plan, scheduled_time)
+
+    if thumbnail_path:
+        result["thumbnail_set"] = set_thumbnail(youtube, result["video_id"], thumbnail_path)
 
     # Upload kaydını sakla
     upload_log_path = "upload_history.json"
