@@ -392,6 +392,41 @@ def cmd_durum(chat_id: str):
     send("\n".join(lines), chat_id)
 
 
+
+# ── Belgesel (belgesel-video/ klasöründeki elle kurgulanmış Remotion belgeselleri) ──
+BELGESELLER = {"ertugrul": "belgesel-video"}
+
+
+def cmd_belgesel(chat_id: str, isim: str = None):
+    """Hazır belgeseli (video_url varsa indirir, yoksa Remotion ile render eder) Tarih kanalına yükler."""
+    key = (isim or "ertugrul").strip().lower()
+    klasor = BELGESELLER.get(key)
+    if not klasor:
+        send(f"❌ Geçersiz belgesel: '{key}'. Kullanılabilir: {', '.join(BELGESELLER)}", chat_id)
+        return
+    if _running.get("belgesel"):
+        send("⏳ Belgesel zaten hazırlanıyor/yükleniyor, bekle...", chat_id)
+        return
+    _running["belgesel"] = True
+    send(f"🎬 Belgesel ({key}) hazırlanıyor — Tarih kanalına yüklenecek...", chat_id)
+
+    def run():
+        try:
+            import importlib.util, sys
+            yol = Path(__file__).resolve().parent / klasor / "kurgu" / "railway_uret.py"
+            spec = importlib.util.spec_from_file_location("belgesel_railway_uret", yol)
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = mod
+            spec.loader.exec_module(mod)
+            result = mod.uret_ve_yukle(bildir=lambda m: send(m, chat_id))
+            send(f"✅ Belgesel yüklendi!\n🔗 {result.get('url', '')}", chat_id)
+        except Exception as e:
+            send(f"❌ Belgesel hatası: {e}", chat_id)
+        finally:
+            _running["belgesel"] = False
+
+    threading.Thread(target=run, daemon=True).start()
+
 def cmd_iptal(chat_id: str):
     stopped = [ch for ch in list(_running.keys()) if _running.get(ch)]
     for ch in stopped:
@@ -408,6 +443,7 @@ def cmd_yardim(chat_id: str):
         "/uzuntarih &lt;konu&gt; — Belirli konuda uzun format video\n"
         "/uzunornek &lt;isim&gt; — Elle yazılmış hazır senaryoyla AI'ya hiç dokunmadan uzun video üret + sadece Tarih kanalına yükle. "
         "İsim: antikythera, pompeii, istanbul, truva, iskender, piramit (boş bırakılırsa pompeii)\n"
+        "/belgesel ertugrul — Hazır Ertuğrul belgeselini Tarih kanalına yükle\n"
         "/durum — Kanal durumları\n"
         "/iptal — Çalışan işlemi durdur\n"
         "/yardim — Bu mesaj",
@@ -465,6 +501,8 @@ def handle_update(update: dict):
             send(f"❌ Geçersiz örnek: '{key}'. Kullanılabilir: {opts}", chat_id)
         else:
             _produce_tarih_long(chat_id, manual_content_path=path)
+    elif command == "/belgesel":
+        cmd_belgesel(chat_id, args or None)
     elif command == "/durum":
         cmd_durum(chat_id)
     elif command == "/iptal":
