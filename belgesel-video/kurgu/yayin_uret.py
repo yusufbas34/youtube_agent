@@ -45,6 +45,10 @@ yayin = {
              "Ertugrul frigate", "Tarihten Notlar"],
     "hashtags": ["#Ertuğrul", "#TarihtenNotlar", "#Belgesel", "#OsmanlıTarihi", "#Japonya"],
     "kucuk_resim": "kucuk_resim.jpg",
+    # Railway'de render etmemek için: bu makinede render edilen video, belgesel-dosya dalında 95 MB'lık parçalar
+    "video_parcalari": [f"https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part{i:02d}"
+                        for i in range(7)],
+    "video_sha256": "3ede99a77fce141bce16bf55296c2fb6b7adb3b9c5bbcb71e118ce710d222e65",
 }
 json.dump(yayin, open(f"{KOK}/yayin.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(yayin["description"]), "karakter")

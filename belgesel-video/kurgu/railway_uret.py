@@ -96,10 +96,42 @@ def indir(url: str, bildir=print) -> Path:
     return son
 
 
+def parcalari_indir(urller, sha256=None, bildir=print) -> Path:
+    """GitHub dalındaki 100 MB altı parçaları indirip tek videoda birleştirir (Railway'de render gerekmez)."""
+    import hashlib, urllib.request
+    son = KOK / "out/ertugrul_belgesel.mp4"
+    son.parent.mkdir(exist_ok=True)
+    bildir(f"⬇️ Hazır video {len(urller)} parça halinde indiriliyor...")
+    h = hashlib.sha256()
+    gecici = son.with_suffix(".part")
+    with open(gecici, "wb") as f:
+        for i, url in enumerate(urller, 1):
+            for deneme in range(4):
+                try:
+                    with urllib.request.urlopen(url, timeout=180) as r:
+                        veri = r.read()
+                    break
+                except Exception:
+                    if deneme == 3:
+                        raise
+                    time.sleep(10 * (deneme + 1))
+            f.write(veri)
+            h.update(veri)
+            if i % 2 == 0 or i == len(urller):
+                bildir(f"   {i}/{len(urller)} parça indi")
+    if sha256 and h.hexdigest() != sha256:
+        raise RuntimeError("İndirilen video bozuk (sha256 tutmuyor)")
+    gecici.rename(son)
+    bildir(f"✅ Video hazır ({son.stat().st_size / 1e6:.0f} MB).")
+    return son
+
+
 def uret_ve_yukle(bildir=print) -> dict:
     yayin = json.load(open(KOK / "yayin.json", encoding="utf-8"))
     son = None
-    if yayin.get("video_url"):
+    if yayin.get("video_parcalari"):
+        son = parcalari_indir(yayin["video_parcalari"], yayin.get("video_sha256"), bildir)
+    elif yayin.get("video_url"):
         try:
             son = indir(yayin["video_url"], bildir)
         except Exception as e:
