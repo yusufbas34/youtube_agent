@@ -1,0 +1,893 @@
+{
+ "fps": 60,
+ "toplamKare": 31574,
+ "sahneler": [
+  {
+   "id": "s01",
+   "ses": "ses/s01.mp3",
+   "bas": 1.0,
+   "sure": 25.469
+  },
+  {
+   "id": "s02",
+   "ses": "ses/s02.mp3",
+   "bas": 27.269,
+   "sure": 10.762
+  },
+  {
+   "id": "s03",
+   "ses": "ses/s03.mp3",
+   "bas": 44.431,
+   "sure": 19.879
+  },
+  {
+   "id": "s04",
+   "ses": "ses/s04.mp3",
+   "bas": 65.11,
+   "sure": 15.569
+  },
+  {
+   "id": "s05",
+   "ses": "ses/s05.mp3",
+   "bas": 81.479,
+   "sure": 23.798
+  },
+  {
+   "id": "s06",
+   "ses": "ses/s06.mp3",
+   "bas": 106.077,
+   "sure": 15.961
+  },
+  {
+   "id": "s07",
+   "ses": "ses/s07.mp3",
+   "bas": 122.838,
+   "sure": 19.958
+  },
+  {
+   "id": "s08",
+   "ses": "ses/s08.mp3",
+   "bas": 143.596,
+   "sure": 9.326
+  },
+  {
+   "id": "s09",
+   "ses": "ses/s09.mp3",
+   "bas": 153.722,
+   "sure": 17.789
+  },
+  {
+   "id": "s10",
+   "ses": "ses/s10.mp3",
+   "bas": 172.311,
+   "sure": 12.669
+  },
+  {
+   "id": "s11",
+   "ses": "ses/s11.mp3",
+   "bas": 185.78,
+   "sure": 12.356
+  },
+  {
+   "id": "s12",
+   "ses": "ses/s12.mp3",
+   "bas": 198.936,
+   "sure": 15.229
+  },
+  {
+   "id": "s13",
+   "ses": "ses/s13.mp3",
+   "bas": 215.565,
+   "sure": 13.871
+  },
+  {
+   "id": "s14",
+   "ses": "ses/s14.mp3",
+   "bas": 230.836,
+   "sure": 14.602
+  },
+  {
+   "id": "s15",
+   "ses": "ses/s15.mp3",
+   "bas": 246.238,
+   "sure": 13.401
+  },
+  {
+   "id": "s16",
+   "ses": "ses/s16.mp3",
+   "bas": 260.439,
+   "sure": 18.442
+  },
+  {
+   "id": "s17",
+   "ses": "ses/s17.mp3",
+   "bas": 279.681,
+   "sure": 11.807
+  },
+  {
+   "id": "s18",
+   "ses": "ses/s18.mp3",
+   "bas": 292.288,
+   "sure": 13.322
+  },
+  {
+   "id": "s19",
+   "ses": "ses/s19.mp3",
+   "bas": 306.41,
+   "sure": 14.994
+  },
+  {
+   "id": "s20",
+   "ses": "ses/s20.mp3",
+   "bas": 322.204,
+   "sure": 14.289
+  },
+  {
+   "id": "s21",
+   "ses": "ses/s21.mp3",
+   "bas": 337.293,
+   "sure": 13.636
+  },
+  {
+   "id": "s22",
+   "ses": "ses/s22.mp3",
+   "bas": 351.729,
+   "sure": 24.268
+  },
+  {
+   "id": "s23",
+   "ses": "ses/s23.mp3",
+   "bas": 376.797,
+   "sure": 14.759
+  },
+  {
+   "id": "s24",
+   "ses": "ses/s24.mp3",
+   "bas": 394.756,
+   "sure": 9.482
+  },
+  {
+   "id": "s25",
+   "ses": "ses/s25.mp3",
+   "bas": 405.038,
+   "sure": 18.129
+  },
+  {
+   "id": "s26",
+   "ses": "ses/s26.mp3",
+   "bas": 423.967,
+   "sure": 16.849
+  },
+  {
+   "id": "s27",
+   "ses": "ses/s27.mp3",
+   "bas": 441.616,
+   "sure": 7.706
+  },
+  {
+   "id": "s28",
+   "ses": "ses/s28.mp3",
+   "bas": 450.122,
+   "sure": 17.554
+  },
+  {
+   "id": "s29",
+   "ses": "ses/s29.mp3",
+   "bas": 468.876,
+   "sure": 17.084
+  },
+  {
+   "id": "s30",
+   "ses": "ses/s30.mp3",
+   "bas": 486.76,
+   "sure": 13.322
+  },
+  {
+   "id": "s31",
+   "ses": "ses/s31.mp3",
+   "bas": 500.882,
+   "sure": 11.311
+  },
+  {
+   "id": "s32",
+   "ses": "ses/s32.mp3",
+   "bas": 512.993,
+   "sure": 8.438
+  }
+ ],
+ "cekimler": [
+  {
+   "bas": 51,
+   "bit": 347,
+   "tur": "oge",
+   "kaynak": "R03-kart-mart-1985"
+  },
+  {
+   "bas": 329,
+   "bit": 1420,
+   "tur": "oge",
+   "kaynak": "E-kalkis-tahtasi"
+  },
+  {
+   "bas": 1402,
+   "bit": 1645,
+   "tur": "oge",
+   "kaynak": "E-ucak-inis"
+  },
+  {
+   "bas": 1627,
+   "bit": 1986,
+   "tur": "resim",
+   "kaynak": "04_fener_gece_firtina.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 1968,
+   "bit": 2058,
+   "tur": "resim",
+   "kaynak": "14_gemi_okyanus_gun.jpg"
+  },
+  {
+   "bas": 2040,
+   "bit": 2255,
+   "tur": "resim",
+   "kaynak": "23_tayfun_gemi_dalga.jpg"
+  },
+  {
+   "bas": 2237,
+   "bit": 2324,
+   "tur": "resim",
+   "kaynak": "33_fener_kapisi.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 2306,
+   "bit": 2675,
+   "tur": "oge",
+   "kaynak": "baslik"
+  },
+  {
+   "bas": 2657,
+   "bit": 2838,
+   "tur": "resim",
+   "kaynak": "44_istanbul_bogaz_1891.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 2820,
+   "bit": 3112,
+   "tur": "resim",
+   "kaynak": "06_taskizak_tersanesi.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 3094,
+   "bit": 3520,
+   "tur": "resim",
+   "kaynak": "14b_osmanli_firkateyn.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel · Osmanlı fırkateyni, 1880'ler"
+  },
+  {
+   "bas": 3502,
+   "bit": 3916,
+   "tur": "resim",
+   "kaynak": "14_gemi_okyanus_gun.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 3898,
+   "bit": 4204,
+   "tur": "resim",
+   "kaynak": "44_istanbul_bogaz_1891.jpg",
+   "hareket": "sol"
+  },
+  {
+   "bas": 4186,
+   "bit": 4424,
+   "tur": "resim",
+   "kaynak": "09_mektup_mumu_muhur.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 4406,
+   "bit": 4530,
+   "tur": "resim",
+   "kaynak": "08_abdulhamid_portre.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 4512,
+   "bit": 4898,
+   "tur": "resim",
+   "kaynak": "10_meiji_portre.jpg",
+   "sigdir": true
+  },
+  {
+   "bas": 4880,
+   "bit": 5306,
+   "tur": "resim",
+   "kaynak": "18b_yildiz_sarayi.jpg",
+   "hareket": "sol"
+  },
+  {
+   "bas": 5288,
+   "bit": 5599,
+   "tur": "resim",
+   "kaynak": "11_yokohama_1890.jpg"
+  },
+  {
+   "bas": 5581,
+   "bit": 5920,
+   "tur": "resim",
+   "kaynak": "19_tokyo_1890_sokak.jpg"
+  },
+  {
+   "bas": 5902,
+   "bit": 6194,
+   "tur": "resim",
+   "kaynak": "09_mektup_mumu_muhur.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 6176,
+   "bit": 6374,
+   "tur": "oge",
+   "kaynak": "E-osman-pasa"
+  },
+  {
+   "bas": 6356,
+   "bit": 7007,
+   "tur": "oge",
+   "kaynak": "R13-harita-rota"
+  },
+  {
+   "bas": 6989,
+   "bit": 7379,
+   "tur": "resim",
+   "kaynak": "15_gemi_ici_hasta_denizci.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 7361,
+   "bit": 7600,
+   "tur": "resim",
+   "kaynak": "11_yokohama_1890.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 7582,
+   "bit": 7734,
+   "tur": "oge",
+   "kaynak": "R16-kart-7-haziran-1890"
+  },
+  {
+   "bas": 7716,
+   "bit": 7898,
+   "tur": "resim",
+   "kaynak": "40_kobe_1890.jpg"
+  },
+  {
+   "bas": 7880,
+   "bit": 8123,
+   "tur": "resim",
+   "kaynak": "18_meiji_saray_kabul.jpg"
+  },
+  {
+   "bas": 8105,
+   "bit": 8310,
+   "tur": "resim",
+   "kaynak": "10_meiji_portre.jpg",
+   "sigdir": true
+  },
+  {
+   "bas": 8292,
+   "bit": 8625,
+   "tur": "resim",
+   "kaynak": "09_mektup_mumu_muhur.jpg"
+  },
+  {
+   "bas": 8607,
+   "bit": 8802,
+   "tur": "resim",
+   "kaynak": "19_tokyo_1890_sokak.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 8784,
+   "bit": 8970,
+   "tur": "resim",
+   "kaynak": "18_meiji_saray_kabul.jpg"
+  },
+  {
+   "bas": 8952,
+   "bit": 9062,
+   "tur": "resim",
+   "kaynak": "37_koy_evi_yemek.jpg",
+   "sigdir": true
+  },
+  {
+   "bas": 9044,
+   "bit": 9232,
+   "tur": "resim",
+   "kaynak": "21_gemi_limandan_ayrilis.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 9214,
+   "bit": 9578,
+   "tur": "oge",
+   "kaynak": "R20-kart-15-eylul-1890"
+  },
+  {
+   "bas": 9560,
+   "bit": 9938,
+   "tur": "resim",
+   "kaynak": "21_gemi_limandan_ayrilis.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 9920,
+   "bit": 10348,
+   "tur": "oge",
+   "kaynak": "R22-harita-kiyi-rota"
+  },
+  {
+   "bas": 10330,
+   "bit": 10660,
+   "tur": "resim",
+   "kaynak": "23_tayfun_gemi_dalga.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 10642,
+   "bit": 10780,
+   "tur": "resim",
+   "kaynak": "24_guverte_dalga.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 10762,
+   "bit": 11156,
+   "tur": "resim",
+   "kaynak": "15_gemi_ici_hasta_denizci.jpg",
+   "hareket": "uzak",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 11138,
+   "bit": 11357,
+   "tur": "resim",
+   "kaynak": "33_fener_kapisi.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 11339,
+   "bit": 11936,
+   "tur": "oge",
+   "kaynak": "R26-harita-kasinozaki"
+  },
+  {
+   "bas": 11936,
+   "bit": 12327,
+   "tur": "oge",
+   "kaynak": "R29-kart-16-eylul-1890",
+   "kesme": true
+  },
+  {
+   "bas": 12325,
+   "bit": 12555,
+   "tur": "resim",
+   "kaynak": "28_gemi_parcalaniyor.jpg",
+   "kesme": true,
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 12537,
+   "bit": 12943,
+   "tur": "resim",
+   "kaynak": "27_kayaliklar_gece.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 12925,
+   "bit": 13859,
+   "tur": "oge",
+   "kaynak": "R30-sayac-kayip"
+  },
+  {
+   "bas": 13841,
+   "bit": 14176,
+   "tur": "resim",
+   "kaynak": "31_enkaz_sabah_sahil.jpg",
+   "hareket": "sag",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 14158,
+   "bit": 14438,
+   "tur": "resim",
+   "kaynak": "32_kayalik_tirmanis.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 14420,
+   "bit": 14627,
+   "tur": "resim",
+   "kaynak": "04_fener_gece_firtina.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 14609,
+   "bit": 14783,
+   "tur": "resim",
+   "kaynak": "33_fener_kapisi.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 14765,
+   "bit": 14927,
+   "tur": "resim",
+   "kaynak": "33_fener_kapisi.jpg",
+   "hareket": "uzak",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 14909,
+   "bit": 15326,
+   "tur": "resim",
+   "kaynak": "34_koyluler_fener_isik.jpg",
+   "sigdir": true
+  },
+  {
+   "bas": 15308,
+   "bit": 15635,
+   "tur": "resim",
+   "kaynak": "36_oshima_koy_1890.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 15617,
+   "bit": 15823,
+   "tur": "resim",
+   "kaynak": "36b_koy_yasami.jpg",
+   "hareket": "sag",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 15805,
+   "bit": 16207,
+   "tur": "resim",
+   "kaynak": "37_koy_evi_yemek.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 16189,
+   "bit": 16389,
+   "tur": "resim",
+   "kaynak": "36_oshima_koy_1890.jpg",
+   "hareket": "sol",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 16371,
+   "bit": 16790,
+   "tur": "resim",
+   "kaynak": "35_yarali_tasima.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 16772,
+   "bit": 16987,
+   "tur": "resim",
+   "kaynak": "33_fener_kapisi.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 16969,
+   "bit": 17236,
+   "tur": "resim",
+   "kaynak": "31_enkaz_sabah_sahil.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 17218,
+   "bit": 17546,
+   "tur": "resim",
+   "kaynak": "62_kapanis_deniz_gunbatimi.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 17528,
+   "bit": 18012,
+   "tur": "resim",
+   "kaynak": "40_kobe_1890.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 17994,
+   "bit": 18199,
+   "tur": "resim",
+   "kaynak": "11_yokohama_1890.jpg"
+  },
+  {
+   "bas": 18181,
+   "bit": 18394,
+   "tur": "resim",
+   "kaynak": "14_gemi_okyanus_gun.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 18376,
+   "bit": 18778,
+   "tur": "resim",
+   "kaynak": "10_meiji_portre.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 18760,
+   "bit": 18912,
+   "tur": "resim",
+   "kaynak": "21_gemi_limandan_ayrilis.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 18894,
+   "bit": 19341,
+   "tur": "resim",
+   "kaynak": "14_gemi_okyanus_gun.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 19323,
+   "bit": 19956,
+   "tur": "oge",
+   "kaynak": "R43-harita-donus"
+  },
+  {
+   "bas": 19938,
+   "bit": 20247,
+   "tur": "resim",
+   "kaynak": "44_istanbul_bogaz_1891.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 20229,
+   "bit": 20811,
+   "tur": "oge",
+   "kaynak": "E-anit"
+  },
+  {
+   "bas": 20793,
+   "bit": 21113,
+   "tur": "resim",
+   "kaynak": "62_kapanis_deniz_gunbatimi.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 21095,
+   "bit": 21314,
+   "tur": "resim",
+   "kaynak": "36_oshima_koy_1890.jpg",
+   "hareket": "uzak",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 21296,
+   "bit": 21641,
+   "tur": "oge",
+   "kaynak": "E-yamada"
+  },
+  {
+   "bas": 21623,
+   "bit": 21919,
+   "tur": "resim",
+   "kaynak": "07_istanbul_1889_halic.jpg"
+  },
+  {
+   "bas": 21901,
+   "bit": 22250,
+   "tur": "resim",
+   "kaynak": "18b_yildiz_sarayi.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 22232,
+   "bit": 22617,
+   "tur": "resim",
+   "kaynak": "47_samuray_zirhi.jpg",
+   "sigdir": true,
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel · Japon zırhı (gusoku), 19. yy"
+  },
+  {
+   "bas": 22599,
+   "bit": 23174,
+   "tur": "oge",
+   "kaynak": "R48-iki-bayrak"
+  },
+  {
+   "bas": 23156,
+   "bit": 23694,
+   "tur": "resim",
+   "kaynak": "04_fener_gece_firtina.jpg",
+   "hareket": "uzak",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 23676,
+   "bit": 23958,
+   "tur": "oge",
+   "kaynak": "R49-kart-95-yil"
+  },
+  {
+   "bas": 23940,
+   "bit": 24561,
+   "tur": "oge",
+   "kaynak": "E-iran-irak-savas"
+  },
+  {
+   "bas": 24543,
+   "bit": 25447,
+   "tur": "oge",
+   "kaynak": "R51-harita-yasak-bolge"
+  },
+  {
+   "bas": 25429,
+   "bit": 26395,
+   "tur": "oge",
+   "kaynak": "E-kalkis-tahtasi"
+  },
+  {
+   "bas": 26377,
+   "bit": 26506,
+   "tur": "oge",
+   "kaynak": "E-iran-irak-savas"
+  },
+  {
+   "bas": 26488,
+   "bit": 26842,
+   "tur": "oge",
+   "kaynak": "E-ozal"
+  },
+  {
+   "bas": 26824,
+   "bit": 27016,
+   "tur": "oge",
+   "kaynak": "E-ucak-kalkis"
+  },
+  {
+   "bas": 26998,
+   "bit": 27487,
+   "tur": "oge",
+   "kaynak": "E-ucak-kalkis"
+  },
+  {
+   "bas": 27469,
+   "bit": 27588,
+   "tur": "oge",
+   "kaynak": "E-ucak-inis"
+  },
+  {
+   "bas": 27570,
+   "bit": 28002,
+   "tur": "oge",
+   "kaynak": "R57-sayac-215"
+  },
+  {
+   "bas": 28001,
+   "bit": 28142,
+   "tur": "oge",
+   "kaynak": "E-ucak-kalkis",
+   "kesme": true
+  },
+  {
+   "bas": 28124,
+   "bit": 28674,
+   "tur": "resim",
+   "kaynak": "62_kapanis_deniz_gunbatimi.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 28656,
+   "bit": 28900,
+   "tur": "resim",
+   "kaynak": "14_gemi_okyanus_gun.jpg",
+   "hareket": "yakin",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 28882,
+   "bit": 28986,
+   "tur": "resim",
+   "kaynak": "23_tayfun_gemi_dalga.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 28968,
+   "bit": 29068,
+   "tur": "resim",
+   "kaynak": "33_fener_kapisi.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 29050,
+   "bit": 29215,
+   "tur": "resim",
+   "kaynak": "36_oshima_koy_1890.jpg",
+   "altyazi": "Temsilî görsel"
+  },
+  {
+   "bas": 29197,
+   "bit": 29690,
+   "tur": "oge",
+   "kaynak": "E-kazi"
+  },
+  {
+   "bas": 29672,
+   "bit": 30062,
+   "tur": "oge",
+   "kaynak": "E-muze"
+  },
+  {
+   "bas": 30044,
+   "bit": 30321,
+   "tur": "oge",
+   "kaynak": "R61-film-karti"
+  },
+  {
+   "bas": 30303,
+   "bit": 30789,
+   "tur": "oge",
+   "kaynak": "E-ucak-kalkis"
+  },
+  {
+   "bas": 30771,
+   "bit": 30952,
+   "tur": "resim",
+   "kaynak": "62_kapanis_deniz_gunbatimi.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 30934,
+   "bit": 31574,
+   "tur": "oge",
+   "kaynak": "R63-kapanis-mektup"
+  }
+ ],
+ "bolumler": [
+  {
+   "ad": "bolum1",
+   "bas": 0,
+   "bit": 7346
+  },
+  {
+   "ad": "bolum2",
+   "bas": 7346,
+   "bit": 14750
+  },
+  {
+   "ad": "bolum3",
+   "bas": 14750,
+   "bit": 22584
+  },
+  {
+   "ad": "bolum4",
+   "bas": 22584,
+   "bit": 31574
+  }
+ ]
+}

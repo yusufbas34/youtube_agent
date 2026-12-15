@@ -1,0 +1,4819 @@
+{
+ "s01": {
+  "metin": "[serious] [slowly] Mart 1985. Tahran. Şehrin havaalanı insanla dolu. Bavullar, çocuklar, telefon kuyrukları. Herkesin aklında aynı soru var: Süre dolmadan buradan nasıl çıkacağız? Kalabalığın içinde iki yüzü aşkın Japon var. Hiçbir havayolu onlara yer vermiyor. Saat ilerliyor. Ve sonra, pistte, hiç beklemedikleri bir uçak beliriyor.",
+  "sure": 25.469,
+  "kelimeler": [
+   {
+    "w": "Mart",
+    "s": 0.24,
+    "e": 0.64
+   },
+   {
+    "w": "1985.",
+    "s": 0.88,
+    "e": 3.04
+   },
+   {
+    "w": "Tahran.",
+    "s": 3.12,
+    "e": 4.12
+   },
+   {
+    "w": "Şehrin",
+    "s": 4.64,
+    "e": 5.04
+   },
+   {
+    "w": "havaalanı",
+    "s": 5.12,
+    "e": 5.68
+   },
+   {
+    "w": "insanla",
+    "s": 5.76,
+    "e": 6.24
+   },
+   {
+    "w": "dolu.",
+    "s": 6.32,
+    "e": 6.96
+   },
+   {
+    "w": "Bavullar,",
+    "s": 7,
+    "e": 7.68
+   },
+   {
+    "w": "çocuklar,",
+    "s": 7.72,
+    "e": 8.48
+   },
+   {
+    "w": "telefon",
+    "s": 8.6,
+    "e": 8.88
+   },
+   {
+    "w": "kuyrukları.",
+    "s": 8.96,
+    "e": 10
+   },
+   {
+    "w": "Herkesin",
+    "s": 10.12,
+    "e": 10.48
+   },
+   {
+    "w": "aklında",
+    "s": 10.6,
+    "e": 10.96
+   },
+   {
+    "w": "aynı",
+    "s": 11.04,
+    "e": 11.2
+   },
+   {
+    "w": "soru",
+    "s": 11.28,
+    "e": 11.44
+   },
+   {
+    "w": "var:",
+    "s": 11.52,
+    "e": 12.24
+   },
+   {
+    "w": "Süre",
+    "s": 12.32,
+    "e": 12.48
+   },
+   {
+    "w": "dolmadan",
+    "s": 12.56,
+    "e": 12.96
+   },
+   {
+    "w": "buradan",
+    "s": 13.04,
+    "e": 13.36
+   },
+   {
+    "w": "nasıl",
+    "s": 13.44,
+    "e": 13.68
+   },
+   {
+    "w": "çıkacağız?",
+    "s": 13.76,
+    "e": 14.56
+   },
+   {
+    "w": "Kalabalığın",
+    "s": 14.88,
+    "e": 15.44
+   },
+   {
+    "w": "içinde",
+    "s": 15.48,
+    "e": 15.92
+   },
+   {
+    "w": "iki",
+    "s": 16.04,
+    "e": 16.16
+   },
+   {
+    "w": "yüzü",
+    "s": 16.24,
+    "e": 16.4
+   },
+   {
+    "w": "aşkın",
+    "s": 16.44,
+    "e": 16.8
+   },
+   {
+    "w": "Japon",
+    "s": 16.84,
+    "e": 17.12
+   },
+   {
+    "w": "var.",
+    "s": 17.2,
+    "e": 17.84
+   },
+   {
+    "w": "Hiçbir",
+    "s": 17.92,
+    "e": 18.24
+   },
+   {
+    "w": "havayolu",
+    "s": 18.32,
+    "e": 18.72
+   },
+   {
+    "w": "onlara",
+    "s": 18.8,
+    "e": 19.04
+   },
+   {
+    "w": "yer",
+    "s": 19.16,
+    "e": 19.28
+   },
+   {
+    "w": "vermiyor.",
+    "s": 19.36,
+    "e": 20.24
+   },
+   {
+    "w": "Saat",
+    "s": 20.32,
+    "e": 20.56
+   },
+   {
+    "w": "ilerliyor.",
+    "s": 20.64,
+    "e": 21.6
+   },
+   {
+    "w": "Ve",
+    "s": 21.68,
+    "e": 21.76
+   },
+   {
+    "w": "sonra,",
+    "s": 21.84,
+    "e": 22.48
+   },
+   {
+    "w": "pistte,",
+    "s": 22.52,
+    "e": 23.2
+   },
+   {
+    "w": "hiç",
+    "s": 23.28,
+    "e": 23.44
+   },
+   {
+    "w": "beklemedikleri",
+    "s": 23.52,
+    "e": 24.24
+   },
+   {
+    "w": "bir",
+    "s": 24.32,
+    "e": 24.4
+   },
+   {
+    "w": "uçak",
+    "s": 24.48,
+    "e": 24.72
+   },
+   {
+    "w": "beliriyor.",
+    "s": 24.8,
+    "e": 25.52
+   }
+  ]
+ },
+ "s02": {
+  "metin": "[softly] Bu uçağın oraya neden geldiğini anlamak için, doksan beş yıl geriye gitmemiz gerekiyor. Bir gemiye. Bir fırtınaya. Ve fırtınanın ortasında yanan tek bir fenere.",
+  "sure": 10.762,
+  "kelimeler": [
+   {
+    "w": "Bu",
+    "s": 0.16,
+    "e": 0.24
+   },
+   {
+    "w": "uçağın",
+    "s": 0.32,
+    "e": 0.64
+   },
+   {
+    "w": "oraya",
+    "s": 0.72,
+    "e": 0.96
+   },
+   {
+    "w": "neden",
+    "s": 1,
+    "e": 1.28
+   },
+   {
+    "w": "geldiğini",
+    "s": 1.36,
+    "e": 1.76
+   },
+   {
+    "w": "anlamak",
+    "s": 1.84,
+    "e": 2.16
+   },
+   {
+    "w": "için,",
+    "s": 2.2,
+    "e": 2.48
+   },
+   {
+    "w": "doksan",
+    "s": 2.8,
+    "e": 3.12
+   },
+   {
+    "w": "beş",
+    "s": 3.2,
+    "e": 3.36
+   },
+   {
+    "w": "yıl",
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "w": "geriye",
+    "s": 3.6,
+    "e": 3.84
+   },
+   {
+    "w": "gitmemiz",
+    "s": 3.92,
+    "e": 4.24
+   },
+   {
+    "w": "gerekiyor.",
+    "s": 4.32,
+    "e": 5.16
+   },
+   {
+    "w": "Bir",
+    "s": 5.44,
+    "e": 5.6
+   },
+   {
+    "w": "gemiye.",
+    "s": 5.68,
+    "e": 6.44
+   },
+   {
+    "w": "Bir",
+    "s": 6.72,
+    "e": 6.8
+   },
+   {
+    "w": "fırtınaya.",
+    "s": 6.88,
+    "e": 7.76
+   },
+   {
+    "w": "Ve",
+    "s": 8,
+    "e": 8.08
+   },
+   {
+    "w": "fırtınanın",
+    "s": 8.16,
+    "e": 8.72
+   },
+   {
+    "w": "ortasında",
+    "s": 8.8,
+    "e": 9.2
+   },
+   {
+    "w": "yanan",
+    "s": 9.28,
+    "e": 9.6
+   },
+   {
+    "w": "tek",
+    "s": 9.76,
+    "e": 9.92
+   },
+   {
+    "w": "bir",
+    "s": 10,
+    "e": 10.08
+   },
+   {
+    "w": "fenere.",
+    "s": 10.16,
+    "e": 10.8
+   }
+  ]
+ },
+ "s03": {
+  "metin": "İstanbul, 1863. Taşkızak Tersanesi'nde ahşap gövdeli bir fırkateyn suya indiriliyor. Adı, Osmanlı hanedanının atasından geliyor: Ertuğrul. Yıllarca donanmada hizmet edecek. Ama onu tarihe geçirecek olan yolculuk, suya indirilmesinden yirmi altı yıl sonra başlayacak.",
+  "sure": 19.879,
+  "kelimeler": [
+   {
+    "w": "İstanbul,",
+    "s": 0,
+    "e": 0.8
+   },
+   {
+    "w": "1863.",
+    "s": 0.88,
+    "e": 2.64
+   },
+   {
+    "w": "Taşkızak",
+    "s": 2.72,
+    "e": 3.2
+   },
+   {
+    "w": "Tersanesi'nde",
+    "s": 3.24,
+    "e": 4.08
+   },
+   {
+    "w": "ahşap",
+    "s": 4.32,
+    "e": 4.72
+   },
+   {
+    "w": "gövdeli",
+    "s": 4.76,
+    "e": 5.12
+   },
+   {
+    "w": "bir",
+    "s": 5.2,
+    "e": 5.28
+   },
+   {
+    "w": "fırkateyn",
+    "s": 5.36,
+    "e": 5.84
+   },
+   {
+    "w": "suya",
+    "s": 5.92,
+    "e": 6.16
+   },
+   {
+    "w": "indiriliyor.",
+    "s": 6.24,
+    "e": 7.04
+   },
+   {
+    "w": "Adı,",
+    "s": 7.28,
+    "e": 7.68
+   },
+   {
+    "w": "Osmanlı",
+    "s": 7.92,
+    "e": 8.32
+   },
+   {
+    "w": "hanedanının",
+    "s": 8.4,
+    "e": 9.12
+   },
+   {
+    "w": "atasından",
+    "s": 9.2,
+    "e": 9.76
+   },
+   {
+    "w": "geliyor:",
+    "s": 9.8,
+    "e": 10.56
+   },
+   {
+    "w": "Ertuğrul.",
+    "s": 10.6,
+    "e": 11.48
+   },
+   {
+    "w": "Yıllarca",
+    "s": 11.76,
+    "e": 12.24
+   },
+   {
+    "w": "donanmada",
+    "s": 12.32,
+    "e": 12.8
+   },
+   {
+    "w": "hizmet",
+    "s": 12.88,
+    "e": 13.2
+   },
+   {
+    "w": "edecek.",
+    "s": 13.32,
+    "e": 13.88
+   },
+   {
+    "w": "Ama",
+    "s": 14.08,
+    "e": 14.32
+   },
+   {
+    "w": "onu",
+    "s": 14.48,
+    "e": 14.64
+   },
+   {
+    "w": "tarihe",
+    "s": 14.72,
+    "e": 15.04
+   },
+   {
+    "w": "geçirecek",
+    "s": 15.12,
+    "e": 15.6
+   },
+   {
+    "w": "olan",
+    "s": 15.68,
+    "e": 15.84
+   },
+   {
+    "w": "yolculuk,",
+    "s": 15.92,
+    "e": 16.64
+   },
+   {
+    "w": "suya",
+    "s": 16.72,
+    "e": 16.96
+   },
+   {
+    "w": "indirilmesinden",
+    "s": 17.04,
+    "e": 17.84
+   },
+   {
+    "w": "yirmi",
+    "s": 18,
+    "e": 18.24
+   },
+   {
+    "w": "altı",
+    "s": 18.32,
+    "e": 18.48
+   },
+   {
+    "w": "yıl",
+    "s": 18.56,
+    "e": 18.64
+   },
+   {
+    "w": "sonra",
+    "s": 18.72,
+    "e": 19.04
+   },
+   {
+    "w": "başlayacak.",
+    "s": 19.12,
+    "e": 19.92
+   }
+  ]
+ },
+ "s04": {
+  "metin": "Temmuz 1889. Ertuğrul İstanbul'dan ayrılıyor. Taşıdığı en değerli yük ne top ne cephane. Sultan İkinci Abdülhamid'in, Japonya İmparatoru Meiji'ye yazdığı bir mektup ve imparatora sunulacak bir nişan.",
+  "sure": 15.569,
+  "kelimeler": [
+   {
+    "w": "Temmuz",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "1889.",
+    "s": 0.48,
+    "e": 2.4
+   },
+   {
+    "w": "Ertuğrul",
+    "s": 2.48,
+    "e": 2.96
+   },
+   {
+    "w": "İstanbul'dan",
+    "s": 3.12,
+    "e": 3.68
+   },
+   {
+    "w": "ayrılıyor.",
+    "s": 3.76,
+    "e": 4.56
+   },
+   {
+    "w": "Taşıdığı",
+    "s": 4.8,
+    "e": 5.36
+   },
+   {
+    "w": "en",
+    "s": 5.44,
+    "e": 5.52
+   },
+   {
+    "w": "değerli",
+    "s": 5.6,
+    "e": 6
+   },
+   {
+    "w": "yük",
+    "s": 6.12,
+    "e": 6.24
+   },
+   {
+    "w": "ne",
+    "s": 6.48,
+    "e": 6.64
+   },
+   {
+    "w": "top",
+    "s": 6.72,
+    "e": 6.96
+   },
+   {
+    "w": "ne",
+    "s": 7.2,
+    "e": 7.28
+   },
+   {
+    "w": "cephane.",
+    "s": 7.44,
+    "e": 8.16
+   },
+   {
+    "w": "Sultan",
+    "s": 8.48,
+    "e": 8.88
+   },
+   {
+    "w": "İkinci",
+    "s": 8.96,
+    "e": 9.28
+   },
+   {
+    "w": "Abdülhamid'in,",
+    "s": 9.36,
+    "e": 10.12
+   },
+   {
+    "w": "Japonya",
+    "s": 10.24,
+    "e": 10.72
+   },
+   {
+    "w": "İmparatoru",
+    "s": 10.76,
+    "e": 11.36
+   },
+   {
+    "w": "Meiji'ye",
+    "s": 11.44,
+    "e": 11.893
+   },
+   {
+    "w": "yazdığı",
+    "s": 11.92,
+    "e": 12.32
+   },
+   {
+    "w": "bir",
+    "s": 12.4,
+    "e": 12.48
+   },
+   {
+    "w": "mektup",
+    "s": 12.56,
+    "e": 12.96
+   },
+   {
+    "w": "ve",
+    "s": 13.28,
+    "e": 13.44
+   },
+   {
+    "w": "imparatora",
+    "s": 13.6,
+    "e": 14.16
+   },
+   {
+    "w": "sunulacak",
+    "s": 14.24,
+    "e": 14.72
+   },
+   {
+    "w": "bir",
+    "s": 14.8,
+    "e": 14.88
+   },
+   {
+    "w": "nişan.",
+    "s": 14.96,
+    "e": 15.52
+   }
+  ]
+ },
+ "s05": {
+  "metin": "O yıllarda iki ülke birbirine çok uzak. Biri, ayakta kalmaya çalışan köklü bir imparatorluk. Diğeri, kapılarını dünyaya yeni açmış, hızla değişen bir ada ülkesi. Ama ikisi de aynı şeyi arıyor: Batı'nın gölgesinde kendi yolunu çizmeyi. Bu mektup, iki ülke arasında kurulacak bir dostluğun ilk adımı olacak. Heyetin başında Osman Paşa var.",
+  "sure": 23.798,
+  "kelimeler": [
+   {
+    "w": "O",
+    "s": 0,
+    "e": 0.08
+   },
+   {
+    "w": "yıllarda",
+    "s": 0.16,
+    "e": 0.7
+   },
+   {
+    "w": "iki",
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "w": "ülke",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "w": "birbirine",
+    "s": 1.52,
+    "e": 2
+   },
+   {
+    "w": "çok",
+    "s": 2.08,
+    "e": 2.28
+   },
+   {
+    "w": "uzak.",
+    "s": 2.32,
+    "e": 2.72
+   },
+   {
+    "w": "Biri,",
+    "s": 2.96,
+    "e": 3.6
+   },
+   {
+    "w": "ayakta",
+    "s": 3.68,
+    "e": 4.08
+   },
+   {
+    "w": "kalmaya",
+    "s": 4.16,
+    "e": 4.48
+   },
+   {
+    "w": "çalışan",
+    "s": 4.56,
+    "e": 4.96
+   },
+   {
+    "w": "köklü",
+    "s": 5.04,
+    "e": 5.4
+   },
+   {
+    "w": "bir",
+    "s": 5.44,
+    "e": 5.52
+   },
+   {
+    "w": "imparatorluk.",
+    "s": 5.6,
+    "e": 6.4
+   },
+   {
+    "w": "Diğeri,",
+    "s": 6.8,
+    "e": 7.32
+   },
+   {
+    "w": "kapılarını",
+    "s": 7.44,
+    "e": 7.92
+   },
+   {
+    "w": "dünyaya",
+    "s": 8,
+    "e": 8.48
+   },
+   {
+    "w": "yeni",
+    "s": 8.56,
+    "e": 8.72
+   },
+   {
+    "w": "açmış,",
+    "s": 8.8,
+    "e": 9.44
+   },
+   {
+    "w": "hızla",
+    "s": 9.48,
+    "e": 9.76
+   },
+   {
+    "w": "değişen",
+    "s": 9.84,
+    "e": 10.24
+   },
+   {
+    "w": "bir",
+    "s": 10.32,
+    "e": 10.4
+   },
+   {
+    "w": "ada",
+    "s": 10.48,
+    "e": 10.64
+   },
+   {
+    "w": "ülkesi.",
+    "s": 10.72,
+    "e": 11.44
+   },
+   {
+    "w": "Ama",
+    "s": 11.68,
+    "e": 11.92
+   },
+   {
+    "w": "ikisi",
+    "s": 12,
+    "e": 12.32
+   },
+   {
+    "w": "de",
+    "s": 12.4,
+    "e": 12.48
+   },
+   {
+    "w": "aynı",
+    "s": 12.64,
+    "e": 12.88
+   },
+   {
+    "w": "şeyi",
+    "s": 12.92,
+    "e": 13.12
+   },
+   {
+    "w": "arıyor:",
+    "s": 13.2,
+    "e": 13.92
+   },
+   {
+    "w": "Batı'nın",
+    "s": 14,
+    "e": 14.4
+   },
+   {
+    "w": "gölgesinde",
+    "s": 14.48,
+    "e": 15.12
+   },
+   {
+    "w": "kendi",
+    "s": 15.28,
+    "e": 15.6
+   },
+   {
+    "w": "yolunu",
+    "s": 15.64,
+    "e": 15.92
+   },
+   {
+    "w": "çizmeyi.",
+    "s": 16,
+    "e": 16.76
+   },
+   {
+    "w": "Bu",
+    "s": 17.04,
+    "e": 17.12
+   },
+   {
+    "w": "mektup,",
+    "s": 17.16,
+    "e": 17.76
+   },
+   {
+    "w": "iki",
+    "s": 17.84,
+    "e": 18.08
+   },
+   {
+    "w": "ülke",
+    "s": 18.16,
+    "e": 18.4
+   },
+   {
+    "w": "arasında",
+    "s": 18.52,
+    "e": 18.8
+   },
+   {
+    "w": "kurulacak",
+    "s": 18.88,
+    "e": 19.36
+   },
+   {
+    "w": "bir",
+    "s": 19.44,
+    "e": 19.52
+   },
+   {
+    "w": "dostluğun",
+    "s": 19.56,
+    "e": 20.08
+   },
+   {
+    "w": "ilk",
+    "s": 20.16,
+    "e": 20.32
+   },
+   {
+    "w": "adımı",
+    "s": 20.4,
+    "e": 20.64
+   },
+   {
+    "w": "olacak.",
+    "s": 20.72,
+    "e": 21.52
+   },
+   {
+    "w": "Heyetin",
+    "s": 21.6,
+    "e": 22
+   },
+   {
+    "w": "başında",
+    "s": 22.08,
+    "e": 22.56
+   },
+   {
+    "w": "Osman",
+    "s": 22.64,
+    "e": 22.96
+   },
+   {
+    "w": "Paşa",
+    "s": 23.04,
+    "e": 23.28
+   },
+   {
+    "w": "var.",
+    "s": 23.44,
+    "e": 23.84
+   }
+  ]
+ },
+ "s06": {
+  "metin": "Yol çok uzun. Aylar boyunca liman liman ilerliyorlar. Gemi yaşlı, yolculuk yorucu. Ve yolda başka bir düşman çıkıyor karşılarına: salgın. Hastalık mürettebatın arasında yayılıyor. Bir düzine kadar denizci hayatını kaybediyor.",
+  "sure": 15.961,
+  "kelimeler": [
+   {
+    "w": "Yol",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "çok",
+    "s": 0.32,
+    "e": 0.48
+   },
+   {
+    "w": "uzun.",
+    "s": 0.56,
+    "e": 1.2
+   },
+   {
+    "w": "Aylar",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "w": "boyunca",
+    "s": 1.68,
+    "e": 2.08
+   },
+   {
+    "w": "liman",
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "w": "liman",
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "w": "ilerliyorlar.",
+    "s": 2.96,
+    "e": 3.84
+   },
+   {
+    "w": "Gemi",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "w": "yaşlı,",
+    "s": 4.4,
+    "e": 5.12
+   },
+   {
+    "w": "yolculuk",
+    "s": 5.2,
+    "e": 5.68
+   },
+   {
+    "w": "yorucu.",
+    "s": 5.76,
+    "e": 6.4
+   },
+   {
+    "w": "Ve",
+    "s": 6.64,
+    "e": 6.72
+   },
+   {
+    "w": "yolda",
+    "s": 6.8,
+    "e": 7.2
+   },
+   {
+    "w": "başka",
+    "s": 7.28,
+    "e": 7.52
+   },
+   {
+    "w": "bir",
+    "s": 7.6,
+    "e": 7.68
+   },
+   {
+    "w": "düşman",
+    "s": 7.76,
+    "e": 8.08
+   },
+   {
+    "w": "çıkıyor",
+    "s": 8.16,
+    "e": 8.4
+   },
+   {
+    "w": "karşılarına:",
+    "s": 8.48,
+    "e": 9.52
+   },
+   {
+    "w": "salgın.",
+    "s": 9.6,
+    "e": 10.32
+   },
+   {
+    "w": "Hastalık",
+    "s": 10.56,
+    "e": 11.04
+   },
+   {
+    "w": "mürettebatın",
+    "s": 11.12,
+    "e": 11.76
+   },
+   {
+    "w": "arasında",
+    "s": 11.84,
+    "e": 12.24
+   },
+   {
+    "w": "yayılıyor.",
+    "s": 12.28,
+    "e": 13
+   },
+   {
+    "w": "Bir",
+    "s": 13.2,
+    "e": 13.36
+   },
+   {
+    "w": "düzine",
+    "s": 13.44,
+    "e": 13.76
+   },
+   {
+    "w": "kadar",
+    "s": 13.8,
+    "e": 14
+   },
+   {
+    "w": "denizci",
+    "s": 14.08,
+    "e": 14.56
+   },
+   {
+    "w": "hayatını",
+    "s": 14.64,
+    "e": 15.12
+   },
+   {
+    "w": "kaybediyor.",
+    "s": 15.16,
+    "e": 16
+   }
+  ]
+ },
+ "s07": {
+  "metin": "Sonunda, yaklaşık on bir aylık bir yolculuğun ardından, 7 Haziran 1890'da Ertuğrul Yokohama limanına giriyor. Osman Paşa, İmparator Meiji tarafından kabul ediliyor. Sultan'ın mektubu ve nişan teslim ediliyor. İki imparatorluk ilk kez bu kadar yakın. Görev tamamlandı.",
+  "sure": 19.958,
+  "kelimeler": [
+   {
+    "w": "Sonunda,",
+    "s": 0,
+    "e": 0.56
+   },
+   {
+    "w": "yaklaşık",
+    "s": 0.72,
+    "e": 1.36
+   },
+   {
+    "w": "on",
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "w": "bir",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "w": "aylık",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "w": "bir",
+    "s": 2.12,
+    "e": 2.16
+   },
+   {
+    "w": "yolculuğun",
+    "s": 2.24,
+    "e": 2.8
+   },
+   {
+    "w": "ardından,",
+    "s": 2.88,
+    "e": 3.6
+   },
+   {
+    "w": "7",
+    "s": 3.68,
+    "e": 3.84
+   },
+   {
+    "w": "Haziran",
+    "s": 3.92,
+    "e": 4.32
+   },
+   {
+    "w": "1890'da",
+    "s": 4.4,
+    "e": 5.44
+   },
+   {
+    "w": "Ertuğrul",
+    "s": 5.92,
+    "e": 6.48
+   },
+   {
+    "w": "Yokohama",
+    "s": 6.56,
+    "e": 7.04
+   },
+   {
+    "w": "limanına",
+    "s": 7.12,
+    "e": 7.52
+   },
+   {
+    "w": "giriyor.",
+    "s": 7.573,
+    "e": 8.32
+   },
+   {
+    "w": "Osman",
+    "s": 8.64,
+    "e": 8.96
+   },
+   {
+    "w": "Paşa,",
+    "s": 9.04,
+    "e": 9.52
+   },
+   {
+    "w": "İmparator",
+    "s": 9.6,
+    "e": 10.08
+   },
+   {
+    "w": "Meiji",
+    "s": 10.16,
+    "e": 10.48
+   },
+   {
+    "w": "tarafından",
+    "s": 10.56,
+    "e": 11.04
+   },
+   {
+    "w": "kabul",
+    "s": 11.12,
+    "e": 11.44
+   },
+   {
+    "w": "ediliyor.",
+    "s": 11.48,
+    "e": 12.16
+   },
+   {
+    "w": "Sultan'ın",
+    "s": 12.4,
+    "e": 12.88
+   },
+   {
+    "w": "mektubu",
+    "s": 12.96,
+    "e": 13.44
+   },
+   {
+    "w": "ve",
+    "s": 13.52,
+    "e": 13.68
+   },
+   {
+    "w": "nişan",
+    "s": 13.76,
+    "e": 14.08
+   },
+   {
+    "w": "teslim",
+    "s": 14.16,
+    "e": 14.48
+   },
+   {
+    "w": "ediliyor.",
+    "s": 14.56,
+    "e": 15.04
+   },
+   {
+    "w": "İki",
+    "s": 15.52,
+    "e": 15.76
+   },
+   {
+    "w": "imparatorluk",
+    "s": 15.84,
+    "e": 16.56
+   },
+   {
+    "w": "ilk",
+    "s": 16.8,
+    "e": 16.96
+   },
+   {
+    "w": "kez",
+    "s": 17.04,
+    "e": 17.28
+   },
+   {
+    "w": "bu",
+    "s": 17.44,
+    "e": 17.52
+   },
+   {
+    "w": "kadar",
+    "s": 17.6,
+    "e": 17.84
+   },
+   {
+    "w": "yakın.",
+    "s": 17.92,
+    "e": 18.32
+   },
+   {
+    "w": "Görev",
+    "s": 18.72,
+    "e": 19.04
+   },
+   {
+    "w": "tamamlandı.",
+    "s": 19.12,
+    "e": 20
+   }
+  ]
+ },
+ "s08": {
+  "metin": "Heyet yaklaşık üç ay Japonya'da kalıyor. Ziyaretler, törenler, görüşmeler. Ama yaz bitiyor. Ve sıra, eve dönmeye geliyor.",
+  "sure": 9.326,
+  "kelimeler": [
+   {
+    "w": "Heyet",
+    "s": 0,
+    "e": 0.4
+   },
+   {
+    "w": "yaklaşık",
+    "s": 0.48,
+    "e": 0.96
+   },
+   {
+    "w": "üç",
+    "s": 1.12,
+    "e": 1.24
+   },
+   {
+    "w": "ay",
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "w": "Japonya'da",
+    "s": 1.48,
+    "e": 2
+   },
+   {
+    "w": "kalıyor.",
+    "s": 2.08,
+    "e": 2.56
+   },
+   {
+    "w": "Ziyaretler,",
+    "s": 2.96,
+    "e": 3.76
+   },
+   {
+    "w": "törenler,",
+    "s": 3.84,
+    "e": 4.56
+   },
+   {
+    "w": "görüşmeler.",
+    "s": 4.64,
+    "e": 5.56
+   },
+   {
+    "w": "Ama",
+    "s": 5.76,
+    "e": 6
+   },
+   {
+    "w": "yaz",
+    "s": 6.16,
+    "e": 6.32
+   },
+   {
+    "w": "bitiyor.",
+    "s": 6.4,
+    "e": 7.08
+   },
+   {
+    "w": "Ve",
+    "s": 7.28,
+    "e": 7.44
+   },
+   {
+    "w": "sıra,",
+    "s": 7.52,
+    "e": 7.84
+   },
+   {
+    "w": "eve",
+    "s": 8.08,
+    "e": 8.24
+   },
+   {
+    "w": "dönmeye",
+    "s": 8.32,
+    "e": 8.64
+   },
+   {
+    "w": "geliyor.",
+    "s": 8.72,
+    "e": 9.36
+   }
+  ]
+ },
+ "s09": {
+  "metin": "15 Eylül 1890. Japon donanması uyarıyor: Tayfun mevsimi. Denizde büyük bir fırtına yaklaşıyor. Beklemek daha güvenli. Ama Ertuğrul demir alıyor. Gemi Yokohama'dan ayrılıyor ve Japonya'nın güney kıyısı boyunca batıya doğru yol almaya başlıyor.",
+  "sure": 17.789,
+  "kelimeler": [
+   {
+    "w": "15",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "Eylül",
+    "s": 0.28,
+    "e": 0.72
+   },
+   {
+    "w": "1890.",
+    "s": 0.8,
+    "e": 2.48
+   },
+   {
+    "w": "Japon",
+    "s": 2.52,
+    "e": 2.8
+   },
+   {
+    "w": "donanması",
+    "s": 2.88,
+    "e": 3.36
+   },
+   {
+    "w": "uyarıyor:",
+    "s": 3.44,
+    "e": 4.32
+   },
+   {
+    "w": "Tayfun",
+    "s": 4.36,
+    "e": 4.72
+   },
+   {
+    "w": "mevsimi.",
+    "s": 4.8,
+    "e": 5.48
+   },
+   {
+    "w": "Denizde",
+    "s": 5.76,
+    "e": 6.16
+   },
+   {
+    "w": "büyük",
+    "s": 6.24,
+    "e": 6.48
+   },
+   {
+    "w": "bir",
+    "s": 6.56,
+    "e": 6.64
+   },
+   {
+    "w": "fırtına",
+    "s": 6.72,
+    "e": 7.04
+   },
+   {
+    "w": "yaklaşıyor.",
+    "s": 7.12,
+    "e": 8
+   },
+   {
+    "w": "Beklemek",
+    "s": 8.053,
+    "e": 8.48
+   },
+   {
+    "w": "daha",
+    "s": 8.52,
+    "e": 8.72
+   },
+   {
+    "w": "güvenli.",
+    "s": 8.76,
+    "e": 9.48
+   },
+   {
+    "w": "Ama",
+    "s": 9.76,
+    "e": 10
+   },
+   {
+    "w": "Ertuğrul",
+    "s": 10.04,
+    "e": 10.56
+   },
+   {
+    "w": "demir",
+    "s": 10.64,
+    "e": 10.88
+   },
+   {
+    "w": "alıyor.",
+    "s": 10.96,
+    "e": 11.52
+   },
+   {
+    "w": "Gemi",
+    "s": 11.76,
+    "e": 12.08
+   },
+   {
+    "w": "Yokohama'dan",
+    "s": 12.16,
+    "e": 12.8
+   },
+   {
+    "w": "ayrılıyor",
+    "s": 12.88,
+    "e": 13.44
+   },
+   {
+    "w": "ve",
+    "s": 13.68,
+    "e": 13.76
+   },
+   {
+    "w": "Japonya'nın",
+    "s": 13.84,
+    "e": 14.48
+   },
+   {
+    "w": "güney",
+    "s": 14.56,
+    "e": 14.8
+   },
+   {
+    "w": "kıyısı",
+    "s": 14.88,
+    "e": 15.12
+   },
+   {
+    "w": "boyunca",
+    "s": 15.2,
+    "e": 15.68
+   },
+   {
+    "w": "batıya",
+    "s": 15.84,
+    "e": 16.16
+   },
+   {
+    "w": "doğru",
+    "s": 16.24,
+    "e": 16.48
+   },
+   {
+    "w": "yol",
+    "s": 16.52,
+    "e": 16.64
+   },
+   {
+    "w": "almaya",
+    "s": 16.72,
+    "e": 17.04
+   },
+   {
+    "w": "başlıyor.",
+    "s": 17.08,
+    "e": 17.84
+   }
+  ]
+ },
+ "s10": {
+  "metin": "[dramatically] Ertesi gün, tayfun geminin üzerine çöküyor. Rüzgâr direkleri zorluyor. Dalgalar güverteyi yalıyor. Ahşap gövde inliyor. Gemi artık rotasını tutamıyor ve kıyıya doğru sürükleniyor.",
+  "sure": 12.669,
+  "kelimeler": [
+   {
+    "w": "Ertesi",
+    "s": 0.08,
+    "e": 0.52
+   },
+   {
+    "w": "gün,",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "w": "tayfun",
+    "s": 1.04,
+    "e": 1.44
+   },
+   {
+    "w": "geminin",
+    "s": 1.52,
+    "e": 1.84
+   },
+   {
+    "w": "üzerine",
+    "s": 1.92,
+    "e": 2.32
+   },
+   {
+    "w": "çöküyor.",
+    "s": 2.4,
+    "e": 3.08
+   },
+   {
+    "w": "Rüzgâr",
+    "s": 3.28,
+    "e": 3.64
+   },
+   {
+    "w": "direkleri",
+    "s": 3.68,
+    "e": 4.16
+   },
+   {
+    "w": "zorluyor.",
+    "s": 4.24,
+    "e": 5
+   },
+   {
+    "w": "Dalgalar",
+    "s": 5.2,
+    "e": 5.68
+   },
+   {
+    "w": "güverteyi",
+    "s": 5.76,
+    "e": 6.32
+   },
+   {
+    "w": "yalıyor.",
+    "s": 6.4,
+    "e": 7
+   },
+   {
+    "w": "Ahşap",
+    "s": 7.2,
+    "e": 7.6
+   },
+   {
+    "w": "gövde",
+    "s": 7.64,
+    "e": 8
+   },
+   {
+    "w": "inliyor.",
+    "s": 8.08,
+    "e": 8.84
+   },
+   {
+    "w": "Gemi",
+    "s": 9.04,
+    "e": 9.36
+   },
+   {
+    "w": "artık",
+    "s": 9.48,
+    "e": 9.68
+   },
+   {
+    "w": "rotasını",
+    "s": 9.76,
+    "e": 10.16
+   },
+   {
+    "w": "tutamıyor",
+    "s": 10.2,
+    "e": 10.72
+   },
+   {
+    "w": "ve",
+    "s": 10.88,
+    "e": 10.96
+   },
+   {
+    "w": "kıyıya",
+    "s": 11.12,
+    "e": 11.44
+   },
+   {
+    "w": "doğru",
+    "s": 11.52,
+    "e": 11.68
+   },
+   {
+    "w": "sürükleniyor.",
+    "s": 11.76,
+    "e": 12.72
+   }
+  ]
+ },
+ "s11": {
+  "metin": "İleride, karanlığın içinde tek bir ışık var. Kii Oşima adasının ucundaki Kaşinozaki Feneri. Normalde gemilere yolu gösteren bu ışık, o gece kayalıkların tam üstünde yanıyor.",
+  "sure": 12.356,
+  "kelimeler": [
+   {
+    "w": "İleride,",
+    "s": 0,
+    "e": 0.56
+   },
+   {
+    "w": "karanlığın",
+    "s": 0.68,
+    "e": 1.28
+   },
+   {
+    "w": "içinde",
+    "s": 1.36,
+    "e": 1.76
+   },
+   {
+    "w": "tek",
+    "s": 1.92,
+    "e": 2.08
+   },
+   {
+    "w": "bir",
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "w": "ışık",
+    "s": 2.32,
+    "e": 2.56
+   },
+   {
+    "w": "var.",
+    "s": 2.72,
+    "e": 3.12
+   },
+   {
+    "w": "Kii",
+    "s": 3.36,
+    "e": 3.68
+   },
+   {
+    "w": "Oşima",
+    "s": 3.84,
+    "e": 4.16
+   },
+   {
+    "w": "adasının",
+    "s": 4.32,
+    "e": 4.64
+   },
+   {
+    "w": "ucundaki",
+    "s": 4.72,
+    "e": 5.28
+   },
+   {
+    "w": "Kaşinozaki",
+    "s": 5.36,
+    "e": 6.08
+   },
+   {
+    "w": "Feneri.",
+    "s": 6.16,
+    "e": 6.88
+   },
+   {
+    "w": "Normalde",
+    "s": 7.2,
+    "e": 7.68
+   },
+   {
+    "w": "gemilere",
+    "s": 7.76,
+    "e": 8.16
+   },
+   {
+    "w": "yolu",
+    "s": 8.24,
+    "e": 8.4
+   },
+   {
+    "w": "gösteren",
+    "s": 8.48,
+    "e": 8.96
+   },
+   {
+    "w": "bu",
+    "s": 9.04,
+    "e": 9.12
+   },
+   {
+    "w": "ışık,",
+    "s": 9.2,
+    "e": 9.76
+   },
+   {
+    "w": "o",
+    "s": 9.8,
+    "e": 9.84
+   },
+   {
+    "w": "gece",
+    "s": 9.92,
+    "e": 10.24
+   },
+   {
+    "w": "kayalıkların",
+    "s": 10.32,
+    "e": 10.96
+   },
+   {
+    "w": "tam",
+    "s": 11.04,
+    "e": 11.2
+   },
+   {
+    "w": "üstünde",
+    "s": 11.28,
+    "e": 11.68
+   },
+   {
+    "w": "yanıyor.",
+    "s": 11.76,
+    "e": 12.4
+   }
+  ]
+ },
+ "s12": {
+  "metin": "[dramatically] 16 Eylül 1890, gece. Ertuğrul, fenerin yakınındaki kayalıklara çarpıyor. Gövde yarılıyor. Gemi kayaların üzerinde parçalanıyor. Kara çok yakın. Ama o gece, o kısa mesafe bile aşılamayacak kadar uzun.",
+  "sure": 15.229,
+  "kelimeler": [
+   {
+    "w": "16",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "w": "Eylül",
+    "s": 0.36,
+    "e": 0.8
+   },
+   {
+    "w": "1890,",
+    "s": 0.88,
+    "e": 2.24
+   },
+   {
+    "w": "gece.",
+    "s": 2.32,
+    "e": 3
+   },
+   {
+    "w": "Ertuğrul,",
+    "s": 3.28,
+    "e": 3.92
+   },
+   {
+    "w": "fenerin",
+    "s": 3.96,
+    "e": 4.32
+   },
+   {
+    "w": "yakınındaki",
+    "s": 4.373,
+    "e": 4.88
+   },
+   {
+    "w": "kayalıklara",
+    "s": 4.92,
+    "e": 5.44
+   },
+   {
+    "w": "çarpıyor.",
+    "s": 5.52,
+    "e": 6.28
+   },
+   {
+    "w": "Gövde",
+    "s": 6.48,
+    "e": 6.8
+   },
+   {
+    "w": "yarılıyor.",
+    "s": 6.88,
+    "e": 7.56
+   },
+   {
+    "w": "Gemi",
+    "s": 7.76,
+    "e": 8
+   },
+   {
+    "w": "kayaların",
+    "s": 8.08,
+    "e": 8.48
+   },
+   {
+    "w": "üzerinde",
+    "s": 8.56,
+    "e": 8.88
+   },
+   {
+    "w": "parçalanıyor.",
+    "s": 8.96,
+    "e": 9.96
+   },
+   {
+    "w": "Kara",
+    "s": 10.16,
+    "e": 10.4
+   },
+   {
+    "w": "çok",
+    "s": 10.48,
+    "e": 10.64
+   },
+   {
+    "w": "yakın.",
+    "s": 10.72,
+    "e": 11.24
+   },
+   {
+    "w": "Ama",
+    "s": 11.44,
+    "e": 11.6
+   },
+   {
+    "w": "o",
+    "s": 11.76,
+    "e": 11.8
+   },
+   {
+    "w": "gece,",
+    "s": 11.84,
+    "e": 12.4
+   },
+   {
+    "w": "o",
+    "s": 12.44,
+    "e": 12.48
+   },
+   {
+    "w": "kısa",
+    "s": 12.56,
+    "e": 12.8
+   },
+   {
+    "w": "mesafe",
+    "s": 12.88,
+    "e": 13.28
+   },
+   {
+    "w": "bile",
+    "s": 13.36,
+    "e": 13.52
+   },
+   {
+    "w": "aşılamayacak",
+    "s": 13.6,
+    "e": 14.24
+   },
+   {
+    "w": "kadar",
+    "s": 14.28,
+    "e": 14.56
+   },
+   {
+    "w": "uzun.",
+    "s": 14.64,
+    "e": 15.28
+   }
+  ]
+ },
+ "s13": {
+  "metin": "[sad] [slowly] Gemide altı yüz civarında insan vardı. Beş yüzden fazlası o gece hayatını kaybediyor. Osman Paşa da onların arasında. Sabah olduğunda, hayatta kalanların sayısı sadece altmış dokuz.",
+  "sure": 13.871,
+  "kelimeler": [
+   {
+    "w": "Gemide",
+    "s": 0.24,
+    "e": 0.72
+   },
+   {
+    "w": "altı",
+    "s": 0.96,
+    "e": 1.2
+   },
+   {
+    "w": "yüz",
+    "s": 1.28,
+    "e": 1.36
+   },
+   {
+    "w": "civarında",
+    "s": 1.44,
+    "e": 2
+   },
+   {
+    "w": "insan",
+    "s": 2.12,
+    "e": 2.4
+   },
+   {
+    "w": "vardı.",
+    "s": 2.56,
+    "e": 3.2
+   },
+   {
+    "w": "Beş",
+    "s": 3.52,
+    "e": 3.68
+   },
+   {
+    "w": "yüzden",
+    "s": 3.76,
+    "e": 4
+   },
+   {
+    "w": "fazlası",
+    "s": 4.08,
+    "e": 4.72
+   },
+   {
+    "w": "o",
+    "s": 4.88,
+    "e": 4.96
+   },
+   {
+    "w": "gece",
+    "s": 5.04,
+    "e": 5.28
+   },
+   {
+    "w": "hayatını",
+    "s": 5.36,
+    "e": 5.76
+   },
+   {
+    "w": "kaybediyor.",
+    "s": 5.8,
+    "e": 6.84
+   },
+   {
+    "w": "Osman",
+    "s": 7.2,
+    "e": 7.52
+   },
+   {
+    "w": "Paşa",
+    "s": 7.6,
+    "e": 7.84
+   },
+   {
+    "w": "da",
+    "s": 7.88,
+    "e": 7.92
+   },
+   {
+    "w": "onların",
+    "s": 8,
+    "e": 8.24
+   },
+   {
+    "w": "arasında.",
+    "s": 8.32,
+    "e": 9.24
+   },
+   {
+    "w": "Sabah",
+    "s": 9.6,
+    "e": 9.92
+   },
+   {
+    "w": "olduğunda,",
+    "s": 10,
+    "e": 10.68
+   },
+   {
+    "w": "hayatta",
+    "s": 10.8,
+    "e": 11.2
+   },
+   {
+    "w": "kalanların",
+    "s": 11.28,
+    "e": 11.76
+   },
+   {
+    "w": "sayısı",
+    "s": 11.84,
+    "e": 12.32
+   },
+   {
+    "w": "sadece",
+    "s": 12.48,
+    "e": 12.88
+   },
+   {
+    "w": "altmış",
+    "s": 12.96,
+    "e": 13.2
+   },
+   {
+    "w": "dokuz.",
+    "s": 13.28,
+    "e": 13.92
+   }
+  ]
+ },
+ "s14": {
+  "metin": "[softly] Altmış dokuz kişi. Kimi yaralı, kimi bitkin, hepsi sırılsıklam. Dalgaların kıyıya attığı bu insanlar karanlıkta tek bir şeye tutunuyor: fenerin ışığına. Dik kayalıklara tırmanıyorlar. Ve fenerin kapısını çalıyorlar.",
+  "sure": 14.602,
+  "kelimeler": [
+   {
+    "w": "Altmış",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "w": "dokuz",
+    "s": 0.48,
+    "e": 0.72
+   },
+   {
+    "w": "kişi.",
+    "s": 0.8,
+    "e": 1.4
+   },
+   {
+    "w": "Kimi",
+    "s": 1.68,
+    "e": 1.84
+   },
+   {
+    "w": "yaralı,",
+    "s": 1.92,
+    "e": 2.4
+   },
+   {
+    "w": "kimi",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "w": "bitkin,",
+    "s": 2.8,
+    "e": 3.52
+   },
+   {
+    "w": "hepsi",
+    "s": 3.6,
+    "e": 3.84
+   },
+   {
+    "w": "sırılsıklam.",
+    "s": 3.92,
+    "e": 4.64
+   },
+   {
+    "w": "Dalgaların",
+    "s": 5.28,
+    "e": 5.84
+   },
+   {
+    "w": "kıyıya",
+    "s": 5.92,
+    "e": 6.16
+   },
+   {
+    "w": "attığı",
+    "s": 6.24,
+    "e": 6.56
+   },
+   {
+    "w": "bu",
+    "s": 6.6,
+    "e": 6.64
+   },
+   {
+    "w": "insanlar",
+    "s": 6.72,
+    "e": 7.28
+   },
+   {
+    "w": "karanlıkta",
+    "s": 7.52,
+    "e": 8.08
+   },
+   {
+    "w": "tek",
+    "s": 8.16,
+    "e": 8.32
+   },
+   {
+    "w": "bir",
+    "s": 8.36,
+    "e": 8.4
+   },
+   {
+    "w": "şeye",
+    "s": 8.48,
+    "e": 8.64
+   },
+   {
+    "w": "tutunuyor:",
+    "s": 8.72,
+    "e": 9.6
+   },
+   {
+    "w": "fenerin",
+    "s": 9.64,
+    "e": 10
+   },
+   {
+    "w": "ışığına.",
+    "s": 10.08,
+    "e": 10.72
+   },
+   {
+    "w": "Dik",
+    "s": 10.96,
+    "e": 11.12
+   },
+   {
+    "w": "kayalıklara",
+    "s": 11.2,
+    "e": 11.68
+   },
+   {
+    "w": "tırmanıyorlar.",
+    "s": 11.76,
+    "e": 12.64
+   },
+   {
+    "w": "Ve",
+    "s": 12.8,
+    "e": 12.88
+   },
+   {
+    "w": "fenerin",
+    "s": 12.96,
+    "e": 13.28
+   },
+   {
+    "w": "kapısını",
+    "s": 13.36,
+    "e": 13.76
+   },
+   {
+    "w": "çalıyorlar.",
+    "s": 13.8,
+    "e": 14.64
+   }
+  ]
+ },
+ "s15": {
+  "metin": "Fener bekçisi ne olduğunu anlıyor. Hemen adadaki köylülere haber gönderiyor. Fırtına hâlâ dinmemiş. Ama köylüler kıyıya iniyor. Yaralıları sırtlarında taşıyor, hayatta kalanları köylerine götürüyorlar.",
+  "sure": 13.401,
+  "kelimeler": [
+   {
+    "w": "Fener",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "bekçisi",
+    "s": 0.4,
+    "e": 0.88
+   },
+   {
+    "w": "ne",
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "w": "olduğunu",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "w": "anlıyor.",
+    "s": 1.52,
+    "e": 2.2
+   },
+   {
+    "w": "Hemen",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "w": "adadaki",
+    "s": 2.8,
+    "e": 3.2
+   },
+   {
+    "w": "köylülere",
+    "s": 3.28,
+    "e": 3.76
+   },
+   {
+    "w": "haber",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "w": "gönderiyor.",
+    "s": 4.16,
+    "e": 4.96
+   },
+   {
+    "w": "Fırtına",
+    "s": 5.2,
+    "e": 5.68
+   },
+   {
+    "w": "hâlâ",
+    "s": 5.76,
+    "e": 6.16
+   },
+   {
+    "w": "dinmemiş.",
+    "s": 6.24,
+    "e": 6.92
+   },
+   {
+    "w": "Ama",
+    "s": 7.12,
+    "e": 7.28
+   },
+   {
+    "w": "köylüler",
+    "s": 7.36,
+    "e": 7.84
+   },
+   {
+    "w": "kıyıya",
+    "s": 7.92,
+    "e": 8.24
+   },
+   {
+    "w": "iniyor.",
+    "s": 8.32,
+    "e": 8.84
+   },
+   {
+    "w": "Yaralıları",
+    "s": 9.04,
+    "e": 9.6
+   },
+   {
+    "w": "sırtlarında",
+    "s": 9.68,
+    "e": 10.16
+   },
+   {
+    "w": "taşıyor,",
+    "s": 10.24,
+    "e": 10.84
+   },
+   {
+    "w": "hayatta",
+    "s": 10.96,
+    "e": 11.36
+   },
+   {
+    "w": "kalanları",
+    "s": 11.44,
+    "e": 11.92
+   },
+   {
+    "w": "köylerine",
+    "s": 12,
+    "e": 12.4
+   },
+   {
+    "w": "götürüyorlar.",
+    "s": 12.48,
+    "e": 13.44
+   }
+  ]
+ },
+ "s16": {
+  "metin": "[warmly] Oşima küçük, yoksul bir balıkçı köyü. Zor günler için sakladıkları yiyecekleri, patatesleri, pirinci çıkarıyorlar. Giysilerini veriyorlar. Evlerini açıyorlar. Yaralılara bakıyorlar. Hiç tanımadıkları, dillerini bilmedikleri insanlar için, ellerinde ne varsa onu paylaşıyorlar.",
+  "sure": 18.442,
+  "kelimeler": [
+   {
+    "w": "Oşima",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "w": "küçük,",
+    "s": 0.56,
+    "e": 1.04
+   },
+   {
+    "w": "yoksul",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "w": "bir",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "w": "balıkçı",
+    "s": 1.84,
+    "e": 2.16
+   },
+   {
+    "w": "köyü.",
+    "s": 2.24,
+    "e": 2.84
+   },
+   {
+    "w": "Zor",
+    "s": 3.12,
+    "e": 3.28
+   },
+   {
+    "w": "günler",
+    "s": 3.36,
+    "e": 3.6
+   },
+   {
+    "w": "için",
+    "s": 3.68,
+    "e": 3.84
+   },
+   {
+    "w": "sakladıkları",
+    "s": 3.92,
+    "e": 4.56
+   },
+   {
+    "w": "yiyecekleri,",
+    "s": 4.6,
+    "e": 5.4
+   },
+   {
+    "w": "patatesleri,",
+    "s": 5.52,
+    "e": 6.4
+   },
+   {
+    "w": "pirinci",
+    "s": 6.48,
+    "e": 6.8
+   },
+   {
+    "w": "çıkarıyorlar.",
+    "s": 6.88,
+    "e": 7.8
+   },
+   {
+    "w": "Giysilerini",
+    "s": 8,
+    "e": 8.56
+   },
+   {
+    "w": "veriyorlar.",
+    "s": 8.64,
+    "e": 9.36
+   },
+   {
+    "w": "Evlerini",
+    "s": 9.52,
+    "e": 9.92
+   },
+   {
+    "w": "açıyorlar.",
+    "s": 10,
+    "e": 10.8
+   },
+   {
+    "w": "Yaralılara",
+    "s": 10.96,
+    "e": 11.44
+   },
+   {
+    "w": "bakıyorlar.",
+    "s": 11.52,
+    "e": 12.36
+   },
+   {
+    "w": "Hiç",
+    "s": 12.56,
+    "e": 12.8
+   },
+   {
+    "w": "tanımadıkları,",
+    "s": 12.88,
+    "e": 13.76
+   },
+   {
+    "w": "dillerini",
+    "s": 13.8,
+    "e": 14.24
+   },
+   {
+    "w": "bilmedikleri",
+    "s": 14.32,
+    "e": 14.88
+   },
+   {
+    "w": "insanlar",
+    "s": 14.96,
+    "e": 15.36
+   },
+   {
+    "w": "için,",
+    "s": 15.44,
+    "e": 15.92
+   },
+   {
+    "w": "ellerinde",
+    "s": 16.08,
+    "e": 16.48
+   },
+   {
+    "w": "ne",
+    "s": 16.56,
+    "e": 16.64
+   },
+   {
+    "w": "varsa",
+    "s": 16.72,
+    "e": 17.12
+   },
+   {
+    "w": "onu",
+    "s": 17.2,
+    "e": 17.36
+   },
+   {
+    "w": "paylaşıyorlar.",
+    "s": 17.44,
+    "e": 18.48
+   }
+  ]
+ },
+ "s17": {
+  "metin": "[sad] [softly] Köylüler sadece yaşayanlarla ilgilenmiyor. Günlerce kıyıya vuran denizcileri topluyor ve defnediyorlar. Kurtulanlardan ikisi, arkadaşlarının cenazeleri için adada kalıyor.",
+  "sure": 11.807,
+  "kelimeler": [
+   {
+    "w": "Köylüler",
+    "s": 0.16,
+    "e": 0.64
+   },
+   {
+    "w": "sadece",
+    "s": 0.72,
+    "e": 1.12
+   },
+   {
+    "w": "yaşayanlarla",
+    "s": 1.2,
+    "e": 1.84
+   },
+   {
+    "w": "ilgilenmiyor.",
+    "s": 1.92,
+    "e": 2.96
+   },
+   {
+    "w": "Günlerce",
+    "s": 3.28,
+    "e": 3.76
+   },
+   {
+    "w": "kıyıya",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "w": "vuran",
+    "s": 4.12,
+    "e": 4.32
+   },
+   {
+    "w": "denizcileri",
+    "s": 4.4,
+    "e": 4.96
+   },
+   {
+    "w": "topluyor",
+    "s": 5.12,
+    "e": 5.52
+   },
+   {
+    "w": "ve",
+    "s": 5.76,
+    "e": 5.84
+   },
+   {
+    "w": "defnediyorlar.",
+    "s": 5.92,
+    "e": 7.08
+   },
+   {
+    "w": "Kurtulanlardan",
+    "s": 7.44,
+    "e": 8.24
+   },
+   {
+    "w": "ikisi,",
+    "s": 8.32,
+    "e": 8.96
+   },
+   {
+    "w": "arkadaşlarının",
+    "s": 9.08,
+    "e": 9.76
+   },
+   {
+    "w": "cenazeleri",
+    "s": 9.84,
+    "e": 10.453
+   },
+   {
+    "w": "için",
+    "s": 10.507,
+    "e": 10.72
+   },
+   {
+    "w": "adada",
+    "s": 10.8,
+    "e": 11.12
+   },
+   {
+    "w": "kalıyor.",
+    "s": 11.2,
+    "e": 11.84
+   }
+  ]
+ },
+ "s18": {
+  "metin": "Haber yayılıyor. Yakındaki bir Alman savaş gemisi, Wolf, adaya geliyor. Gemi doktorunu hemen kıyıya gönderiyor. Kurtulanların çoğu bu gemiyle Kobe'ye götürülüyor. Japon gemileri de geri kalanları taşıyor.",
+  "sure": 13.322,
+  "kelimeler": [
+   {
+    "w": "Haber",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "yayılıyor.",
+    "s": 0.4,
+    "e": 1.16
+   },
+   {
+    "w": "Yakındaki",
+    "s": 1.36,
+    "e": 1.84
+   },
+   {
+    "w": "bir",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "w": "Alman",
+    "s": 2.08,
+    "e": 2.4
+   },
+   {
+    "w": "savaş",
+    "s": 2.48,
+    "e": 2.72
+   },
+   {
+    "w": "gemisi,",
+    "s": 2.8,
+    "e": 3.44
+   },
+   {
+    "w": "Wolf,",
+    "s": 3.52,
+    "e": 4
+   },
+   {
+    "w": "adaya",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "w": "geliyor.",
+    "s": 4.4,
+    "e": 5
+   },
+   {
+    "w": "Gemi",
+    "s": 5.2,
+    "e": 5.44
+   },
+   {
+    "w": "doktorunu",
+    "s": 5.52,
+    "e": 6
+   },
+   {
+    "w": "hemen",
+    "s": 6.08,
+    "e": 6.4
+   },
+   {
+    "w": "kıyıya",
+    "s": 6.48,
+    "e": 6.72
+   },
+   {
+    "w": "gönderiyor.",
+    "s": 6.8,
+    "e": 7.56
+   },
+   {
+    "w": "Kurtulanların",
+    "s": 7.76,
+    "e": 8.4
+   },
+   {
+    "w": "çoğu",
+    "s": 8.48,
+    "e": 8.8
+   },
+   {
+    "w": "bu",
+    "s": 8.88,
+    "e": 8.96
+   },
+   {
+    "w": "gemiyle",
+    "s": 9.04,
+    "e": 9.44
+   },
+   {
+    "w": "Kobe'ye",
+    "s": 9.52,
+    "e": 9.84
+   },
+   {
+    "w": "götürülüyor.",
+    "s": 9.92,
+    "e": 10.68
+   },
+   {
+    "w": "Japon",
+    "s": 10.88,
+    "e": 11.2
+   },
+   {
+    "w": "gemileri",
+    "s": 11.28,
+    "e": 11.64
+   },
+   {
+    "w": "de",
+    "s": 11.68,
+    "e": 11.84
+   },
+   {
+    "w": "geri",
+    "s": 11.92,
+    "e": 12.12
+   },
+   {
+    "w": "kalanları",
+    "s": 12.16,
+    "e": 12.56
+   },
+   {
+    "w": "taşıyor.",
+    "s": 12.64,
+    "e": 13.36
+   }
+  ]
+ },
+ "s19": {
+  "metin": "Japon İmparatoru bir karar veriyor: Bu denizciler evlerine Japon gemileriyle dönecek. Ekim 1890'ın başında, Kongo ve Hiei adlı iki Japon savaş gemisi, altmış dokuz Osmanlı denizcisiyle birlikte yola çıkıyor.",
+  "sure": 14.994,
+  "kelimeler": [
+   {
+    "w": "Japon",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "İmparatoru",
+    "s": 0.4,
+    "e": 0.96
+   },
+   {
+    "w": "bir",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "w": "karar",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "w": "veriyor:",
+    "s": 1.52,
+    "e": 2
+   },
+   {
+    "w": "Bu",
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "w": "denizciler",
+    "s": 2.72,
+    "e": 3.28
+   },
+   {
+    "w": "evlerine",
+    "s": 3.44,
+    "e": 3.92
+   },
+   {
+    "w": "Japon",
+    "s": 4,
+    "e": 4.32
+   },
+   {
+    "w": "gemileriyle",
+    "s": 4.4,
+    "e": 4.88
+   },
+   {
+    "w": "dönecek.",
+    "s": 4.96,
+    "e": 5.92
+   },
+   {
+    "w": "Ekim",
+    "s": 6.4,
+    "e": 6.64
+   },
+   {
+    "w": "1890'ın",
+    "s": 6.72,
+    "e": 7.84
+   },
+   {
+    "w": "başında,",
+    "s": 7.92,
+    "e": 8.52
+   },
+   {
+    "w": "Kongo",
+    "s": 8.64,
+    "e": 9.04
+   },
+   {
+    "w": "ve",
+    "s": 9.12,
+    "e": 9.2
+   },
+   {
+    "w": "Hiei",
+    "s": 9.28,
+    "e": 9.6
+   },
+   {
+    "w": "adlı",
+    "s": 9.72,
+    "e": 9.92
+   },
+   {
+    "w": "iki",
+    "s": 10.08,
+    "e": 10.24
+   },
+   {
+    "w": "Japon",
+    "s": 10.32,
+    "e": 10.64
+   },
+   {
+    "w": "savaş",
+    "s": 10.72,
+    "e": 11.04
+   },
+   {
+    "w": "gemisi,",
+    "s": 11.12,
+    "e": 11.76
+   },
+   {
+    "w": "altmış",
+    "s": 11.84,
+    "e": 12.08
+   },
+   {
+    "w": "dokuz",
+    "s": 12.16,
+    "e": 12.4
+   },
+   {
+    "w": "Osmanlı",
+    "s": 12.56,
+    "e": 12.96
+   },
+   {
+    "w": "denizcisiyle",
+    "s": 13.04,
+    "e": 13.68
+   },
+   {
+    "w": "birlikte",
+    "s": 13.76,
+    "e": 14.08
+   },
+   {
+    "w": "yola",
+    "s": 14.12,
+    "e": 14.32
+   },
+   {
+    "w": "çıkıyor.",
+    "s": 14.4,
+    "e": 15.04
+   }
+  ]
+ },
+ "s20": {
+  "metin": "Bir dostluk mektubu getirmek için yola çıkan insanlar, eve başka bir milletin gemisinde dönüyor. Ocak 1891'de Kongo ve Hiei İstanbul'a ulaşıyor. Ertuğrul'un hikâyesi artık iki ülkenin ortak hikâyesi.",
+  "sure": 14.289,
+  "kelimeler": [
+   {
+    "w": "Bir",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "dostluk",
+    "s": 0.28,
+    "e": 0.64
+   },
+   {
+    "w": "mektubu",
+    "s": 0.68,
+    "e": 1.04
+   },
+   {
+    "w": "getirmek",
+    "s": 1.12,
+    "e": 1.52
+   },
+   {
+    "w": "için",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "w": "yola",
+    "s": 1.8,
+    "e": 2
+   },
+   {
+    "w": "çıkan",
+    "s": 2.08,
+    "e": 2.32
+   },
+   {
+    "w": "insanlar,",
+    "s": 2.44,
+    "e": 3.12
+   },
+   {
+    "w": "eve",
+    "s": 3.24,
+    "e": 3.36
+   },
+   {
+    "w": "başka",
+    "s": 3.44,
+    "e": 3.68
+   },
+   {
+    "w": "bir",
+    "s": 3.76,
+    "e": 3.84
+   },
+   {
+    "w": "milletin",
+    "s": 3.92,
+    "e": 4.32
+   },
+   {
+    "w": "gemisinde",
+    "s": 4.4,
+    "e": 4.8
+   },
+   {
+    "w": "dönüyor.",
+    "s": 4.88,
+    "e": 5.52
+   },
+   {
+    "w": "Ocak",
+    "s": 5.76,
+    "e": 6.08
+   },
+   {
+    "w": "1891'de",
+    "s": 6.16,
+    "e": 7.52
+   },
+   {
+    "w": "Kongo",
+    "s": 7.76,
+    "e": 8.08
+   },
+   {
+    "w": "ve",
+    "s": 8.16,
+    "e": 8.24
+   },
+   {
+    "w": "Hiei",
+    "s": 8.32,
+    "e": 8.64
+   },
+   {
+    "w": "İstanbul'a",
+    "s": 8.72,
+    "e": 9.28
+   },
+   {
+    "w": "ulaşıyor.",
+    "s": 9.36,
+    "e": 10
+   },
+   {
+    "w": "Ertuğrul'un",
+    "s": 10.24,
+    "e": 10.8
+   },
+   {
+    "w": "hikâyesi",
+    "s": 10.88,
+    "e": 11.52
+   },
+   {
+    "w": "artık",
+    "s": 11.76,
+    "e": 12.16
+   },
+   {
+    "w": "iki",
+    "s": 12.24,
+    "e": 12.48
+   },
+   {
+    "w": "ülkenin",
+    "s": 12.56,
+    "e": 12.96
+   },
+   {
+    "w": "ortak",
+    "s": 13.04,
+    "e": 13.36
+   },
+   {
+    "w": "hikâyesi.",
+    "s": 13.44,
+    "e": 14.32
+   }
+  ]
+ },
+ "s21": {
+  "metin": "Felaketin birinci yıl dönümünde, 15 Eylül 1891'de, Kaşinozaki'de, enkaza birkaç yüz metre mesafede bir anıt dikiliyor. Şehit denizciler, onları kurtarmaya çalışan insanların adasında yatıyor.",
+  "sure": 13.636,
+  "kelimeler": [
+   {
+    "w": "Felaketin",
+    "s": 0,
+    "e": 0.64
+   },
+   {
+    "w": "birinci",
+    "s": 0.72,
+    "e": 1.04
+   },
+   {
+    "w": "yıl",
+    "s": 1.12,
+    "e": 1.2
+   },
+   {
+    "w": "dönümünde,",
+    "s": 1.24,
+    "e": 2.08
+   },
+   {
+    "w": "15",
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "w": "Eylül",
+    "s": 2.32,
+    "e": 2.72
+   },
+   {
+    "w": "1891'de,",
+    "s": 2.8,
+    "e": 4.48
+   },
+   {
+    "w": "Kaşinozaki'de,",
+    "s": 4.56,
+    "e": 5.52
+   },
+   {
+    "w": "enkaza",
+    "s": 5.68,
+    "e": 6.16
+   },
+   {
+    "w": "birkaç",
+    "s": 6.24,
+    "e": 6.64
+   },
+   {
+    "w": "yüz",
+    "s": 6.68,
+    "e": 6.8
+   },
+   {
+    "w": "metre",
+    "s": 6.88,
+    "e": 7.12
+   },
+   {
+    "w": "mesafede",
+    "s": 7.24,
+    "e": 7.68
+   },
+   {
+    "w": "bir",
+    "s": 7.76,
+    "e": 7.92
+   },
+   {
+    "w": "anıt",
+    "s": 8,
+    "e": 8.16
+   },
+   {
+    "w": "dikiliyor.",
+    "s": 8.24,
+    "e": 9.36
+   },
+   {
+    "w": "Şehit",
+    "s": 9.4,
+    "e": 9.68
+   },
+   {
+    "w": "denizciler,",
+    "s": 9.76,
+    "e": 10.48
+   },
+   {
+    "w": "onları",
+    "s": 10.56,
+    "e": 10.8
+   },
+   {
+    "w": "kurtarmaya",
+    "s": 10.88,
+    "e": 11.36
+   },
+   {
+    "w": "çalışan",
+    "s": 11.44,
+    "e": 11.76
+   },
+   {
+    "w": "insanların",
+    "s": 11.84,
+    "e": 12.4
+   },
+   {
+    "w": "adasında",
+    "s": 12.48,
+    "e": 12.96
+   },
+   {
+    "w": "yatıyor.",
+    "s": 13.04,
+    "e": 13.68
+   }
+  ]
+ },
+ "s22": {
+  "metin": "Japonya'da bu felaketten etkilenen biri daha var. Yamada Torajiro adında bir Japon. Ölen denizcilerin aileleri için bağış topluyor. Sonra bu parayı kendi eliyle teslim etmek için İstanbul'a geliyor. Nisan 1892. Yamada, Sultan Abdülhamid tarafından kabul ediliyor. Ona hediyeler sunuyor: bir samuray zırhı, bir miğfer ve bir kılıç.",
+  "sure": 24.268,
+  "kelimeler": [
+   {
+    "w": "Japonya'da",
+    "s": 0,
+    "e": 0.72
+   },
+   {
+    "w": "bu",
+    "s": 0.8,
+    "e": 0.88
+   },
+   {
+    "w": "felaketten",
+    "s": 1,
+    "e": 1.52
+   },
+   {
+    "w": "etkilenen",
+    "s": 1.6,
+    "e": 2.08
+   },
+   {
+    "w": "biri",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "w": "daha",
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "w": "var.",
+    "s": 2.64,
+    "e": 3.12
+   },
+   {
+    "w": "Yamada",
+    "s": 3.36,
+    "e": 3.76
+   },
+   {
+    "w": "Torajiro",
+    "s": 3.84,
+    "e": 4.32
+   },
+   {
+    "w": "adında",
+    "s": 4.36,
+    "e": 4.64
+   },
+   {
+    "w": "bir",
+    "s": 4.72,
+    "e": 4.8
+   },
+   {
+    "w": "Japon.",
+    "s": 4.88,
+    "e": 5.52
+   },
+   {
+    "w": "Ölen",
+    "s": 5.76,
+    "e": 6
+   },
+   {
+    "w": "denizcilerin",
+    "s": 6.08,
+    "e": 6.72
+   },
+   {
+    "w": "aileleri",
+    "s": 6.76,
+    "e": 7.2
+   },
+   {
+    "w": "için",
+    "s": 7.24,
+    "e": 7.44
+   },
+   {
+    "w": "bağış",
+    "s": 7.52,
+    "e": 7.84
+   },
+   {
+    "w": "topluyor.",
+    "s": 7.96,
+    "e": 8.56
+   },
+   {
+    "w": "Sonra",
+    "s": 8.8,
+    "e": 9.12
+   },
+   {
+    "w": "bu",
+    "s": 9.2,
+    "e": 9.28
+   },
+   {
+    "w": "parayı",
+    "s": 9.36,
+    "e": 9.68
+   },
+   {
+    "w": "kendi",
+    "s": 9.76,
+    "e": 10.08
+   },
+   {
+    "w": "eliyle",
+    "s": 10.16,
+    "e": 10.4
+   },
+   {
+    "w": "teslim",
+    "s": 10.48,
+    "e": 10.8
+   },
+   {
+    "w": "etmek",
+    "s": 10.88,
+    "e": 11.12
+   },
+   {
+    "w": "için",
+    "s": 11.2,
+    "e": 11.36
+   },
+   {
+    "w": "İstanbul'a",
+    "s": 11.52,
+    "e": 12.04
+   },
+   {
+    "w": "geliyor.",
+    "s": 12.08,
+    "e": 12.96
+   },
+   {
+    "w": "Nisan",
+    "s": 13.44,
+    "e": 13.84
+   },
+   {
+    "w": "1892.",
+    "s": 13.92,
+    "e": 15.4
+   },
+   {
+    "w": "Yamada,",
+    "s": 15.68,
+    "e": 16.2
+   },
+   {
+    "w": "Sultan",
+    "s": 16.24,
+    "e": 16.56
+   },
+   {
+    "w": "Abdülhamid",
+    "s": 16.64,
+    "e": 17.12
+   },
+   {
+    "w": "tarafından",
+    "s": 17.2,
+    "e": 17.6
+   },
+   {
+    "w": "kabul",
+    "s": 17.68,
+    "e": 18
+   },
+   {
+    "w": "ediliyor.",
+    "s": 18.04,
+    "e": 18.88
+   },
+   {
+    "w": "Ona",
+    "s": 18.96,
+    "e": 19.2
+   },
+   {
+    "w": "hediyeler",
+    "s": 19.28,
+    "e": 19.68
+   },
+   {
+    "w": "sunuyor:",
+    "s": 19.76,
+    "e": 20.56
+   },
+   {
+    "w": "bir",
+    "s": 20.64,
+    "e": 20.88
+   },
+   {
+    "w": "samuray",
+    "s": 21,
+    "e": 21.36
+   },
+   {
+    "w": "zırhı,",
+    "s": 21.4,
+    "e": 22.08
+   },
+   {
+    "w": "bir",
+    "s": 22.16,
+    "e": 22.32
+   },
+   {
+    "w": "miğfer",
+    "s": 22.4,
+    "e": 22.88
+   },
+   {
+    "w": "ve",
+    "s": 23.12,
+    "e": 23.28
+   },
+   {
+    "w": "bir",
+    "s": 23.36,
+    "e": 23.52
+   },
+   {
+    "w": "kılıç.",
+    "s": 23.6,
+    "e": 24.32
+   }
+  ]
+ },
+ "s23": {
+  "metin": "Bu hikâye iki ülkede de unutulmuyor. Bir Japon köyünün, hiç tanımadığı Türk denizcileri için yaptıkları, kuşaktan kuşağa anlatılıyor. Ama hikâye burada bitmiyor. Çünkü bazı borçlar, ödenmek için çok uzun bekler.",
+  "sure": 14.759,
+  "kelimeler": [
+   {
+    "w": "Bu",
+    "s": 0,
+    "e": 0.12
+   },
+   {
+    "w": "hikâye",
+    "s": 0.16,
+    "e": 0.64
+   },
+   {
+    "w": "iki",
+    "s": 0.72,
+    "e": 1.067
+   },
+   {
+    "w": "ülkede",
+    "s": 1.12,
+    "e": 1.52
+   },
+   {
+    "w": "de",
+    "s": 1.6,
+    "e": 1.68
+   },
+   {
+    "w": "unutulmuyor.",
+    "s": 1.76,
+    "e": 2.48
+   },
+   {
+    "w": "Bir",
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "w": "Japon",
+    "s": 3.16,
+    "e": 3.52
+   },
+   {
+    "w": "köyünün,",
+    "s": 3.6,
+    "e": 4.16
+   },
+   {
+    "w": "hiç",
+    "s": 4.24,
+    "e": 4.4
+   },
+   {
+    "w": "tanımadığı",
+    "s": 4.48,
+    "e": 5.04
+   },
+   {
+    "w": "Türk",
+    "s": 5.12,
+    "e": 5.28
+   },
+   {
+    "w": "denizcileri",
+    "s": 5.36,
+    "e": 5.92
+   },
+   {
+    "w": "için",
+    "s": 5.96,
+    "e": 6.16
+   },
+   {
+    "w": "yaptıkları,",
+    "s": 6.24,
+    "e": 7.04
+   },
+   {
+    "w": "kuşaktan",
+    "s": 7.12,
+    "e": 7.6
+   },
+   {
+    "w": "kuşağa",
+    "s": 7.68,
+    "e": 8.08
+   },
+   {
+    "w": "anlatılıyor.",
+    "s": 8.16,
+    "e": 9.04
+   },
+   {
+    "w": "Ama",
+    "s": 9.28,
+    "e": 9.44
+   },
+   {
+    "w": "hikâye",
+    "s": 9.52,
+    "e": 9.92
+   },
+   {
+    "w": "burada",
+    "s": 10,
+    "e": 10.24
+   },
+   {
+    "w": "bitmiyor.",
+    "s": 10.32,
+    "e": 11
+   },
+   {
+    "w": "Çünkü",
+    "s": 11.2,
+    "e": 11.52
+   },
+   {
+    "w": "bazı",
+    "s": 11.6,
+    "e": 11.88
+   },
+   {
+    "w": "borçlar,",
+    "s": 11.92,
+    "e": 12.64
+   },
+   {
+    "w": "ödenmek",
+    "s": 12.68,
+    "e": 13.12
+   },
+   {
+    "w": "için",
+    "s": 13.2,
+    "e": 13.44
+   },
+   {
+    "w": "çok",
+    "s": 13.6,
+    "e": 13.76
+   },
+   {
+    "w": "uzun",
+    "s": 13.84,
+    "e": 14
+   },
+   {
+    "w": "bekler.",
+    "s": 14.08,
+    "e": 14.8
+   }
+  ]
+ },
+ "s24": {
+  "metin": "[serious] Doksan beş yıl sonra. Yıl 1985. İran ile Irak arasında yıllardır süren savaş, artık şehirlere sıçramak üzere.",
+  "sure": 9.482,
+  "kelimeler": [
+   {
+    "w": "Doksan",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "w": "beş",
+    "s": 0.56,
+    "e": 0.76
+   },
+   {
+    "w": "yıl",
+    "s": 0.8,
+    "e": 0.96
+   },
+   {
+    "w": "sonra.",
+    "s": 1.04,
+    "e": 1.72
+   },
+   {
+    "w": "Yıl",
+    "s": 2,
+    "e": 2.24
+   },
+   {
+    "w": "1985.",
+    "s": 2.4,
+    "e": 4.08
+   },
+   {
+    "w": "İran",
+    "s": 4.4,
+    "e": 4.72
+   },
+   {
+    "w": "ile",
+    "s": 4.84,
+    "e": 4.96
+   },
+   {
+    "w": "Irak",
+    "s": 5.04,
+    "e": 5.28
+   },
+   {
+    "w": "arasında",
+    "s": 5.36,
+    "e": 5.84
+   },
+   {
+    "w": "yıllardır",
+    "s": 5.92,
+    "e": 6.48
+   },
+   {
+    "w": "süren",
+    "s": 6.52,
+    "e": 6.8
+   },
+   {
+    "w": "savaş,",
+    "s": 6.84,
+    "e": 7.52
+   },
+   {
+    "w": "artık",
+    "s": 7.64,
+    "e": 7.84
+   },
+   {
+    "w": "şehirlere",
+    "s": 7.92,
+    "e": 8.4
+   },
+   {
+    "w": "sıçramak",
+    "s": 8.48,
+    "e": 8.88
+   },
+   {
+    "w": "üzere.",
+    "s": 8.96,
+    "e": 9.52
+   }
+  ]
+ },
+ "s25": {
+  "metin": "[serious] 17 Mart 1985. Irak bir açıklama yapıyor: İran hava sahası yasak bölge ilan edildi. Belirlenen süre dolduktan sonra İran semalarında uçan her uçak, sivil olsa bile, hedef olacak. Birkaç gün içinde Tahran dahil İran şehirleri hava saldırılarıyla vurulmaya başlayacak.",
+  "sure": 18.129,
+  "kelimeler": [
+   {
+    "w": "17",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "w": "Mart",
+    "s": 0.32,
+    "e": 0.72
+   },
+   {
+    "w": "1985.",
+    "s": 0.8,
+    "e": 2.4
+   },
+   {
+    "w": "Irak",
+    "s": 2.48,
+    "e": 2.72
+   },
+   {
+    "w": "bir",
+    "s": 2.8,
+    "e": 2.88
+   },
+   {
+    "w": "açıklama",
+    "s": 2.92,
+    "e": 3.28
+   },
+   {
+    "w": "yapıyor:",
+    "s": 3.36,
+    "e": 4.08
+   },
+   {
+    "w": "İran",
+    "s": 4.16,
+    "e": 4.48
+   },
+   {
+    "w": "hava",
+    "s": 4.56,
+    "e": 4.72
+   },
+   {
+    "w": "sahası",
+    "s": 4.8,
+    "e": 5.2
+   },
+   {
+    "w": "yasak",
+    "s": 5.32,
+    "e": 5.52
+   },
+   {
+    "w": "bölge",
+    "s": 5.6,
+    "e": 5.84
+   },
+   {
+    "w": "ilan",
+    "s": 5.92,
+    "e": 6.16
+   },
+   {
+    "w": "edildi.",
+    "s": 6.24,
+    "e": 6.88
+   },
+   {
+    "w": "Belirlenen",
+    "s": 6.96,
+    "e": 7.44
+   },
+   {
+    "w": "süre",
+    "s": 7.52,
+    "e": 7.68
+   },
+   {
+    "w": "dolduktan",
+    "s": 7.76,
+    "e": 8.24
+   },
+   {
+    "w": "sonra",
+    "s": 8.32,
+    "e": 8.64
+   },
+   {
+    "w": "İran",
+    "s": 8.88,
+    "e": 9.12
+   },
+   {
+    "w": "semalarında",
+    "s": 9.2,
+    "e": 9.84
+   },
+   {
+    "w": "uçan",
+    "s": 9.92,
+    "e": 10.16
+   },
+   {
+    "w": "her",
+    "s": 10.24,
+    "e": 10.4
+   },
+   {
+    "w": "uçak,",
+    "s": 10.48,
+    "e": 10.8
+   },
+   {
+    "w": "sivil",
+    "s": 10.96,
+    "e": 11.2
+   },
+   {
+    "w": "olsa",
+    "s": 11.32,
+    "e": 11.48
+   },
+   {
+    "w": "bile,",
+    "s": 11.52,
+    "e": 11.92
+   },
+   {
+    "w": "hedef",
+    "s": 12,
+    "e": 12.16
+   },
+   {
+    "w": "olacak.",
+    "s": 12.24,
+    "e": 12.8
+   },
+   {
+    "w": "Birkaç",
+    "s": 12.96,
+    "e": 13.28
+   },
+   {
+    "w": "gün",
+    "s": 13.36,
+    "e": 13.44
+   },
+   {
+    "w": "içinde",
+    "s": 13.48,
+    "e": 13.84
+   },
+   {
+    "w": "Tahran",
+    "s": 14,
+    "e": 14.4
+   },
+   {
+    "w": "dahil",
+    "s": 14.44,
+    "e": 14.8
+   },
+   {
+    "w": "İran",
+    "s": 14.88,
+    "e": 15.2
+   },
+   {
+    "w": "şehirleri",
+    "s": 15.36,
+    "e": 15.76
+   },
+   {
+    "w": "hava",
+    "s": 15.84,
+    "e": 16
+   },
+   {
+    "w": "saldırılarıyla",
+    "s": 16.08,
+    "e": 16.8
+   },
+   {
+    "w": "vurulmaya",
+    "s": 16.84,
+    "e": 17.28
+   },
+   {
+    "w": "başlayacak.",
+    "s": 17.32,
+    "e": 18.08
+   }
+  ]
+ },
+ "s26": {
+  "metin": "[nervous] Tahran'daki yabancılar havaalanına koşuyor. Ülkeler vatandaşlarını çıkarmanın yolunu arıyor. Ama iki yüzü aşkın Japon için yol yok. Hiçbir havayolu onlara yer vermiyor. Yıllar sonra o günü anlatan bir Japon yolcu, çaresiz kaldıklarını söyleyecek. Süre daralıyor.",
+  "sure": 16.849,
+  "kelimeler": [
+   {
+    "w": "Tahran'daki",
+    "s": 0.08,
+    "e": 0.72
+   },
+   {
+    "w": "yabancılar",
+    "s": 0.773,
+    "e": 1.28
+   },
+   {
+    "w": "havaalanına",
+    "s": 1.36,
+    "e": 2
+   },
+   {
+    "w": "koşuyor.",
+    "s": 2.08,
+    "e": 2.72
+   },
+   {
+    "w": "Ülkeler",
+    "s": 2.96,
+    "e": 3.36
+   },
+   {
+    "w": "vatandaşlarını",
+    "s": 3.44,
+    "e": 4.08
+   },
+   {
+    "w": "çıkarmanın",
+    "s": 4.12,
+    "e": 4.64
+   },
+   {
+    "w": "yolunu",
+    "s": 4.68,
+    "e": 4.96
+   },
+   {
+    "w": "arıyor.",
+    "s": 5.04,
+    "e": 5.6
+   },
+   {
+    "w": "Ama",
+    "s": 5.84,
+    "e": 6.08
+   },
+   {
+    "w": "iki",
+    "s": 6.16,
+    "e": 6.32
+   },
+   {
+    "w": "yüzü",
+    "s": 6.4,
+    "e": 6.56
+   },
+   {
+    "w": "aşkın",
+    "s": 6.64,
+    "e": 6.96
+   },
+   {
+    "w": "Japon",
+    "s": 7,
+    "e": 7.28
+   },
+   {
+    "w": "için",
+    "s": 7.32,
+    "e": 7.52
+   },
+   {
+    "w": "yol",
+    "s": 7.6,
+    "e": 7.76
+   },
+   {
+    "w": "yok.",
+    "s": 7.84,
+    "e": 8.4
+   },
+   {
+    "w": "Hiçbir",
+    "s": 8.48,
+    "e": 8.88
+   },
+   {
+    "w": "havayolu",
+    "s": 8.92,
+    "e": 9.36
+   },
+   {
+    "w": "onlara",
+    "s": 9.44,
+    "e": 9.68
+   },
+   {
+    "w": "yer",
+    "s": 9.76,
+    "e": 9.92
+   },
+   {
+    "w": "vermiyor.",
+    "s": 10,
+    "e": 10.96
+   },
+   {
+    "w": "Yıllar",
+    "s": 11,
+    "e": 11.28
+   },
+   {
+    "w": "sonra",
+    "s": 11.36,
+    "e": 11.76
+   },
+   {
+    "w": "o",
+    "s": 11.8,
+    "e": 11.84
+   },
+   {
+    "w": "günü",
+    "s": 11.92,
+    "e": 12.08
+   },
+   {
+    "w": "anlatan",
+    "s": 12.16,
+    "e": 12.48
+   },
+   {
+    "w": "bir",
+    "s": 12.56,
+    "e": 12.72
+   },
+   {
+    "w": "Japon",
+    "s": 12.76,
+    "e": 13.04
+   },
+   {
+    "w": "yolcu,",
+    "s": 13.12,
+    "e": 13.68
+   },
+   {
+    "w": "çaresiz",
+    "s": 13.72,
+    "e": 14.16
+   },
+   {
+    "w": "kaldıklarını",
+    "s": 14.24,
+    "e": 14.8
+   },
+   {
+    "w": "söyleyecek.",
+    "s": 14.84,
+    "e": 15.76
+   },
+   {
+    "w": "Süre",
+    "s": 15.8,
+    "e": 16
+   },
+   {
+    "w": "daralıyor.",
+    "s": 16.12,
+    "e": 16.88
+   }
+  ]
+ },
+ "s27": {
+  "metin": "Ve Ankara'da bir karar veriliyor. Başbakan Turgut Özal'ın talimatı net: Türk Hava Yolları Tahran'a gidecek.",
+  "sure": 7.706,
+  "kelimeler": [
+   {
+    "w": "Ve",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "w": "Ankara'da",
+    "s": 0.4,
+    "e": 0.96
+   },
+   {
+    "w": "bir",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "w": "karar",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "w": "veriliyor.",
+    "s": 1.52,
+    "e": 2.32
+   },
+   {
+    "w": "Başbakan",
+    "s": 2.56,
+    "e": 3.12
+   },
+   {
+    "w": "Turgut",
+    "s": 3.2,
+    "e": 3.52
+   },
+   {
+    "w": "Özal'ın",
+    "s": 3.56,
+    "e": 3.92
+   },
+   {
+    "w": "talimatı",
+    "s": 4,
+    "e": 4.64
+   },
+   {
+    "w": "net:",
+    "s": 4.72,
+    "e": 5.32
+   },
+   {
+    "w": "Türk",
+    "s": 5.6,
+    "e": 5.8
+   },
+   {
+    "w": "Hava",
+    "s": 5.84,
+    "e": 6
+   },
+   {
+    "w": "Yolları",
+    "s": 6.04,
+    "e": 6.4
+   },
+   {
+    "w": "Tahran'a",
+    "s": 6.56,
+    "e": 7.04
+   },
+   {
+    "w": "gidecek.",
+    "s": 7.12,
+    "e": 7.76
+   }
+  ]
+ },
+ "s28": {
+  "metin": "[dramatically] 19 Mart 1985. Kaptan pilot Orhan Suyolcu ve ekibi, savaşın ortasındaki bir şehre doğru havalanıyor. Uçak Tahran'a iniyor. İki yüz on beş Japon yolcu uçağa biniyor. Ve uçak, süre dolmadan hemen önce, İran hava sahasından çıkıyor. Hepsi güvende.",
+  "sure": 17.554,
+  "kelimeler": [
+   {
+    "w": "19",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "w": "Mart",
+    "s": 0.32,
+    "e": 0.88
+   },
+   {
+    "w": "1985.",
+    "s": 0.96,
+    "e": 2.64
+   },
+   {
+    "w": "Kaptan",
+    "s": 2.72,
+    "e": 3.04
+   },
+   {
+    "w": "pilot",
+    "s": 3.08,
+    "e": 3.36
+   },
+   {
+    "w": "Orhan",
+    "s": 3.44,
+    "e": 3.68
+   },
+   {
+    "w": "Suyolcu",
+    "s": 3.76,
+    "e": 4.24
+   },
+   {
+    "w": "ve",
+    "s": 4.28,
+    "e": 4.32
+   },
+   {
+    "w": "ekibi,",
+    "s": 4.4,
+    "e": 4.96
+   },
+   {
+    "w": "savaşın",
+    "s": 5.04,
+    "e": 5.36
+   },
+   {
+    "w": "ortasındaki",
+    "s": 5.44,
+    "e": 6
+   },
+   {
+    "w": "bir",
+    "s": 6.08,
+    "e": 6.16
+   },
+   {
+    "w": "şehre",
+    "s": 6.24,
+    "e": 6.48
+   },
+   {
+    "w": "doğru",
+    "s": 6.56,
+    "e": 6.8
+   },
+   {
+    "w": "havalanıyor.",
+    "s": 6.84,
+    "e": 7.64
+   },
+   {
+    "w": "Uçak",
+    "s": 7.84,
+    "e": 8.16
+   },
+   {
+    "w": "Tahran'a",
+    "s": 8.32,
+    "e": 8.72
+   },
+   {
+    "w": "iniyor.",
+    "s": 8.8,
+    "e": 9.32
+   },
+   {
+    "w": "İki",
+    "s": 9.52,
+    "e": 9.64
+   },
+   {
+    "w": "yüz",
+    "s": 9.68,
+    "e": 9.84
+   },
+   {
+    "w": "on",
+    "s": 9.92,
+    "e": 9.96
+   },
+   {
+    "w": "beş",
+    "s": 10,
+    "e": 10.16
+   },
+   {
+    "w": "Japon",
+    "s": 10.24,
+    "e": 10.56
+   },
+   {
+    "w": "yolcu",
+    "s": 10.6,
+    "e": 10.96
+   },
+   {
+    "w": "uçağa",
+    "s": 11.04,
+    "e": 11.36
+   },
+   {
+    "w": "biniyor.",
+    "s": 11.4,
+    "e": 12
+   },
+   {
+    "w": "Ve",
+    "s": 12.16,
+    "e": 12.24
+   },
+   {
+    "w": "uçak,",
+    "s": 12.32,
+    "e": 12.8
+   },
+   {
+    "w": "süre",
+    "s": 12.88,
+    "e": 13.04
+   },
+   {
+    "w": "dolmadan",
+    "s": 13.12,
+    "e": 13.6
+   },
+   {
+    "w": "hemen",
+    "s": 13.68,
+    "e": 13.92
+   },
+   {
+    "w": "önce,",
+    "s": 14,
+    "e": 14.48
+   },
+   {
+    "w": "İran",
+    "s": 14.56,
+    "e": 14.8
+   },
+   {
+    "w": "hava",
+    "s": 14.88,
+    "e": 15.04
+   },
+   {
+    "w": "sahasından",
+    "s": 15.12,
+    "e": 15.6
+   },
+   {
+    "w": "çıkıyor.",
+    "s": 15.68,
+    "e": 16.36
+   },
+   {
+    "w": "Hepsi",
+    "s": 16.56,
+    "e": 16.88
+   },
+   {
+    "w": "güvende.",
+    "s": 16.92,
+    "e": 17.6
+   }
+  ]
+ },
+ "s29": {
+  "metin": "[warmly] [slowly] Peki Türkiye neden kendi uçağını, bu kadar büyük bir tehlikeye rağmen, başka bir ülkenin vatandaşları için göndermişti? Cevap, iki ülkenin de bildiği bir hikâyedeydi. Bir fırtınada. Bir fenerde. Bir Japon balıkçı köyünde.",
+  "sure": 17.084,
+  "kelimeler": [
+   {
+    "w": "Peki",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "w": "Türkiye",
+    "s": 0.8,
+    "e": 1.28
+   },
+   {
+    "w": "neden",
+    "s": 1.44,
+    "e": 1.76
+   },
+   {
+    "w": "kendi",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "w": "uçağını,",
+    "s": 2.16,
+    "e": 2.96
+   },
+   {
+    "w": "bu",
+    "s": 3,
+    "e": 3.04
+   },
+   {
+    "w": "kadar",
+    "s": 3.12,
+    "e": 3.44
+   },
+   {
+    "w": "büyük",
+    "s": 3.6,
+    "e": 3.84
+   },
+   {
+    "w": "bir",
+    "s": 3.92,
+    "e": 4
+   },
+   {
+    "w": "tehlikeye",
+    "s": 4.08,
+    "e": 4.56
+   },
+   {
+    "w": "rağmen,",
+    "s": 4.64,
+    "e": 5.28
+   },
+   {
+    "w": "başka",
+    "s": 5.36,
+    "e": 5.6
+   },
+   {
+    "w": "bir",
+    "s": 5.68,
+    "e": 5.76
+   },
+   {
+    "w": "ülkenin",
+    "s": 5.84,
+    "e": 6.16
+   },
+   {
+    "w": "vatandaşları",
+    "s": 6.24,
+    "e": 6.88
+   },
+   {
+    "w": "için",
+    "s": 6.92,
+    "e": 7.12
+   },
+   {
+    "w": "göndermişti?",
+    "s": 7.2,
+    "e": 8.4
+   },
+   {
+    "w": "Cevap,",
+    "s": 8.88,
+    "e": 9.48
+   },
+   {
+    "w": "iki",
+    "s": 9.68,
+    "e": 9.84
+   },
+   {
+    "w": "ülkenin",
+    "s": 9.92,
+    "e": 10.32
+   },
+   {
+    "w": "de",
+    "s": 10.4,
+    "e": 10.48
+   },
+   {
+    "w": "bildiği",
+    "s": 10.6,
+    "e": 10.8
+   },
+   {
+    "w": "bir",
+    "s": 10.88,
+    "e": 10.96
+   },
+   {
+    "w": "hikâyedeydi.",
+    "s": 11,
+    "e": 11.84
+   },
+   {
+    "w": "Bir",
+    "s": 12.4,
+    "e": 12.48
+   },
+   {
+    "w": "fırtınada.",
+    "s": 12.64,
+    "e": 13.56
+   },
+   {
+    "w": "Bir",
+    "s": 13.84,
+    "e": 14
+   },
+   {
+    "w": "fenerde.",
+    "s": 14.08,
+    "e": 14.72
+   },
+   {
+    "w": "Bir",
+    "s": 15.2,
+    "e": 15.36
+   },
+   {
+    "w": "Japon",
+    "s": 15.44,
+    "e": 15.76
+   },
+   {
+    "w": "balıkçı",
+    "s": 15.84,
+    "e": 16.24
+   },
+   {
+    "w": "köyünde.",
+    "s": 16.32,
+    "e": 17.12
+   }
+  ]
+ },
+ "s30": {
+  "metin": "Yıllar sonra Ertuğrul'un enkazında kazılar yapıldı. Denizin dibinden top mermileri ve gemiden parçalar çıkarıldı. Bugün Kuşimoto'da, geminin battığı kıyıda, denizcilerin anıtı ve bir müze duruyor.",
+  "sure": 13.322,
+  "kelimeler": [
+   {
+    "w": "Yıllar",
+    "s": 0,
+    "e": 0.32
+   },
+   {
+    "w": "sonra",
+    "s": 0.4,
+    "e": 0.8
+   },
+   {
+    "w": "Ertuğrul'un",
+    "s": 0.96,
+    "e": 1.52
+   },
+   {
+    "w": "enkazında",
+    "s": 1.6,
+    "e": 2.16
+   },
+   {
+    "w": "kazılar",
+    "s": 2.24,
+    "e": 2.64
+   },
+   {
+    "w": "yapıldı.",
+    "s": 2.72,
+    "e": 3.2
+   },
+   {
+    "w": "Denizin",
+    "s": 3.68,
+    "e": 4
+   },
+   {
+    "w": "dibinden",
+    "s": 4.08,
+    "e": 4.56
+   },
+   {
+    "w": "top",
+    "s": 4.64,
+    "e": 4.88
+   },
+   {
+    "w": "mermileri",
+    "s": 5,
+    "e": 5.52
+   },
+   {
+    "w": "ve",
+    "s": 5.6,
+    "e": 5.76
+   },
+   {
+    "w": "gemiden",
+    "s": 5.84,
+    "e": 6.24
+   },
+   {
+    "w": "parçalar",
+    "s": 6.32,
+    "e": 6.72
+   },
+   {
+    "w": "çıkarıldı.",
+    "s": 6.8,
+    "e": 7.64
+   },
+   {
+    "w": "Bugün",
+    "s": 7.92,
+    "e": 8.24
+   },
+   {
+    "w": "Kuşimoto'da,",
+    "s": 8.32,
+    "e": 9.12
+   },
+   {
+    "w": "geminin",
+    "s": 9.28,
+    "e": 9.6
+   },
+   {
+    "w": "battığı",
+    "s": 9.68,
+    "e": 10
+   },
+   {
+    "w": "kıyıda,",
+    "s": 10.08,
+    "e": 10.56
+   },
+   {
+    "w": "denizcilerin",
+    "s": 10.72,
+    "e": 11.36
+   },
+   {
+    "w": "anıtı",
+    "s": 11.44,
+    "e": 11.84
+   },
+   {
+    "w": "ve",
+    "s": 11.92,
+    "e": 12.08
+   },
+   {
+    "w": "bir",
+    "s": 12.16,
+    "e": 12.32
+   },
+   {
+    "w": "müze",
+    "s": 12.4,
+    "e": 12.56
+   },
+   {
+    "w": "duruyor.",
+    "s": 12.64,
+    "e": 13.36
+   }
+  ]
+ },
+ "s31": {
+  "metin": "2015'te iki ülke bu hikâyeyi birlikte filme aldı. Aynı yıl, Türk Hava Yolları, Kuşimoto adını verdiği bir uçağı Japonya'ya uçurdu. Tahran'daki o uçağın anısına.",
+  "sure": 11.311,
+  "kelimeler": [
+   {
+    "w": "2015'te",
+    "s": 0,
+    "e": 0.96
+   },
+   {
+    "w": "iki",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "w": "ülke",
+    "s": 1.44,
+    "e": 1.76
+   },
+   {
+    "w": "bu",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "w": "hikâyeyi",
+    "s": 2.04,
+    "e": 2.64
+   },
+   {
+    "w": "birlikte",
+    "s": 2.72,
+    "e": 3.12
+   },
+   {
+    "w": "filme",
+    "s": 3.2,
+    "e": 3.44
+   },
+   {
+    "w": "aldı.",
+    "s": 3.52,
+    "e": 3.84
+   },
+   {
+    "w": "Aynı",
+    "s": 4.32,
+    "e": 4.56
+   },
+   {
+    "w": "yıl,",
+    "s": 4.64,
+    "e": 4.88
+   },
+   {
+    "w": "Türk",
+    "s": 5.04,
+    "e": 5.28
+   },
+   {
+    "w": "Hava",
+    "s": 5.333,
+    "e": 5.44
+   },
+   {
+    "w": "Yolları,",
+    "s": 5.52,
+    "e": 6.04
+   },
+   {
+    "w": "Kuşimoto",
+    "s": 6.16,
+    "e": 6.64
+   },
+   {
+    "w": "adını",
+    "s": 6.72,
+    "e": 6.88
+   },
+   {
+    "w": "verdiği",
+    "s": 6.96,
+    "e": 7.36
+   },
+   {
+    "w": "bir",
+    "s": 7.44,
+    "e": 7.52
+   },
+   {
+    "w": "uçağı",
+    "s": 7.56,
+    "e": 7.84
+   },
+   {
+    "w": "Japonya'ya",
+    "s": 7.92,
+    "e": 8.48
+   },
+   {
+    "w": "uçurdu.",
+    "s": 8.56,
+    "e": 9.04
+   },
+   {
+    "w": "Tahran'daki",
+    "s": 9.44,
+    "e": 10.08
+   },
+   {
+    "w": "o",
+    "s": 10.16,
+    "e": 10.24
+   },
+   {
+    "w": "uçağın",
+    "s": 10.32,
+    "e": 10.64
+   },
+   {
+    "w": "anısına.",
+    "s": 10.72,
+    "e": 11.36
+   }
+  ]
+ },
+ "s32": {
+  "metin": "[softly] [slowly] Ertuğrul o gece eve dönemedi. Ama taşıdığı mektup, yerine ulaştı. Ve doksan beş yıl sonra, cevabı geldi.",
+  "sure": 8.438,
+  "kelimeler": [
+   {
+    "w": "Ertuğrul",
+    "s": 0.08,
+    "e": 0.72
+   },
+   {
+    "w": "o",
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "w": "gece",
+    "s": 1.04,
+    "e": 1.28
+   },
+   {
+    "w": "eve",
+    "s": 1.4,
+    "e": 1.52
+   },
+   {
+    "w": "dönemedi.",
+    "s": 1.56,
+    "e": 2.4
+   },
+   {
+    "w": "Ama",
+    "s": 2.72,
+    "e": 2.88
+   },
+   {
+    "w": "taşıdığı",
+    "s": 2.96,
+    "e": 3.36
+   },
+   {
+    "w": "mektup,",
+    "s": 3.4,
+    "e": 3.96
+   },
+   {
+    "w": "yerine",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "w": "ulaştı.",
+    "s": 4.4,
+    "e": 5.24
+   },
+   {
+    "w": "Ve",
+    "s": 5.6,
+    "e": 5.68
+   },
+   {
+    "w": "doksan",
+    "s": 5.76,
+    "e": 6.16
+   },
+   {
+    "w": "beş",
+    "s": 6.24,
+    "e": 6.4
+   },
+   {
+    "w": "yıl",
+    "s": 6.48,
+    "e": 6.64
+   },
+   {
+    "w": "sonra,",
+    "s": 6.72,
+    "e": 7.28
+   },
+   {
+    "w": "cevabı",
+    "s": 7.44,
+    "e": 7.84
+   },
+   {
+    "w": "geldi.",
+    "s": 7.92,
+    "e": 8.48
+   }
+  ]
+ }
+}
