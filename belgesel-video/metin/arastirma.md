@@ -66,3 +66,19 @@ Not: Bu oturumda Vikipedi ve haber sitelerine doğrudan erişim kapalıydı; bil
 6. Kongō ve Hiei onları eve götürür.
 7. 95 yıl atlama — Mart 1985, Tahran, son saatler. (Büyük an #2)
 8. 215 kişi. Kapanış: "Bir borç, 95 yıl sonra ödendi."
+
+## 6. Ek doğrulamalar (metin yazımı sırasında)
+
+| Bilgi | Durum | Kaynak |
+|---|---|---|
+| Ahşap gövdeli fırkateyn; Taşkızak Tersanesi, 1863'te suya indirildi | ✅ | [Vikipedi EN](https://en.wikipedia.org/wiki/Ottoman_frigate_Ertu%C4%9Frul), [Japonya Büyükelçiliği](https://www.tr.emb-japan.go.jp/Japonya2010/eng/frigate.html) |
+| Salgında 12–13 denizci öldü → metinde "bir düzine kadar" | ✅ | Vikipedi TR (13), Vikipedi EN mirror (12) |
+| Osman Paşa batışta hayatını kaybetti | ✅ | [Dışişleri PDF](https://www.mfa.gov.tr/data/enformasyon/ertugrul-firkateyni.pdf), [Nippon.com](https://www.nippon.com/en/behind/l00127/) |
+| Köylüler yiyecek, giysi, barınak ve tıbbi bakım sağladı | ✅ | [Nippon.com](https://www.nippon.com/en/behind/l00127/), [Türkiye Today](https://www.turkiyetoday.com/culture/the-ship-that-never-came-home-and-the-friendship-that-did-3221358) |
+| Vücut ısısıyla ısıtma | ❌ | Tek kaynak → metinden çıkarıldı |
+| Alman gemisi Wolf geldi, doktor ve bir subay kıyıya indi; 65 kurtulan Wolf'a alındı, 2'si cenazeler için adada kaldı; Kobe'ye taşındılar | ✅ | [Papers Past – Wolf raporu, 1890](https://paperspast.natlib.govt.nz/newspapers/NZH18901127.2.46), [Japanese Wiki Corpus](https://japanese-wiki-corpus.github.io/history/The%20distress%20of%20Frigate%20Ertu%C4%9Frul%20F%C4%B1rkateyni.html) |
+| Kongō ve Hiei Ekim 1890 başında çıktı, Ocak 1891'de İstanbul'a vardı | ✅ | Vikipedi EN, Nippon.com |
+| Yamada Torajirō bağış topladı, 4 Nisan 1892'de İstanbul'a geldi, Abdülhamid'e kabul edildi; samuray zırhı, miğfer, kılıç hediye etti | ✅ | [Vikipedi EN](https://en.wikipedia.org/wiki/Yamada_Torajir%C5%8D), Japanese Wiki Corpus |
+| Kaptan pilot Orhan Suyolcu | ✅ | [Daily Sabah 2013](https://www.dailysabah.com/turkey/2013/02/27/turkish-pilot-receives-japanese-farewell), [haber.aero](https://ns1.haber.aero/?p=7200) |
+| Uçak: THY DC-10 (tek uçak); başka kaynak "iki sefer" diyor | ⚠️ | THY basın vs. Kabataş → metinde sadece "uçak" |
+| "Şehirler Savaşı" 22 Mart – 8 Nisan 1985, Tahran dahil | ✅ | [Vikipedi – War of the cities](https://en.wikipedia.org/wiki/War_of_the_cities), [UPI](https://www.upi.com/Archives/1985/03/17/Iraq-declares-Iranian-airspace-prohibited-zone/1429479883600) |
