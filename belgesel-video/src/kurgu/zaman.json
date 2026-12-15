@@ -1,0 +1,926 @@
+{
+ "fps": 60,
+ "toplamKare": 31574,
+ "sahneler": [
+  {
+   "id": "s01",
+   "ses": "ses/s01.mp3",
+   "bas": 1.0,
+   "sure": 25.469
+  },
+  {
+   "id": "s02",
+   "ses": "ses/s02.mp3",
+   "bas": 27.269,
+   "sure": 10.762
+  },
+  {
+   "id": "s03",
+   "ses": "ses/s03.mp3",
+   "bas": 44.431,
+   "sure": 19.879
+  },
+  {
+   "id": "s04",
+   "ses": "ses/s04.mp3",
+   "bas": 65.11,
+   "sure": 15.569
+  },
+  {
+   "id": "s05",
+   "ses": "ses/s05.mp3",
+   "bas": 81.479,
+   "sure": 23.798
+  },
+  {
+   "id": "s06",
+   "ses": "ses/s06.mp3",
+   "bas": 106.077,
+   "sure": 15.961
+  },
+  {
+   "id": "s07",
+   "ses": "ses/s07.mp3",
+   "bas": 122.838,
+   "sure": 19.958
+  },
+  {
+   "id": "s08",
+   "ses": "ses/s08.mp3",
+   "bas": 143.596,
+   "sure": 9.326
+  },
+  {
+   "id": "s09",
+   "ses": "ses/s09.mp3",
+   "bas": 153.722,
+   "sure": 17.789
+  },
+  {
+   "id": "s10",
+   "ses": "ses/s10.mp3",
+   "bas": 172.311,
+   "sure": 12.669
+  },
+  {
+   "id": "s11",
+   "ses": "ses/s11.mp3",
+   "bas": 185.78,
+   "sure": 12.356
+  },
+  {
+   "id": "s12",
+   "ses": "ses/s12.mp3",
+   "bas": 198.936,
+   "sure": 15.229
+  },
+  {
+   "id": "s13",
+   "ses": "ses/s13.mp3",
+   "bas": 215.565,
+   "sure": 13.871
+  },
+  {
+   "id": "s14",
+   "ses": "ses/s14.mp3",
+   "bas": 230.836,
+   "sure": 14.602
+  },
+  {
+   "id": "s15",
+   "ses": "ses/s15.mp3",
+   "bas": 246.238,
+   "sure": 13.401
+  },
+  {
+   "id": "s16",
+   "ses": "ses/s16.mp3",
+   "bas": 260.439,
+   "sure": 18.442
+  },
+  {
+   "id": "s17",
+   "ses": "ses/s17.mp3",
+   "bas": 279.681,
+   "sure": 11.807
+  },
+  {
+   "id": "s18",
+   "ses": "ses/s18.mp3",
+   "bas": 292.288,
+   "sure": 13.322
+  },
+  {
+   "id": "s19",
+   "ses": "ses/s19.mp3",
+   "bas": 306.41,
+   "sure": 14.994
+  },
+  {
+   "id": "s20",
+   "ses": "ses/s20.mp3",
+   "bas": 322.204,
+   "sure": 14.289
+  },
+  {
+   "id": "s21",
+   "ses": "ses/s21.mp3",
+   "bas": 337.293,
+   "sure": 13.636
+  },
+  {
+   "id": "s22",
+   "ses": "ses/s22.mp3",
+   "bas": 351.729,
+   "sure": 24.268
+  },
+  {
+   "id": "s23",
+   "ses": "ses/s23.mp3",
+   "bas": 376.797,
+   "sure": 14.759
+  },
+  {
+   "id": "s24",
+   "ses": "ses/s24.mp3",
+   "bas": 394.756,
+   "sure": 9.482
+  },
+  {
+   "id": "s25",
+   "ses": "ses/s25.mp3",
+   "bas": 405.038,
+   "sure": 18.129
+  },
+  {
+   "id": "s26",
+   "ses": "ses/s26.mp3",
+   "bas": 423.967,
+   "sure": 16.849
+  },
+  {
+   "id": "s27",
+   "ses": "ses/s27.mp3",
+   "bas": 441.616,
+   "sure": 7.706
+  },
+  {
+   "id": "s28",
+   "ses": "ses/s28.mp3",
+   "bas": 450.122,
+   "sure": 17.554
+  },
+  {
+   "id": "s29",
+   "ses": "ses/s29.mp3",
+   "bas": 468.876,
+   "sure": 17.084
+  },
+  {
+   "id": "s30",
+   "ses": "ses/s30.mp3",
+   "bas": 486.76,
+   "sure": 13.322
+  },
+  {
+   "id": "s31",
+   "ses": "ses/s31.mp3",
+   "bas": 500.882,
+   "sure": 11.311
+  },
+  {
+   "id": "s32",
+   "ses": "ses/s32.mp3",
+   "bas": 512.993,
+   "sure": 8.438
+  }
+ ],
+ "cekimler": [
+  {
+   "bas": 51,
+   "bit": 347,
+   "tur": "oge",
+   "kaynak": "R03-kart-mart-1985"
+  },
+  {
+   "bas": 329,
+   "bit": 962,
+   "tur": "resim",
+   "kaynak": "01.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 944,
+   "bit": 1420,
+   "tur": "resim",
+   "kaynak": "53.jpg"
+  },
+  {
+   "bas": 1402,
+   "bit": 1645,
+   "tur": "resim",
+   "kaynak": "02.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 1627,
+   "bit": 1986,
+   "tur": "resim",
+   "kaynak": "04.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 1968,
+   "bit": 2058,
+   "tur": "resim",
+   "kaynak": "14.jpg"
+  },
+  {
+   "bas": 2040,
+   "bit": 2255,
+   "tur": "resim",
+   "kaynak": "23.jpg"
+  },
+  {
+   "bas": 2237,
+   "bit": 2324,
+   "tur": "resim",
+   "kaynak": "25.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 2306,
+   "bit": 2675,
+   "tur": "oge",
+   "kaynak": "baslik"
+  },
+  {
+   "bas": 2657,
+   "bit": 2838,
+   "tur": "resim",
+   "kaynak": "07.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 2820,
+   "bit": 3112,
+   "tur": "resim",
+   "kaynak": "06.jpg"
+  },
+  {
+   "bas": 3094,
+   "bit": 3380,
+   "tur": "resim",
+   "kaynak": "05.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 3362,
+   "bit": 3520,
+   "tur": "resim",
+   "kaynak": "14.jpg"
+  },
+  {
+   "bas": 3502,
+   "bit": 3916,
+   "tur": "resim",
+   "kaynak": "17.jpg"
+  },
+  {
+   "bas": 3898,
+   "bit": 4204,
+   "tur": "resim",
+   "kaynak": "44.jpg"
+  },
+  {
+   "bas": 4186,
+   "bit": 4424,
+   "tur": "resim",
+   "kaynak": "09.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 4406,
+   "bit": 4530,
+   "tur": "resim",
+   "kaynak": "08.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 4512,
+   "bit": 4898,
+   "tur": "resim",
+   "kaynak": "10.jpg",
+   "sigdir": true
+  },
+  {
+   "bas": 4880,
+   "bit": 5306,
+   "tur": "resim",
+   "kaynak": "07.jpg",
+   "hareket": "sol"
+  },
+  {
+   "bas": 5288,
+   "bit": 5599,
+   "tur": "resim",
+   "kaynak": "11.jpg"
+  },
+  {
+   "bas": 5581,
+   "bit": 5920,
+   "tur": "resim",
+   "kaynak": "19.jpg"
+  },
+  {
+   "bas": 5902,
+   "bit": 6194,
+   "tur": "resim",
+   "kaynak": "09.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 6176,
+   "bit": 6374,
+   "tur": "resim",
+   "kaynak": "12.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 6356,
+   "bit": 7007,
+   "tur": "oge",
+   "kaynak": "R13-harita-rota"
+  },
+  {
+   "bas": 6989,
+   "bit": 7379,
+   "tur": "resim",
+   "kaynak": "15.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 7361,
+   "bit": 7600,
+   "tur": "resim",
+   "kaynak": "17.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 7582,
+   "bit": 7734,
+   "tur": "oge",
+   "kaynak": "R16-kart-7-haziran-1890"
+  },
+  {
+   "bas": 7716,
+   "bit": 7898,
+   "tur": "resim",
+   "kaynak": "11.jpg"
+  },
+  {
+   "bas": 7880,
+   "bit": 8123,
+   "tur": "resim",
+   "kaynak": "18.jpg"
+  },
+  {
+   "bas": 8105,
+   "bit": 8310,
+   "tur": "resim",
+   "kaynak": "10.jpg",
+   "sigdir": true
+  },
+  {
+   "bas": 8292,
+   "bit": 8625,
+   "tur": "resim",
+   "kaynak": "09.jpg"
+  },
+  {
+   "bas": 8607,
+   "bit": 8802,
+   "tur": "resim",
+   "kaynak": "19.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 8784,
+   "bit": 8970,
+   "tur": "resim",
+   "kaynak": "18.jpg"
+  },
+  {
+   "bas": 8952,
+   "bit": 9062,
+   "tur": "resim",
+   "kaynak": "11.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 9044,
+   "bit": 9232,
+   "tur": "resim",
+   "kaynak": "21.jpg"
+  },
+  {
+   "bas": 9214,
+   "bit": 9578,
+   "tur": "oge",
+   "kaynak": "R20-kart-15-eylul-1890"
+  },
+  {
+   "bas": 9560,
+   "bit": 9938,
+   "tur": "resim",
+   "kaynak": "21.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 9920,
+   "bit": 10348,
+   "tur": "oge",
+   "kaynak": "R22-harita-kiyi-rota"
+  },
+  {
+   "bas": 10330,
+   "bit": 10660,
+   "tur": "resim",
+   "kaynak": "23.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 10642,
+   "bit": 10439,
+   "tur": "resim",
+   "kaynak": "24.jpg"
+  },
+  {
+   "bas": 10421,
+   "bit": 11156,
+   "tur": "resim",
+   "kaynak": "23b.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 11138,
+   "bit": 11357,
+   "tur": "resim",
+   "kaynak": "25.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 11339,
+   "bit": 11936,
+   "tur": "oge",
+   "kaynak": "R26-harita-kasinozaki"
+  },
+  {
+   "bas": 11936,
+   "bit": 12327,
+   "tur": "oge",
+   "kaynak": "R29-kart-16-eylul-1890",
+   "kesme": true
+  },
+  {
+   "bas": 12325,
+   "bit": 12555,
+   "tur": "resim",
+   "kaynak": "28.jpg",
+   "kesme": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 12537,
+   "bit": 12943,
+   "tur": "resim",
+   "kaynak": "27.jpg"
+  },
+  {
+   "bas": 12925,
+   "bit": 13859,
+   "tur": "oge",
+   "kaynak": "R30-sayac-kayip"
+  },
+  {
+   "bas": 13841,
+   "bit": 14176,
+   "tur": "resim",
+   "kaynak": "31.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 14158,
+   "bit": 14438,
+   "tur": "resim",
+   "kaynak": "32.jpg"
+  },
+  {
+   "bas": 14420,
+   "bit": 14627,
+   "tur": "resim",
+   "kaynak": "25.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 14609,
+   "bit": 14783,
+   "tur": "resim",
+   "kaynak": "33.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 14765,
+   "bit": 14927,
+   "tur": "resim",
+   "kaynak": "33.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 14909,
+   "bit": 15326,
+   "tur": "resim",
+   "kaynak": "34.jpg"
+  },
+  {
+   "bas": 15308,
+   "bit": 15635,
+   "tur": "resim",
+   "kaynak": "35.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 15617,
+   "bit": 15823,
+   "tur": "resim",
+   "kaynak": "36.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 15805,
+   "bit": 16207,
+   "tur": "resim",
+   "kaynak": "37.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 16189,
+   "bit": 16389,
+   "tur": "resim",
+   "kaynak": "36b.jpg"
+  },
+  {
+   "bas": 16371,
+   "bit": 16790,
+   "tur": "resim",
+   "kaynak": "37.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 16772,
+   "bit": 16987,
+   "tur": "resim",
+   "kaynak": "38.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 16969,
+   "bit": 17236,
+   "tur": "resim",
+   "kaynak": "31.jpg"
+  },
+  {
+   "bas": 17218,
+   "bit": 17546,
+   "tur": "resim",
+   "kaynak": "38b.jpg"
+  },
+  {
+   "bas": 17528,
+   "bit": 18012,
+   "tur": "resim",
+   "kaynak": "39.jpg",
+   "hareket": "sag"
+  },
+  {
+   "bas": 17994,
+   "bit": 18199,
+   "tur": "resim",
+   "kaynak": "40.jpg"
+  },
+  {
+   "bas": 18181,
+   "bit": 18394,
+   "tur": "resim",
+   "kaynak": "41.jpg"
+  },
+  {
+   "bas": 18376,
+   "bit": 18778,
+   "tur": "resim",
+   "kaynak": "10.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 18760,
+   "bit": 18950,
+   "tur": "resim",
+   "kaynak": "41.jpg",
+   "hareket": "sol"
+  },
+  {
+   "bas": 18932,
+   "bit": 19341,
+   "tur": "resim",
+   "kaynak": "42.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 19323,
+   "bit": 19956,
+   "tur": "oge",
+   "kaynak": "R43-harita-donus"
+  },
+  {
+   "bas": 19938,
+   "bit": 20247,
+   "tur": "resim",
+   "kaynak": "44b.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 20229,
+   "bit": 20520,
+   "tur": "resim",
+   "kaynak": "45.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 20502,
+   "bit": 20811,
+   "tur": "resim",
+   "kaynak": "58.jpg"
+  },
+  {
+   "bas": 20793,
+   "bit": 21113,
+   "tur": "resim",
+   "kaynak": "45b.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 21095,
+   "bit": 21314,
+   "tur": "resim",
+   "kaynak": "36.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 21296,
+   "bit": 21641,
+   "tur": "resim",
+   "kaynak": "46.jpg",
+   "sigdir": true,
+   "hareket": "yakin"
+  },
+  {
+   "bas": 21623,
+   "bit": 21919,
+   "tur": "resim",
+   "kaynak": "44.jpg"
+  },
+  {
+   "bas": 21901,
+   "bit": 22250,
+   "tur": "resim",
+   "kaynak": "08.jpg",
+   "sigdir": true
+  },
+  {
+   "bas": 22232,
+   "bit": 22617,
+   "tur": "resim",
+   "kaynak": "47.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 22599,
+   "bit": 23174,
+   "tur": "resim",
+   "kaynak": "48.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 23156,
+   "bit": 23694,
+   "tur": "resim",
+   "kaynak": "62.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 23676,
+   "bit": 23958,
+   "tur": "oge",
+   "kaynak": "R49-kart-95-yil"
+  },
+  {
+   "bas": 23940,
+   "bit": 24311,
+   "tur": "resim",
+   "kaynak": "50.jpg",
+   "hareket": "yakin",
+   "sepya": 0.1
+  },
+  {
+   "bas": 24293,
+   "bit": 24561,
+   "tur": "resim",
+   "kaynak": "52.jpg",
+   "sepya": 0.1
+  },
+  {
+   "bas": 24543,
+   "bit": 25447,
+   "tur": "oge",
+   "kaynak": "R51-harita-yasak-bolge"
+  },
+  {
+   "bas": 25429,
+   "bit": 25797,
+   "tur": "resim",
+   "kaynak": "01.jpg",
+   "hareket": "sag",
+   "sepya": 0.1
+  },
+  {
+   "bas": 25779,
+   "bit": 26395,
+   "tur": "resim",
+   "kaynak": "53.jpg",
+   "hareket": "yakin",
+   "sepya": 0.1
+  },
+  {
+   "bas": 26377,
+   "bit": 26506,
+   "tur": "resim",
+   "kaynak": "52.jpg",
+   "hareket": "yakin",
+   "sepya": 0.1
+  },
+  {
+   "bas": 26488,
+   "bit": 26842,
+   "tur": "resim",
+   "kaynak": "54.jpg",
+   "sigdir": true,
+   "hareket": "yakin",
+   "sepya": 0.1
+  },
+  {
+   "bas": 26824,
+   "bit": 27016,
+   "tur": "resim",
+   "kaynak": "55.jpg",
+   "sepya": 0.1
+  },
+  {
+   "bas": 26998,
+   "bit": 27487,
+   "tur": "resim",
+   "kaynak": "56.jpg",
+   "hareket": "yakin",
+   "sepya": 0.1
+  },
+  {
+   "bas": 27469,
+   "bit": 27588,
+   "tur": "resim",
+   "kaynak": "55.jpg",
+   "hareket": "sag",
+   "sepya": 0.1
+  },
+  {
+   "bas": 27570,
+   "bit": 28002,
+   "tur": "oge",
+   "kaynak": "R57-sayac-215"
+  },
+  {
+   "bas": 28001,
+   "bit": 28142,
+   "tur": "resim",
+   "kaynak": "02.jpg",
+   "kesme": true,
+   "hareket": "uzak",
+   "sepya": 0.1
+  },
+  {
+   "bas": 28124,
+   "bit": 28674,
+   "tur": "resim",
+   "kaynak": "55.jpg",
+   "hareket": "uzak",
+   "sepya": 0.1
+  },
+  {
+   "bas": 28656,
+   "bit": 28900,
+   "tur": "resim",
+   "kaynak": "05.jpg",
+   "hareket": "yakin"
+  },
+  {
+   "bas": 28882,
+   "bit": 28986,
+   "tur": "resim",
+   "kaynak": "23.jpg"
+  },
+  {
+   "bas": 28968,
+   "bit": 29068,
+   "tur": "resim",
+   "kaynak": "25.jpg"
+  },
+  {
+   "bas": 29050,
+   "bit": 29215,
+   "tur": "resim",
+   "kaynak": "36.jpg"
+  },
+  {
+   "bas": 29197,
+   "bit": 29690,
+   "tur": "resim",
+   "kaynak": "59.jpg",
+   "hareket": "yakin",
+   "sepya": 0.15
+  },
+  {
+   "bas": 29672,
+   "bit": 29959,
+   "tur": "resim",
+   "kaynak": "45.jpg",
+   "sepya": 0.15
+  },
+  {
+   "bas": 29941,
+   "bit": 30062,
+   "tur": "resim",
+   "kaynak": "60.jpg",
+   "sepya": 0.15
+  },
+  {
+   "bas": 30044,
+   "bit": 30321,
+   "tur": "oge",
+   "kaynak": "R61-film-karti"
+  },
+  {
+   "bas": 30303,
+   "bit": 30789,
+   "tur": "resim",
+   "kaynak": "55.jpg",
+   "sepya": 0.1
+  },
+  {
+   "bas": 30771,
+   "bit": 30952,
+   "tur": "resim",
+   "kaynak": "62.jpg",
+   "hareket": "uzak"
+  },
+  {
+   "bas": 30934,
+   "bit": 31574,
+   "tur": "oge",
+   "kaynak": "R63-kapanis-mektup"
+  }
+ ],
+ "bolumler": [
+  {
+   "ad": "bolum1",
+   "bas": 0,
+   "bit": 7346
+  },
+  {
+   "ad": "bolum2",
+   "bas": 7346,
+   "bit": 14750
+  },
+  {
+   "ad": "bolum3",
+   "bas": 14750,
+   "bit": 22584
+  },
+  {
+   "ad": "bolum4",
+   "bas": 22584,
+   "bit": 31574
+  }
+ ]
+}

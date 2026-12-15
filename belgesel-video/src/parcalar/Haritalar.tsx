@@ -25,15 +25,15 @@ export const HaritaRota: React.FC = () => (
         veri="dunya"
         kameraBas={[[14, -6], [152, 48]]}
         kameraSon={[[20, -2], [148, 46]]}
-        rotalar={[{noktalar: GIDIS, basSn: 0.8, bitisSn: 13.5, ikon: 'gemi'}]}
+        rotalar={[{noktalar: GIDIS, basSn: 0.6, bitisSn: 9.6, ikon: 'gemi'}]}
         isaretler={[
           {ad: 'İSTANBUL', konum: [28.98, 41.01], sn: 0.4, tip: 'buyuk', yon: 'ust'},
-          {ad: 'SÜVEYŞ', konum: [32.55, 29.97], sn: 2.6, yon: 'sol'},
-          {ad: 'Hint Okyanusu', konum: [74, -2], sn: 5.5, tip: 'yazi', boy: 44},
-          {ad: 'YOKOHAMA', konum: [139.65, 35.44], sn: 13.4, tip: 'buyuk', yon: 'ust'},
+          {ad: 'SÜVEYŞ', konum: [32.55, 29.97], sn: 1.9, yon: 'sol'},
+          {ad: 'Hint Okyanusu', konum: [74, -2], sn: 3.6, tip: 'yazi', boy: 44},
+          {ad: 'YOKOHAMA', konum: [139.65, 35.44], sn: 9.5, tip: 'buyuk', yon: 'ust'},
         ]}
         ust={(sn) => {
-          const ay = Math.min(11, Math.floor(interpolate(sn, [0.8, 13.5], [0, 11.99], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)})));
+          const ay = Math.min(11, Math.floor(interpolate(sn, [0.6, 9.6], [0, 11.99], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)})));
           return (
             <div style={KOSE}>
               <div style={{fontFamily: yazi.baslik, fontWeight: 900, fontSize: 110, color: renk.murekkep, lineHeight: 1}}>{ay} <span style={{fontFamily: yazi.etiket, fontWeight: 400, fontSize: 40, letterSpacing: 10, color: renk.altin}}>AY</span></div>

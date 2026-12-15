@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {useSure} from '../stil/baglam';
 import {renk, yazi} from '../stil/tema';
 import {Film} from '../stil/Film';
 import {BuildDrop, GirisCikis, KagitZemin} from './ortak';
@@ -8,7 +9,8 @@ export type TarihKartiProps = {tarih: string; yer?: string; uyari?: string; flas
 
 const Icerik: React.FC<TarihKartiProps> = ({tarih, yer, uyari}) => {
   const f = useCurrentFrame();
-  const {fps, durationInFrames: d} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const d = useSure();
   const harfAraligi = 4; // her harf 4 karede
   const gorunen = Math.min(tarih.length, Math.floor(f / harfAraligi));
   const yazmaBitti = tarih.length * harfAraligi;

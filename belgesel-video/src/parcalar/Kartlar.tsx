@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {useSure} from '../stil/baglam';
 import {renk, yazi} from '../stil/tema';
 import {Film} from '../stil/Film';
 import {GirisCikis, KagitZemin} from './ortak';
@@ -7,7 +8,8 @@ import {GirisCikis, KagitZemin} from './ortak';
 // S31: telifli afiş yerine film yazı kartı
 export const FilmKarti: React.FC = () => {
   const f = useCurrentFrame();
-  const {fps, durationInFrames: d} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const d = useSure();
   const ac = interpolate(f, [0, 1.2 * fps], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const alt = interpolate(f, [1.0 * fps, 1.8 * fps], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
@@ -30,7 +32,8 @@ export const FilmKarti: React.FC = () => {
 // S32: kapanış — mühürlü mektup ve 1890 — 1985
 export const Kapanis: React.FC = () => {
   const f = useCurrentFrame();
-  const {fps, durationInFrames: d} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const d = useSure();
   const sn = f / fps;
   const muhur = spring({frame: (sn - 0.4) * fps, fps, config: {damping: 13, stiffness: 140, mass: 0.8}});
   const tarih1 = interpolate(sn, [2.6, 3.4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

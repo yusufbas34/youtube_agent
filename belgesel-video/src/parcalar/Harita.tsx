@@ -2,6 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, interpolate, Easing, useCurrentFrame, useVideoConfig, spring} from 'remotion';
 import {geoMercator, geoPath, geoGraticule10} from 'd3-geo';
 import type {FeatureCollection} from 'geojson';
+import {useSure} from '../stil/baglam';
 import {renk, yazi, W, H} from '../stil/tema';
 import dunya from '../veri/dunya.json';
 import japonya from '../veri/japonya.json';
@@ -53,7 +54,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export const Harita: React.FC<HaritaProps> = ({veri, kameraBas, kameraSon, kameraSn, rotalar = [], isaretler = [], vurgu, ust}) => {
   const f = useCurrentFrame();
-  const {fps, durationInFrames: d} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const d = useSure();
   const sn = f / fps;
   const fc = VERI[veri];
 

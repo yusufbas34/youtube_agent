@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useContext} from 'react';
+import {IcFilm} from './baglam';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {rastgele} from './tema';
 
@@ -9,7 +10,9 @@ export const Film: React.FC<{
   bant?: boolean;
   titreme?: number;
 }> = ({children, sepya = 0.35, bant = true, titreme = 1}) => {
+  const ic = useContext(IcFilm);
   const f = useCurrentFrame();
+  if (ic) return <AbsoluteFill>{children}</AbsoluteFill>;
   const adim = Math.floor(f / 2); // 30 değişim/sn: elde çekilmiş projektör hissi
   const dx = (rastgele(adim) - 0.5) * 2.4 * titreme;
   const dy = (rastgele(adim + 99) - 0.5) * 2.4 * titreme;

@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing, useCurrentFrame, useVideoConfig} from 'remotion';
+import {useSure} from '../stil/baglam';
 import {renk, rastgele} from '../stil/tema';
 
 // Koyu, lekeli eski kâğıt zemin
@@ -22,7 +23,7 @@ export const GirisCikis: React.FC<{children: React.ReactNode; giris?: number; ci
   cikis = 18,
 }) => {
   const f = useCurrentFrame();
-  const {durationInFrames: d} = useVideoConfig();
+  const d = useSure();
   const o = Math.min(
     giris ? interpolate(f, [0, giris], [0, 1], {extrapolateRight: 'clamp'}) : 1,
     cikis ? interpolate(f, [d - cikis, d], [1, 0], {extrapolateLeft: 'clamp'}) : 1,
@@ -33,7 +34,8 @@ export const GirisCikis: React.FC<{children: React.ReactNode; giris?: number; ci
 // Build & drop: sonlara doğru gerilim (yaklaşma + sarsıntı), sonra beyaz flaş ve kesme siyah
 export const BuildDrop: React.FC<{children: React.ReactNode; dropSaniye?: number}> = ({children, dropSaniye = 1.4}) => {
   const f = useCurrentFrame();
-  const {durationInFrames: d, fps} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const d = useSure();
   const dropKare = d - Math.round(dropSaniye * fps);
   const gerilim = interpolate(f, [dropKare - 2.5 * fps, dropKare], [0, 1], {
     extrapolateLeft: 'clamp',
