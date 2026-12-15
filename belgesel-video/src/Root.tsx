@@ -4,6 +4,7 @@ import {FPS, W, H} from './stil/tema';
 import {TarihKarti, TarihKartiProps} from './parcalar/TarihKarti';
 import {SayacKayip, YilSayaci, Sayac215} from './parcalar/Sayaclar';
 import {FilmKarti, Kapanis} from './parcalar/Kartlar';
+import {KucukResim} from './parcalar/KucukResim';
 import {Belgesel, BELGESEL_KARE} from './kurgu/Belgesel';
 import {HaritaRota, HaritaKiyi, HaritaKasinozaki, HaritaDonus, HaritaYasakBolge} from './parcalar/Haritalar';
 
@@ -20,6 +21,7 @@ const kartlar: {id: string; s: number; p: TarihKartiProps}[] = [
 export const Root: React.FC = () => (
   <>
   <Composition id="Belgesel" component={Belgesel} durationInFrames={BELGESEL_KARE} {...ortak} />
+  <Composition id="KucukResim" component={KucukResim} durationInFrames={1} fps={FPS} width={1280} height={720} />
   <Folder name="Remotion-ogeleri">
     {kartlar.map((k) => (
       <Composition key={k.id} id={k.id} component={TarihKarti} durationInFrames={sn(k.s)} defaultProps={k.p} {...ortak} />

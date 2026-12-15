@@ -42,9 +42,34 @@ def uret(bildir=print) -> Path:
     return son
 
 
+def indir(url: str, bildir=print) -> Path:
+    """Önceden render edilmiş videoyu (GitHub sürüm eki) indirir — Railway'de saatlerce render etmemek için."""
+    import urllib.request
+    son = KOK / "out/ertugrul_belgesel.mp4"
+    son.parent.mkdir(exist_ok=True)
+    bildir("⬇️ Hazır video indiriliyor...")
+    gecici = son.with_suffix(".part")
+    with urllib.request.urlopen(url, timeout=120) as r, open(gecici, "wb") as f:
+        while True:
+            parca = r.read(1 << 20)
+            if not parca:
+                break
+            f.write(parca)
+    gecici.rename(son)
+    bildir(f"✅ İndirildi ({son.stat().st_size / 1e6:.0f} MB).")
+    return son
+
+
 def uret_ve_yukle(bildir=print) -> dict:
-    son = uret(bildir)
     yayin = json.load(open(KOK / "yayin.json", encoding="utf-8"))
+    son = None
+    if yayin.get("video_url"):
+        try:
+            son = indir(yayin["video_url"], bildir)
+        except Exception as e:
+            bildir(f"⚠️ İndirilemedi ({e}), Remotion ile render edilecek...")
+    if son is None:
+        son = uret(bildir)
     os.chdir(REPO)  # uploader token dosyalarını repo kökünde arar
     from uploader import run_upload
     from channel_config import TARIH_CHANNEL_ID
