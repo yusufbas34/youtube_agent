@@ -12,38 +12,39 @@ EK_ARA = {"s02": 5.6,      # başlık kartı
           "s12": 0.6, "s13": 0.6, "s23": 2.4, "s28": 0.4, "s32": 3.5}
 
 # (sahne, [(kelime | saniye, kaynak, seçenekler)])
+T = {"altyazi": "Temsilî görsel"}
 P = {
- "s01": [(0, "R03-kart-mart-1985", {}), ("Şehrin", "01", {"hareket": "yakin"}), ("Kalabalığın", "53", {}), ("pistte", "02", {"hareket": "yakin"})],
- "s02": [(0, "04", {"hareket": "yakin"}), ("gemiye", "14", {}), ("fırtınaya", "23", {}), ("fenere", "25", {"hareket": "yakin"})],
- "s03": [(0, "07", {"hareket": "sag"}), ("Taşkızak", "06", {}), ("Adı", "05", {"hareket": "yakin"}), ("Yıllarca", "14", {}), ("Ama", "17", {})],
- "s04": [(0, "44", {}), ("Taşıdığı", "09", {"hareket": "yakin"}), ("Sultan", "08", {"sigdir": True, "hareket": "yakin"}), ("Japonya", "10", {"sigdir": True})],
- "s05": [(0, "07", {"hareket": "sol"}), ("Diğeri", "11", {}), ("Ama", "19", {}), ("Bu", "09", {"hareket": "uzak"}), ("Heyetin", "12", {"sigdir": True, "hareket": "yakin"})],
- "s06": [(0, "R13-harita-rota", {}), ("Hastalık", "15", {"hareket": "yakin"})],
- "s07": [(0, "17", {"hareket": "yakin"}), ("7", "R16-kart-7-haziran-1890", {}), ("Ertuğrul", "11", {}), ("Osman", "18", {}), ("Sultan'ın", "10", {"sigdir": True}), ("İki", "09", {})],
- "s08": [(0, "19", {"hareket": "sag"}), ("Ziyaretler", "18", {}), ("Ama", "11", {"hareket": "uzak"}), ("Ve", "21", {})],
- "s09": [(0, "R20-kart-15-eylul-1890", {}), ("Denizde", "21", {"hareket": "yakin"}), ("Gemi", "R22-harita-kiyi-rota", {})],
- "s10": [(0, "23", {"hareket": "yakin"}), ("Dalgalar", "24", {}), ("Gemi", "23b", {"hareket": "uzak"})],
- "s11": [(0, "25", {"hareket": "yakin"}), ("Kii", "R26-harita-kasinozaki", {})],
- "s12": [(0.0, "R29-kart-16-eylul-1890", {"kesme": True}), ("Gövde", "28", {"kesme": True, "hareket": "yakin"}), ("Kara", "27", {})],
+ "s01": [(0, "R03-kart-mart-1985", {}), ("Şehrin", "E-kalkis-tahtasi", {}), ("pistte", "E-ucak-inis", {})],
+ "s02": [(0, "04", {"hareket": "yakin"}), ("gemiye", "14", {}), ("fırtınaya", "23", {}), ("fenere", "33", {"hareket": "yakin"})],
+ "s03": [(0, "44", {"hareket": "sag"}), ("Taşkızak", "06", {"hareket": "sag"}), ("Adı", "14b", {"hareket": "yakin", "altyazi": "Temsilî görsel · Osmanlı fırkateyni, 1880'ler"}), ("Ama", "14", {"hareket": "uzak"})],
+ "s04": [(0, "44", {"hareket": "sol"}), ("Taşıdığı", "09", {"hareket": "yakin"}), ("Sultan", "08", {"sigdir": True, "hareket": "yakin"}), ("Japonya", "10", {"sigdir": True})],
+ "s05": [(0, "18b", {"hareket": "sol"}), ("Diğeri", "11", {}), ("Ama", "19", {}), ("Bu", "09", {"hareket": "uzak"}), ("Heyetin", "E-osman-pasa", {})],
+ "s06": [(0, "R13-harita-rota", {}), ("Hastalık", "15", {"hareket": "yakin", **T})],
+ "s07": [(0, "11", {"hareket": "yakin"}), ("7", "R16-kart-7-haziran-1890", {}), ("Ertuğrul", "40", {}), ("Osman", "18", {}), ("Sultan'ın", "10", {"sigdir": True}), ("İki", "09", {})],
+ "s08": [(0, "19", {"hareket": "sag"}), ("Ziyaretler", "18", {}), ("Ama", "37", {"sigdir": True}), ("Ve", "21", {**T})],
+ "s09": [(0, "R20-kart-15-eylul-1890", {}), ("Denizde", "21", {"hareket": "yakin", **T}), ("Gemi", "R22-harita-kiyi-rota", {})],
+ "s10": [(0, "23", {"hareket": "yakin", **T}), ("Dalgalar", "24", {**T}), ("Ahşap", "15", {"hareket": "uzak", **T})],
+ "s11": [(0, "33", {"hareket": "yakin", **T}), ("Kii", "R26-harita-kasinozaki", {})],
+ "s12": [(0.0, "R29-kart-16-eylul-1890", {"kesme": True}), ("Gövde", "28", {"kesme": True, "hareket": "yakin", **T}), ("Kara", "27", {**T})],
  "s13": [(0, "R30-sayac-kayip", {})],
- "s14": [(0, "31", {"hareket": "sag"}), ("Dalgaların", "32", {}), ("fenerin", "25", {"hareket": "yakin"}), ("Ve", "33", {"hareket": "yakin"})],
- "s15": [(0, "33", {"hareket": "uzak"}), ("Hemen", "34", {}), ("Yaralıları", "35", {"hareket": "yakin"})],
- "s16": [(0, "36", {"hareket": "sag"}), ("Zor", "37", {"hareket": "yakin"}), ("Evlerini", "36b", {}), ("Hiç", "37", {"hareket": "uzak"})],
- "s17": [(0, "38", {"hareket": "yakin"}), ("Günlerce", "31", {}), ("Kurtulanlardan", "38b", {})],
- "s18": [(0, "39", {"hareket": "sag"}), ("Kurtulanların", "40", {}), ("Japon", "41", {})],
- "s19": [(0, "10", {"sigdir": True, "hareket": "yakin"}), ("Ekim", "41", {"hareket": "sol"}), ("Hiei", "42", {"hareket": "yakin"})],
- "s20": [(0, "R43-harita-donus", {}), ("Ertuğrul'un", "44b", {"sigdir": True, "hareket": "yakin"})],
- "s21": [(0, "45", {"hareket": "yakin"}), ("Kaşinozaki'de", "58", {}), ("Şehit", "45b", {"hareket": "uzak"})],
- "s22": [(0, "36", {"hareket": "uzak"}), ("Yamada", "46", {"sigdir": True, "hareket": "yakin"}), ("Sonra", "44", {}), ("Nisan", "08", {"sigdir": True}), ("Ona", "47", {"hareket": "yakin"})],
- "s23": [(0, "R48-iki-bayrak", {}), ("Ama", "62", {"hareket": "uzak"})],
- "s24": [(0, "R49-kart-95-yil", {}), ("İran", "50", {"hareket": "yakin", "sepya": 0.1})],
- "s25": [(0, "52", {"sepya": 0.1}), ("İran", "R51-harita-yasak-bolge", {})],
- "s26": [(0, "01", {"hareket": "sag", "sepya": 0.1}), ("Ama", "53", {"hareket": "yakin", "sepya": 0.1}), ("Süre", "52", {"hareket": "yakin", "sepya": 0.1})],
- "s27": [(0, "54", {"sigdir": True, "hareket": "yakin", "sepya": 0.1}), ("Türk", "55", {"sepya": 0.1})],
- "s28": [(0, "56", {"hareket": "yakin", "sepya": 0.1}), ("Uçak", "55", {"hareket": "sag", "sepya": 0.1}), ("İki", "R57-sayac-215", {}), ("Hepsi", "02", {"kesme": True, "hareket": "uzak", "sepya": 0.1})],
- "s29": [(0, "55", {"hareket": "uzak", "sepya": 0.1}), ("Cevap", "05", {"hareket": "yakin"}), ("fırtınada", "23", {}), ("fenerde", "25", {}), ("Japon", "36", {})],
- "s30": [(0, "59", {"hareket": "yakin", "sepya": 0.15}), ("Bugün", "45", {"sepya": 0.15}), ("müze", "60", {"sepya": 0.15})],
- "s31": [(0, "R61-film-karti", {}), ("Aynı", "55", {"sepya": 0.1})],
+ "s14": [(0, "31", {"hareket": "sag", **T}), ("Dalgaların", "32", {**T}), ("fenerin", "04", {"hareket": "yakin", **T}), ("Ve", "33", {"hareket": "yakin", **T})],
+ "s15": [(0, "33", {"hareket": "uzak", **T}), ("Hemen", "34", {"sigdir": True}), ("Yaralıları", "36", {"hareket": "yakin", **T})],
+ "s16": [(0, "36b", {"hareket": "sag", **T}), ("Zor", "37", {"sigdir": True, "hareket": "yakin"}), ("Evlerini", "36", {"hareket": "sol", **T}), ("Hiç", "35", {"hareket": "uzak"})],
+ "s17": [(0, "33", {"hareket": "yakin", **T}), ("Günlerce", "31", {**T}), ("Kurtulanlardan", "62", {"hareket": "uzak"})],
+ "s18": [(0, "40", {"hareket": "sag"}), ("Kurtulanların", "11", {}), ("Japon", "14", {**T})],
+ "s19": [(0, "10", {"sigdir": True, "hareket": "yakin"}), ("Ekim", "21", {**T}), ("Kongo", "14", {"hareket": "yakin", **T})],
+ "s20": [(0, "R43-harita-donus", {}), ("Ertuğrul'un", "44", {"hareket": "yakin"})],
+ "s21": [(0, "E-anit", {}), ("Şehit", "62", {"hareket": "yakin"})],
+ "s22": [(0, "36", {"hareket": "uzak", **T}), ("Yamada", "E-yamada", {}), ("Sonra", "07", {}), ("Nisan", "18b", {"hareket": "yakin"}), ("Ona", "47", {"sigdir": True, "hareket": "yakin", "altyazi": "Temsilî görsel · Japon zırhı (gusoku), 19. yy"})],
+ "s23": [(0, "R48-iki-bayrak", {}), ("Ama", "04", {"hareket": "uzak", **T})],
+ "s24": [(0, "R49-kart-95-yil", {}), ("İran", "E-iran-irak-savas", {})],
+ "s25": [("İran", "R51-harita-yasak-bolge", {})],
+ "s26": [(0, "E-kalkis-tahtasi", {}), ("Süre", "E-iran-irak-savas", {})],
+ "s27": [(0, "E-ozal", {}), ("Türk", "E-ucak-kalkis", {})],
+ "s28": [(0, "E-ucak-kalkis", {}), ("Uçak", "E-ucak-inis", {}), ("İki", "R57-sayac-215", {}), ("Hepsi", "E-ucak-kalkis", {"kesme": True})],
+ "s29": [(0, "62", {"hareket": "uzak"}), ("Cevap", "14", {"hareket": "yakin", **T}), ("fırtınada", "23", {**T}), ("fenerde", "33", {**T}), ("Japon", "36", {**T})],
+ "s30": [(0, "E-kazi", {}), ("Bugün", "E-muze", {})],
+ "s31": [(0, "R61-film-karti", {}), ("Aynı", "E-ucak-kalkis", {})],
  "s32": [(0, "62", {"hareket": "uzak"}), ("Ama", "R63-kapanis-mektup", {})],
 }
 # Build & drop: oge süresi düşüşün kelimeye denk gelmesi için sabitlenir (sn)
@@ -71,6 +72,8 @@ for i in range(1, 33):
     if s == "s02":
         cekimler.append({"bas_sn": t - EK_ARA["s02"] - ARA + 0.4, "kaynak": "baslik"})
 toplam = t + 0.5
+for a_, b_ in zip(cekimler, cekimler[1:]):
+    assert b_["bas_sn"] > a_["bas_sn"] + 0.8, (a_["kaynak"], b_["kaynak"], a_["bas_sn"], b_["bas_sn"])
 
 # bitişler: bir sonraki çekimin başı (sabit süreli öğeler hariç)
 for j, c in enumerate(cekimler):
@@ -83,9 +86,9 @@ for j, c in enumerate(cekimler):
 out = []
 for c in cekimler:
     k = c["kaynak"]
-    oge = k.startswith("R") or k == "baslik"
+    oge = k.startswith("R") or k.startswith("E-") or k == "baslik"
     if not oge:
-        k = GORSEL_ESLEME.get(k, k + ".jpg")
+        k = GORSEL_ESLEME.get(k) or next((f for f in sorted(os.listdir(f"{KOK}/gorseller")) if f.startswith(k + "_")), k + ".jpg")
     d = {kk: v for kk, v in c.items() if kk not in ("bas_sn", "bit_sn", "kaynak")}
     out.append({"bas": round(c["bas_sn"] * FPS), "bit": round(c["bit_sn"] * FPS), "tur": "oge" if oge else "resim", "kaynak": k, **d})
 

@@ -182,5 +182,65 @@
   "eser": "Sunset on the Sea",
   "yazar": "John Frederick Kensett",
   "tarih": "1872"
+ },
+ "06_taskizak_tersanesi.jpg": {
+  "dosya": "File:The Arsenal from Pera - Pardoe Julia - 1839.jpg",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:The_Arsenal_from_Pera_-_Pardoe_Julia_-_1839.jpg",
+  "lisans": "Public domain",
+  "yazar": "Julia Pardoe / William Henry Bartlett",
+  "tarih": "1838",
+  "aciklama": "Illustration from The Beauties of the Bosphorus, 1838, by Julia Pardoe (author) and W.H. Bartlett (illustrator).",
+  "boyut": [
+   1500,
+   1159
+  ]
+ },
+ "07_istanbul_1889_halic.jpg": {
+  "kaynak": "Library of Congress, Prints & Photographs",
+  "sayfa": "https://www.loc.gov/item/2001699426/",
+  "lisans": "No known restrictions on reproduction.",
+  "eser": "[Kara-Keui (Galata) bridge, Constantinople, Turkey]",
+  "yazar": "",
+  "tarih": "1890-01-01"
+ },
+ "44_istanbul_bogaz_1891.jpg": {
+  "kaynak": "Library of Congress, Prints & Photographs",
+  "sayfa": "https://www.loc.gov/item/2007660407/",
+  "lisans": "No known restrictions on publication.",
+  "eser": "Panorama de Constantinople, pris de La Tour de Galata / par Sebah & Joaillier.",
+  "yazar": "Sebah & Joaillier, photographer",
+  "tarih": "1890-01-01"
+ },
+ "14b_osmanli_firkateyn.jpg": {
+  "kaynak": "Library of Congress, Prints & Photographs",
+  "sayfa": "https://www.loc.gov/item/2003671801/",
+  "lisans": "No known restrictions on publication.",
+  "eser": "[The Imperial Frigate Osmaniye]",
+  "yazar": "",
+  "tarih": "1880-01-01"
+ },
+ "09_mektup_mumu_muhur.jpg": {
+  "kaynak": "Library of Congress, Prints & Photographs",
+  "sayfa": "https://www.loc.gov/item/2003671339/",
+  "lisans": "No known restrictions on publication.",
+  "eser": "[Tooled leather album cover with Sultan Abdul Hamid II's tuǧra (stylized signature), border of crescent moons and stars, and title in Ottoman Turkish]",
+  "yazar": "",
+  "tarih": "1890-01-01"
+ },
+ "18b_yildiz_sarayi.jpg": {
+  "kaynak": "Library of Congress, Prints & Photographs",
+  "sayfa": "https://www.loc.gov/item/2003664925/",
+  "lisans": "No known restrictions on publication.",
+  "eser": "[The hall of the Imperial Ceremonial Palace (Yıldız)]",
+  "yazar": "",
+  "tarih": "1880-01-01"
+ },
+ "08_abdulhamid_portre.jpg": {
+  "kaynak": "The Metropolitan Museum of Art (Open Access)",
+  "sayfa": "https://www.metmuseum.org/art/collection/search/711966",
+  "lisans": "Public domain (CC0)",
+  "eser": "Abdul Hamid, Sultan of Turkey, from the Rulers, Flags, and Coats of Arms series (N126-1) issued by W. Duke, Sons & Co.",
+  "yazar": "W. Duke, Sons & Co.",
+  "tarih": "1888"
  }
 }

@@ -8,6 +8,7 @@ import {SayacKayip, YilSayaci, Sayac215} from '../parcalar/Sayaclar';
 import {FilmKarti, Kapanis, IkiBayrak} from '../parcalar/Kartlar';
 import {HaritaRota, HaritaKiyi, HaritaKasinozaki, HaritaDonus, HaritaYasakBolge} from '../parcalar/Haritalar';
 import {GirisCikis, KagitZemin} from '../parcalar/ortak';
+import {IsimKarti, KalkisTahtasi, UcakSiluet, IranIrakSavas} from '../parcalar/Ek';
 import zaman from './zaman.json';
 
 type Cekim = {
@@ -20,6 +21,7 @@ type Cekim = {
   sepya?: number;
   kesme?: boolean; // geçişsiz sert kesme
   odak?: [number, number]; // yakınlaşma merkezi (yüzde)
+  altyazi?: string; // köşede küçük not (ör. 'Temsilî görsel')
   not?: string;
 };
 
@@ -59,6 +61,16 @@ const OGELER: Record<string, React.FC> = {
   'R61-film-karti': FilmKarti,
   'R63-kapanis-mektup': Kapanis,
   'R48-iki-bayrak': IkiBayrak,
+  'E-kalkis-tahtasi': KalkisTahtasi,
+  'E-ucak-inis': () => <UcakSiluet yon="inis" />,
+  'E-ucak-kalkis': () => <UcakSiluet yon="kalkis" />,
+  'E-iran-irak-savas': IranIrakSavas,
+  'E-osman-pasa': () => <IsimKarti ust="HEYET BAŞKANI" ad="Ali Osman Paşa" alt="Ertuğrul Fırkateyni · 1889" />,
+  'E-ozal': () => <IsimKarti ust="ANKARA · MART 1985" ad="Başbakan Turgut Özal" alt="Talimat: THY Tahran'a gidecek" />,
+  'E-yamada': () => <IsimKarti ust="JAPONYA" ad="Yamada Torajiro" alt="Bağışları İstanbul'a getiren Japon" />,
+  'E-anit': () => <IsimKarti ust="KAŞİNOZAKİ · 15 EYLÜL 1891" ad="Ertuğrul Şehitleri Anıtı" alt="Enkaza birkaç yüz metre mesafede" />,
+  'E-kazi': () => <IsimKarti ust="KUŞİMOTO" ad="Ertuğrul Enkazı Kazıları" alt="Top mermileri ve gemi parçaları" />,
+  'E-muze': () => <IsimKarti ust="KUŞİMOTO" ad="Türk Müzesi ve Şehitler Anıtı" alt="Geminin battığı kıyıda" />,
 };
 
 const Resim: React.FC<{c: Cekim; sure: number; sira: number}> = ({c, sure, sira}) => {
@@ -92,6 +104,9 @@ const Resim: React.FC<{c: Cekim; sure: number; sira: number}> = ({c, sure, sira}
       ) : (
         <Img src={src} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: odak, transform: tr, transformOrigin: odak}} />
       )}
+      {c.altyazi ? (
+        <div style={{position: 'absolute', right: 70, bottom: 130, fontFamily: yazi.etiket, fontSize: 26, letterSpacing: 4, color: 'rgba(232,217,181,0.75)', textShadow: '0 1px 6px #000'}}>{c.altyazi}</div>
+      ) : null}
     </AbsoluteFill>
   );
 };
