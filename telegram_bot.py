@@ -393,6 +393,16 @@ def cmd_durum(chat_id: str):
 
 
 
+# ── Otomatik belgesel akışı (belgesel-video/otomatik/telegram_akis.py) ──
+def _akis():
+    import sys as _sys
+    yol = str(Path(__file__).resolve().parent / "belgesel-video")
+    if yol not in _sys.path:
+        _sys.path.insert(0, yol)
+    from otomatik import telegram_akis
+    return telegram_akis
+
+
 # ── Belgesel (belgesel-video/ klasöründeki elle kurgulanmış Remotion belgeselleri) ──
 BELGESELLER = {"ertugrul": "belgesel-video"}
 
@@ -443,7 +453,12 @@ def cmd_yardim(chat_id: str):
         "/uzuntarih &lt;konu&gt; — Belirli konuda uzun format video\n"
         "/uzunornek &lt;isim&gt; — Elle yazılmış hazır senaryoyla AI'ya hiç dokunmadan uzun video üret + sadece Tarih kanalına yükle. "
         "İsim: antikythera, pompeii, istanbul, truva, iskender, piramit (boş bırakılırsa pompeii)\n"
-        "/belgesel ertugrul — Hazır Ertuğrul belgeselini Tarih kanalına yükle\n"
+        "/belgesel — Belgesel konusu öner (numara yazarak seç)\n"
+        "/belgesel &lt;konu&gt; — Araştır + metin yaz (yazarak düzelt, /onay ile onayla)\n"
+        "/onay — Metni onayla, görsel listesini al (resimleri açıklamasına numara yazarak gönder)\n"
+        "/liste — Eksik görseller\n"
+        "/uret — Belgesel + Shorts üret ve Tarih kanalına yükle\n"
+        "/belgesel durum | /belgesel iptal\n"
         "/durum — Kanal durumları\n"
         "/iptal — Çalışan işlemi durdur\n"
         "/yardim — Bu mesaj",
@@ -463,6 +478,14 @@ def handle_update(update: dict):
     if allowed and chat_id != allowed:
         send("⛔ Yetkisiz erişim.", chat_id)
         return
+
+    # Otomatik belgesel akışı: öneri numarası, metin düzeltmesi, Telegram'dan gelen resimler
+    if not text.startswith("/") and chat_id not in _pending_tarih_topics:
+        try:
+            if _akis().mesaj(chat_id, msg):
+                return
+        except Exception as e:
+            print(f"  ⚠ belgesel akışı: {e}")
 
     # Numara seçimi
     if text.strip().isdigit():
@@ -501,8 +524,14 @@ def handle_update(update: dict):
             send(f"❌ Geçersiz örnek: '{key}'. Kullanılabilir: {opts}", chat_id)
         else:
             _produce_tarih_long(chat_id, manual_content_path=path)
-    elif command == "/belgesel":
-        cmd_belgesel(chat_id, args or None)
+    elif command == "/belgesel" and args.strip().lower() == "ertugrul":
+        cmd_belgesel(chat_id, args)
+    elif command in ("/belgesel", "/onay", "/liste", "/uret"):
+        try:
+            if not _akis().komut(chat_id, command, args):
+                send("ℹ️ Bu komut için önce /belgesel ile bir belgesel başlatın (ya da adım sırasını kontrol edin: /onay → resimler → /uret).", chat_id)
+        except Exception as e:
+            send(f"❌ Belgesel hatası: {e}", chat_id)
     elif command == "/durum":
         cmd_durum(chat_id)
     elif command == "/iptal":

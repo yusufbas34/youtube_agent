@@ -1,0 +1,67 @@
+# Telegram'daki /uret komutu bu iş akışını başlatır (belgesel-video/otomatik/depo.py).
+# Gerekli repo secret'ları: ELEVENLABS_API_KEY, TOKEN_TARIH, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+name: Belgesel üret ve yükle
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Proje adı (belgesel-projeler dalındaki projeler/<slug>)"
+        required: true
+
+concurrency:
+  group: belgesel
+  cancel-in-progress: false
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Projeyi al
+        uses: actions/checkout@v4
+        with:
+          ref: belgesel-projeler
+          path: _projeler
+          sparse-checkout: projeler/${{ inputs.slug }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: belgesel-video/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bağımlılıklar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy requests google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv
+          cd belgesel-video && npm ci --no-audit --no-fund && npx remotion browser ensure
+
+      - name: Üret ve yükle
+        working-directory: belgesel-video
+        env:
+          SLUG: ${{ inputs.slug }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          TOKEN_TARIH: ${{ secrets.TOKEN_TARIH }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m otomatik.uret "$SLUG" "../_projeler/projeler/$SLUG"
+
+      - name: Videoları sakla (3 gün)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: belgesel-${{ inputs.slug }}
+          path: |
+            belgesel-video/is/${{ inputs.slug }}/out/*.mp4
+            belgesel-video/is/${{ inputs.slug }}/out/kucuk_resim.jpg
+          retention-days: 3
+          if-no-files-found: ignore
