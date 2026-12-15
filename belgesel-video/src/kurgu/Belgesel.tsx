@@ -5,7 +5,7 @@ import {OgeKutusu} from '../stil/baglam';
 import {renk, yazi} from '../stil/tema';
 import {TarihKarti} from '../parcalar/TarihKarti';
 import {SayacKayip, YilSayaci, Sayac215} from '../parcalar/Sayaclar';
-import {FilmKarti, Kapanis} from '../parcalar/Kartlar';
+import {FilmKarti, Kapanis, IkiBayrak} from '../parcalar/Kartlar';
 import {HaritaRota, HaritaKiyi, HaritaKasinozaki, HaritaDonus, HaritaYasakBolge} from '../parcalar/Haritalar';
 import {GirisCikis, KagitZemin} from '../parcalar/ortak';
 import zaman from './zaman.json';
@@ -58,6 +58,7 @@ const OGELER: Record<string, React.FC> = {
   'R57-sayac-215': Sayac215,
   'R61-film-karti': FilmKarti,
   'R63-kapanis-mektup': Kapanis,
+  'R48-iki-bayrak': IkiBayrak,
 };
 
 const Resim: React.FC<{c: Cekim; sure: number; sira: number}> = ({c, sure, sira}) => {

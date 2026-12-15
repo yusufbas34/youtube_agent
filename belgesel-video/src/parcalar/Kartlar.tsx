@@ -81,3 +81,73 @@ export const Kapanis: React.FC = () => {
     </Film>
   );
 };
+
+// S23: Osmanlı ve Japon bayrakları yan yana, hafif dalgalanarak
+const Bayrak: React.FC<{tur: 'osmanli' | 'japon'; f: number}> = ({tur, f}) => {
+  const W2 = 560, H2 = 380, N = 28;
+  const dal = (x: number) => Math.sin(x / 70 - f / 14) * (x / W2) * 16;
+  const ust = Array.from({length: N + 1}, (_, i) => {
+    const x = (i / N) * W2;
+    return `${x},${dal(x)}`;
+  });
+  const alt = Array.from({length: N + 1}, (_, i) => {
+    const x = W2 - (i / N) * W2;
+    return `${x},${H2 + dal(x)}`;
+  });
+  const id = `bayrak-${tur}`;
+  const golge = Array.from({length: 8}, (_, i) => (
+    <rect key={i} x={(i * W2) / 8} y={-30} width={W2 / 8} height={H2 + 60} fill="#000" opacity={0.12 * (1 + Math.sin((i * W2) / 8 / 70 - f / 14)) / 2} />
+  ));
+  return (
+    <svg width={W2 + 20} height={H2 + 60} viewBox={`-10 -30 ${W2 + 20} ${H2 + 60}`}>
+      <clipPath id={id}>
+        <polygon points={[...ust, ...alt].join(' ')} />
+      </clipPath>
+      <g clipPath={`url(#${id})`}>
+        {tur === 'osmanli' ? (
+          <>
+            <rect x={-10} y={-30} width={W2 + 20} height={H2 + 60} fill="#b3261e" />
+            <circle cx={230} cy={H2 / 2} r={95} fill="#f4ead6" />
+            <circle cx={258} cy={H2 / 2} r={78} fill="#b3261e" />
+            <polygon
+              points={Array.from({length: 10}, (_, i) => {
+                const r = i % 2 ? 18 : 44;
+                const a = (Math.PI / 5) * i - Math.PI / 2 + 0.3;
+                return `${330 + r * Math.cos(a)},${H2 / 2 + r * Math.sin(a)}`;
+              }).join(' ')}
+              fill="#f4ead6"
+            />
+          </>
+        ) : (
+          <>
+            <rect x={-10} y={-30} width={W2 + 20} height={H2 + 60} fill="#f1e8d6" />
+            <circle cx={W2 / 2} cy={H2 / 2} r={114} fill="#b3261e" />
+          </>
+        )}
+        {golge}
+      </g>
+    </svg>
+  );
+};
+
+export const IkiBayrak: React.FC = () => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const d = useSure();
+  const g = (bas: number) => interpolate(f, [bas * fps, bas * fps + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <Film>
+      <GirisCikis>
+        <KagitZemin ton="#3a2e22" />
+        <AbsoluteFill style={{flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 70, transform: `scale(${interpolate(f, [0, d], [1, 1.06])})`}}>
+          <div style={{opacity: g(0.2), filter: 'sepia(0.35) contrast(0.95)'}}>
+            <Bayrak tur="osmanli" f={f} />
+          </div>
+          <div style={{opacity: g(0.8), filter: 'sepia(0.35) contrast(0.95)'}}>
+            <Bayrak tur="japon" f={f + 20} />
+          </div>
+        </AbsoluteFill>
+      </GirisCikis>
+    </Film>
+  );
+};

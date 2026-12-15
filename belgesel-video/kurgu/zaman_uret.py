@@ -35,7 +35,7 @@ P = {
  "s20": [(0, "R43-harita-donus", {}), ("Ertuğrul'un", "44b", {"sigdir": True, "hareket": "yakin"})],
  "s21": [(0, "45", {"hareket": "yakin"}), ("Kaşinozaki'de", "58", {}), ("Şehit", "45b", {"hareket": "uzak"})],
  "s22": [(0, "36", {"hareket": "uzak"}), ("Yamada", "46", {"sigdir": True, "hareket": "yakin"}), ("Sonra", "44", {}), ("Nisan", "08", {"sigdir": True}), ("Ona", "47", {"hareket": "yakin"})],
- "s23": [(0, "48", {"hareket": "yakin"}), ("Ama", "62", {"hareket": "uzak"})],
+ "s23": [(0, "R48-iki-bayrak", {}), ("Ama", "62", {"hareket": "uzak"})],
  "s24": [(0, "R49-kart-95-yil", {}), ("İran", "50", {"hareket": "yakin", "sepya": 0.1})],
  "s25": [(0, "52", {"sepya": 0.1}), ("İran", "R51-harita-yasak-bolge", {})],
  "s26": [(0, "01", {"hareket": "sag", "sepya": 0.1}), ("Ama", "53", {"hareket": "yakin", "sepya": 0.1}), ("Süre", "52", {"hareket": "yakin", "sepya": 0.1})],
