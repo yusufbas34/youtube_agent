@@ -9,9 +9,10 @@ import {FilmKarti, Kapanis, IkiBayrak} from '../parcalar/Kartlar';
 import {HaritaRota, HaritaKiyi, HaritaKasinozaki, HaritaDonus, HaritaYasakBolge} from '../parcalar/Haritalar';
 import {GirisCikis, KagitZemin} from '../parcalar/ortak';
 import {IsimKarti, KalkisTahtasi, UcakSiluet, IranIrakSavas} from '../parcalar/Ek';
+import {GenelBaslik, GenelSayac, Alinti, GenelKapanis, GenelHarita} from '../parcalar/Genel';
 import zaman from './zaman.json';
 
-type Cekim = {
+export type Cekim = {
   bas: number;
   bit: number;
   tur: 'resim' | 'oge';
@@ -22,6 +23,8 @@ type Cekim = {
   kesme?: boolean; // geçişsiz sert kesme
   odak?: [number, number]; // yakınlaşma merkezi (yüzde)
   altyazi?: string; // köşede küçük not (ör. 'Temsilî görsel')
+  bilesen?: string; // otomatik belgeseller: genel öğe adı
+  props?: any;
   not?: string;
 };
 
@@ -42,6 +45,17 @@ const Baslik: React.FC = () => {
       </AbsoluteFill>
     </GirisCikis>
   );
+};
+
+// Otomatik belgeseller: çekim listesinde {bilesen, props} ile seçilen genel öğeler
+export const GENEL: Record<string, React.FC<any>> = {
+  tarih: TarihKarti,
+  isim: IsimKarti,
+  harita: GenelHarita,
+  sayac: GenelSayac,
+  alinti: Alinti,
+  baslik: GenelBaslik,
+  kapanis: GenelKapanis,
 };
 
 const OGELER: Record<string, React.FC> = {
@@ -73,7 +87,7 @@ const OGELER: Record<string, React.FC> = {
   'E-muze': () => <IsimKarti ust="KUŞİMOTO" ad="Türk Müzesi ve Şehitler Anıtı" alt="Geminin battığı kıyıda" />,
 };
 
-const Resim: React.FC<{c: Cekim; sure: number; sira: number}> = ({c, sure, sira}) => {
+export const Resim: React.FC<{c: Cekim; sure: number; sira: number}> = ({c, sure, sira}) => {
   const f = useCurrentFrame();
   const t = interpolate(f, [0, sure], [0, 1], {easing: Easing.inOut(Easing.sin)});
   const h = c.hareket ?? (['yakin', 'sag', 'uzak', 'sol'] as const)[sira % 4];
@@ -111,7 +125,7 @@ const Resim: React.FC<{c: Cekim; sure: number; sira: number}> = ({c, sure, sira}
   );
 };
 
-const Gecis: React.FC<{children: React.ReactNode; kesme?: boolean}> = ({children, kesme}) => {
+export const Gecis: React.FC<{children: React.ReactNode; kesme?: boolean}> = ({children, kesme}) => {
   const f = useCurrentFrame();
   const o = kesme ? 1 : interpolate(f, [0, GECIS], [0, 1], {extrapolateRight: 'clamp'});
   return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
@@ -125,11 +139,16 @@ export const Belgesel: React.FC = () => {
         {cekimler.map((c, i) => {
           const bas = Math.max(0, c.bas - (c.kesme ? 0 : GECIS));
           const sure = c.bit - bas;
-          const Oge = c.tur === 'oge' ? OGELER[c.kaynak] : null;
+          const Genel = c.tur === 'oge' && c.bilesen ? GENEL[c.bilesen] : null;
+          const Oge = c.tur === 'oge' && !c.bilesen ? OGELER[c.kaynak] : null;
           return (
             <Sequence key={i} from={bas} durationInFrames={sure} name={`${c.kaynak}`}>
               <Gecis kesme={c.kesme}>
-                {Oge ? (
+                {Genel ? (
+                  <OgeKutusu sure={sure}>
+                    <Genel {...(c.props ?? {})} />
+                  </OgeKutusu>
+                ) : Oge ? (
                   <OgeKutusu sure={sure}>
                     <Oge />
                   </OgeKutusu>

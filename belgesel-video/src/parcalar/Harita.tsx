@@ -8,12 +8,14 @@ import dunya from '../veri/dunya.json';
 import japonya from '../veri/japonya.json';
 import kasinozaki from '../veri/kasinozaki.json';
 import iran from '../veri/iran.json';
+import ulkeler from '../veri/ulkeler.json';
 
 const VERI: Record<string, FeatureCollection> = {
   dunya: dunya as unknown as FeatureCollection,
   japonya: japonya as unknown as FeatureCollection,
   kasinozaki: kasinozaki as unknown as FeatureCollection,
   iran: iran as unknown as FeatureCollection,
+  ulkeler: ulkeler as unknown as FeatureCollection,
 };
 
 export type LonLat = [number, number];
@@ -122,7 +124,7 @@ export const Harita: React.FC<HaritaProps> = ({veri, kameraBas, kameraSon, kamer
           ))}
           {vurgu
             ? fc.features.map((ft, i) =>
-                (ft.properties as any)?.ad === vurgu.ad ? (
+                ((ft.properties as any)?.ad === vurgu.ad || (ft.properties as any)?.en === vurgu.ad) ? (
                   <Vurgu key={i} d={karaYolu[i]} merkez={proj(vurgu.merkez)!} sn={sn} basSn={vurgu.basSn} bitisSn={vurgu.bitisSn} s={s} />
                 ) : null,
               )
