@@ -23,5 +23,15 @@
   "#OsmanlıTarihi",
   "#Japonya"
  ],
- "kucuk_resim": "kucuk_resim.jpg"
+ "kucuk_resim": "kucuk_resim.jpg",
+ "video_parcalari": [
+  "https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part00",
+  "https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part01",
+  "https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part02",
+  "https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part03",
+  "https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part04",
+  "https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part05",
+  "https://raw.githubusercontent.com/yusufbas34/youtube_agent/belgesel-dosya/ertugrul.mp4.part06"
+ ],
+ "video_sha256": "3ede99a77fce141bce16bf55296c2fb6b7adb3b9c5bbcb71e118ce710d222e65"
 }
