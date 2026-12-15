@@ -181,8 +181,8 @@ def create_long_history_video(content: dict, output_path: str = None, channel: s
 
     print(f"\n  🎬 [UZUN] {title[:55]} — {len(segments)} segment")
 
-    intro_text = "Notes of History" if channel == "notesofhistory" else "Tarihten Notlar — Uzun Hikaye"
-    intro_dur = 3.0
+    # Giriş kartı yok: video doğrudan ilk cümleyle (kancayla) başlıyor. İzleyici
+    # ilk saniyelerde kanal adı değil, merak edeceği şeyi görmeli.
 
     print("  🎙 Segment seslendirmeleri...")
     seg_audio_clips, seg_durations, seg_tts_paths = [], [], []
@@ -260,12 +260,11 @@ def create_long_history_video(content: dict, output_path: str = None, channel: s
         vc = VideoClip(make_frame, duration=sd).set_audio(seg_audio)
         clips.append(vc)
 
-    intro_clip = make_intro_clip_wide(intro_dur, intro_text, accent_hex)
     outro_clip = make_intro_clip_wide(2.5, title[:60] + " — Devamı için abone ol!", accent_hex)
 
     content_clip = concatenate_videoclips(clips, method="chain")
-    final = concatenate_videoclips([intro_clip, content_clip, outro_clip], method="chain")
-    full_dur = intro_dur + total_dur + 2.5
+    final = concatenate_videoclips([content_clip, outro_clip], method="chain")
+    full_dur = total_dur + 2.5
 
     try:
         from music_manager import find_music_by_keywords, get_fallback_music

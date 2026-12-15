@@ -14,6 +14,7 @@ SAMPLE_CONTENTS = {
     "truva":     "sample_content/truva_savasi_tr.json",
     "iskender":  "sample_content/iskender_tr.json",
     "piramit":   "sample_content/piramitler_tr.json",
+    "antikythera": "sample_content/antikythera_tr.json",
 }
 
 
@@ -176,6 +177,13 @@ def _produce_tarih(chat_id: str, topic: str = None):
             Path("output/tarih").mkdir(parents=True, exist_ok=True)
             video_path = create_history_video(content, out, channel="tarih")
 
+            thumb_path = None
+            try:
+                from thumbnail_generator import generate_thumbnail
+                thumb_path = generate_thumbnail(content, video_path.replace(".mp4", "_thumb.jpg"))
+            except Exception as te:
+                send(f"⚠️ Küçük resim üretilemedi: {str(te)[:200]}", chat_id)
+
             send("📤 Tarih kanalına yükleniyor...", chat_id)
             meta = {}
             mp = video_path.replace(".mp4", ".json")
@@ -189,7 +197,8 @@ def _produce_tarih(chat_id: str, topic: str = None):
                 "hashtags":    meta.get("hashtags", []),
             }
             result = run_upload(cp, video_path, scheduled_time=None,
-                               channel_id=TARIH_CHANNEL_ID, channel="tarih")
+                               channel_id=TARIH_CHANNEL_ID, channel="tarih",
+                               thumbnail_path=thumb_path)
             _save_history("tarih", video_path, result, cp["title"])
             send(f"✅ <b>Tarih</b> yüklendi!\n🏛 {cp['title'][:80]}\n🔗 {result['url']}", chat_id)
 
@@ -398,7 +407,7 @@ def cmd_yardim(chat_id: str):
         "/uzuntarih — 10dk'lık uzun format (16:9) video üret + yükle (haftada 1-2 kez önerilir)\n"
         "/uzuntarih &lt;konu&gt; — Belirli konuda uzun format video\n"
         "/uzunornek &lt;isim&gt; — Elle yazılmış hazır senaryoyla AI'ya hiç dokunmadan uzun video üret + sadece Tarih kanalına yükle. "
-        "İsim: pompeii, istanbul, truva, iskender, piramit (boş bırakılırsa pompeii)\n"
+        "İsim: antikythera, pompeii, istanbul, truva, iskender, piramit (boş bırakılırsa pompeii)\n"
         "/durum — Kanal durumları\n"
         "/iptal — Çalışan işlemi durdur\n"
         "/yardim — Bu mesaj",
