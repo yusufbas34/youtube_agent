@@ -1,1 +1,26 @@
-{}
+{
+ "asama": "oneri",
+ "oneriler": [
+  {
+   "konu": "Nusret Mayın Gemisi ve 18 Mart 1915",
+   "neden": "Küçük bir mayın gemisinin gece gizlice döktüğü mayınlar, dünyanın en güçlü donanmalarından birinin Çanakkale Boğazı'nı geçme girişimini durdurmuş ve savaşın seyrini değiştirmiştir."
+  },
+  {
+   "konu": "Piri Reis Haritası'nın 1929'da Topkapı Sarayı'nda Yeniden Bulunuşu",
+   "neden": "1513'te çizilen ve Amerika kıyılarını gösteren en eski haritalardan birinin yüzyıllar sonra saray kütüphanesinde tesadüfen ortaya çıkması hem gizemli hem de şaşırtıcı bir hikâyedir."
+  },
+  {
+   "konu": "Sarıkamış Harekâtı (1914-1915)",
+   "neden": "Allahuekber Dağları'nda düşmandan çok kar ve dondurucu soğuk yüzünden kaybedilen on binlerce askerin trajedisi, Türk tarihinin en duygusal sayfalarından biridir."
+  },
+  {
+   "konu": "Hicaz Demiryolu: Çölde Bir Rüyanın Yükselişi ve Çöküşü",
+   "neden": "Halktan toplanan bağışlarla 1908'de Medine'ye ulaşan bu dev demiryolu, Birinci Dünya Savaşı'nda yapılan sabotajlarla kısa sürede çöle terk edilmiş, ardında hüzünlü bir hikâye bırakmıştır."
+  },
+  {
+   "konu": "Vecihi Hürkuş ve İlk Türk Uçağı Vecihi K-VI",
+   "neden": "Kendi tasarlayıp ürettiği uçakla 1925'te izinsiz uçtuğu için ödül yerine cezayla karşılaşan bir havacılık öncüsünün azmi, ilham verici ve dramatik bir dönüm noktasıdır."
+  }
+ ],
+ "slug": null
+}
