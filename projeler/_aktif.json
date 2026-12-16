@@ -1,5 +1,5 @@
 {
- "asama": "oneri",
+ "asama": "metin",
  "oneriler": [
   {
    "konu": "Nusret Mayın Gemisi ve 18 Mart 1915",
@@ -22,10 +22,6 @@
    "neden": "Kendi tasarlayıp ürettiği uçakla 1925'te izinsiz uçtuğu için ödül yerine cezayla karşılaşan bir havacılık öncüsünün azmi, ilham verici ve dramatik bir dönüm noktasıdır."
   }
  ],
- "slug": null,
- "bekleyen": {
-  "is": "hazirlik",
-  "arg": "Piri Reis Haritası'nın 1929'da Topkapı Sarayı'nda Yeniden Bulunuşu",
-  "chat": "1137512236"
- }
+ "slug": "piri-reis-haritasi-1929",
+ "bekleyen": null
 }
