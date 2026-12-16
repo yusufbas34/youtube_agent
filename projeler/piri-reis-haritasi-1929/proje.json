@@ -1,0 +1,915 @@
+{
+ "slug": "piri-reis-haritasi-1929",
+ "konu": "Piri Reis Haritası'nın 1929'da Topkapı Sarayı'nda Yeniden Bulunuşu",
+ "baslik": "PİRİ REİS HARİTASI",
+ "alt_baslik": "1929'daki Yeniden Bulunuş",
+ "sahneler": [
+  {
+   "id": "s01",
+   "duygu": "merak",
+   "metin": "[whispers] Ekim 1929. İstanbul, Topkapı Sarayı. Yabancı bir bilim insanının önüne büyük bir harita destesi bırakılıyor. Destenin içinde, 400 yılı aşkın süredir adı anılmayan bir parşömen duruyor. Üzerindeki notlardan biri, bugün kayıp olan bir Kristof Kolomb haritasından söz ediyor.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g02",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "destesi",
+     "gorsel": "g09",
+     "hareket": "sola"
+    },
+    {
+     "kelime": "parşömen",
+     "gorsel": "g01",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "duygu": "merak",
+   "metin": "[serious] Bu belgesel, o parşömenin nasıl yeniden bulunduğunu anlatıyor. Onu kim buldu, kim tanıdı ve dünya basını neden birdenbire bu haritadan söz etmeye başladı? Bu soruların cevabı için önce haritanın doğduğu yere, 16. yüzyılın başındaki Gelibolu'ya gitmemiz gerekiyor.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g16",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Gelibolu'ya",
+     "gorsel": "g03",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "duygu": "sakin",
+   "metin": "[slowly] Yıl 1513. Osmanlı denizcisi Piri Reis, Gelibolu'da ilk dünya haritasını tamamlıyor. Haritanın üzerindeki tarih Muharrem 919, yani Mart 1513. Bu, bir denizcinin bildiği dünyayı tek bir yüzeye sığdırma çabası. Aradan geçecek yüzyıllarda ise bu emek neredeyse tamamen unutulacak.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g04",
+     "hareket": "saga"
+    },
+    {
+     "kelime": "Gelibolu'da",
+     "oge": {
+      "bilesen": "harita",
+      "props": {
+       "noktalar": [
+        {
+         "ad": "Gelibolu",
+         "lon": 26.67,
+         "lat": 40.41
+        }
+       ],
+       "vurgu": "Türkiye",
+       "baslik": "Haritanın çizildiği yer"
+      }
+     }
+    },
+    {
+     "kelime": "Muharrem",
+     "oge": {
+      "bilesen": "tarih",
+      "props": {
+       "tarih": "Mart 1513",
+       "yer": "GELİBOLU"
+      }
+     }
+    },
+    {
+     "kelime": "Aradan",
+     "gorsel": "g06",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "duygu": "sakin",
+   "metin": "[serious] Harita, ceylan derisinden yapılmış bir parşömen üzerine çizildi. Bugün elimizde yalnızca batıdaki yaklaşık üçte birlik parçası var. Bu parça kabaca 90'a 63 santimetre boyutunda; kaynaklar ölçüleri birkaç santim farkla verir. Üzerinde Atlas Okyanusu, İber Yarımadası, Batı Afrika ve Güney Amerika kıyıları görülüyor.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g01",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Atlas",
+     "gorsel": "g16",
+     "hareket": "sola"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "duygu": "sakin",
+   "metin": "[serious] Piri Reis'in adı yalnızca bu haritayla anılmaz. Kitab-ı Bahriye adlı ünlü denizcilik kitabı da ona aittir. Bu kitabı aklınızda tutun, çünkü hikâyemiz için büyük önem taşıyor. Yaklaşık 400 yıl sonra, haritanın kimliğinin çözülmesinde kilit bir rol oynayacak.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g07",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Yaklaşık",
+     "gorsel": "g09",
+     "hareket": "saga"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "duygu": "sakin",
+   "metin": "[serious] 1517'de Piri Reis, Mısır seferine katıldı ve haritasını Yavuz Sultan Selim'e sundu. Bir denizcinin emeği böylece padişahın eline geçti. Ama Selim'in bu haritayı nasıl kullandığı, hatta kullanıp kullanmadığı bilinmiyor. Kaynaklar bu konuda sessiz.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g04",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Yavuz",
+     "gorsel": "g05",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "duygu": "yas",
+   "metin": "[slowly] Ve sonra harita kayıtlardan kayboldu. Yüzyıllar boyunca saray koleksiyonlarının arasında kaldı. Ne zaman, kimin eliyle, hangi rafa konduğunu bilmiyoruz. Saray, sırrını yüzyıllarca kendine sakladı. Bildiğimiz tek şey, çok uzun bir sessizliğin başladığı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g06",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Yüzyıllar",
+     "oge": {
+      "bilesen": "sayac",
+      "props": {
+       "deger": 400,
+       "sonEk": "+",
+       "ust": "1517 – 1929",
+       "alt": "yıl sessizlik"
+      }
+     }
+    },
+    {
+     "kelime": "Bildiğimiz",
+     "gorsel": "g02",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "duygu": "sakin",
+   "metin": "[serious] Şimdi 400 yılı aşkın bir zaman atlayalım. Osmanlı İmparatorluğu tarihe karıştı, yerine Cumhuriyet kuruldu. 1920'lerde Topkapı Sarayı, padişahların sarayı olmaktan çıkıp bir müzeye dönüştürülmeye başlandı. Yüzyılların biriktirdiği yazmalar ilk kez düzenli bir biçimde ele alınacaktı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g08",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Topkapı",
+     "gorsel": "g17",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "duygu": "sakin",
+   "metin": "[serious] Bu dönüşüm büyük bir işti. Saraydaki kütüphaneler birleştirildi, envanter çıkarıldı. Çalışmanın başında Millî Müzeler Müdürü Halil Edhem vardı. Bazı resmî kaynaklar haritanın 1924'te gün yüzüne çıktığını söyler; bu tarih büyük olasılıkla sürecin başladığı yılı işaret ediyor.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g06",
+     "hareket": "saga"
+    },
+    {
+     "kelime": "Halil",
+     "oge": {
+      "bilesen": "isim",
+      "props": {
+       "ust": "MİLLÎ MÜZELER MÜDÜRÜ",
+       "ad": "Halil Edhem (Eldem)",
+       "alt": "Topkapı'nın müzeleştirilmesi"
+      }
+     }
+    },
+    {
+     "kelime": "1924'te",
+     "gorsel": "g20",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "duygu": "merak",
+   "metin": "[serious] Sarayın kütüphanesinde çalışan isimlerden biri de Alman ilahiyatçı Gustav Adolf Deissmann'dı. Türkiye Maarif Vekâleti onu, saraydaki İslam dışı yazmaların kataloğunu hazırlamakla görevlendirmişti. Yani Deissmann'ın asıl işi haritalar değildi. Ama kütüphanede onu bekleyen başka bir sürpriz vardı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g02",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Deissmann'dı",
+     "oge": {
+      "bilesen": "isim",
+      "props": {
+       "ust": "ALMAN İLAHİYATÇI",
+       "ad": "Gustav Adolf Deissmann",
+       "alt": "1866 – 1937"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "duygu": "merak",
+   "metin": "[serious] Deissmann'ın kendi anlatımına göre, Halil Bey'in verdiği belgeleri incelerken bir şey dikkatini çekti. Sultan kütüphanesi, coğrafya eserleri bakımından son derece zengindi. Bunun üzerine haritaların ayrıca aranmasını istedi. Bu küçük istek, hikâyenin seyrini değiştirecekti.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g20",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "coğrafya",
+     "gorsel": "g09",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "duygu": "gerilim",
+   "metin": "[dramatically] Ve 9 Ekim 1929'da Halil Bey, Deissmann'a yeni bulduğu büyük bir harita destesini teslim etti. Deissmann'ın hatırladığına göre bu destenin içinde çok ilginç bir Türk haritası da vardı. Bu, Piri Reis'in 1513 tarihli dünya haritasıydı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g17",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Ekim",
+     "oge": {
+      "bilesen": "tarih",
+      "props": {
+       "tarih": "9 Ekim 1929",
+       "yer": "TOPKAPI SARAYI",
+       "flas": true
+      }
+     }
+    },
+    {
+     "kelime": "Türk",
+     "gorsel": "g01",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "duygu": "merak",
+   "metin": "[softly] Bir an o masayı düşünün. Saraya İslam dışı yazmaları kataloglamak için gelmiş bir ilahiyatçı, kendi alanının dışında kalan bir Osmanlı haritasının başında duruyor. Belki tam olarak neye baktığını henüz bilmiyor. Ama bunun sıradan bir belge olmadığını sezmiş.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g06",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Osmanlı",
+     "gorsel": "g16",
+     "hareket": "saga"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "duygu": "merak",
+   "metin": "[serious] Bu tarihle ilgili küçük bir not düşelim. Bazı Türk gazeteleri olayı 9 Kasım 1929'a yerleştirir. Ancak Deissmann'ın anıları ve akademik kaynaklar 9 Ekim'de birleşiyor. Kasım tarihi büyük olasılıkla bir aktarım hatası.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g21",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "akademik",
+     "gorsel": "g09",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "duygu": "merak",
+   "metin": "[serious] Peki haritayı gerçekte kim buldu? Türk kaynakları uzun süre Halil Edhem'i öne çıkardı. Yabancı kaynakların çoğu ise Deissmann'ı anlatır. Deissmann'ın kendi anlatımı iki görüşü buluşturuyor: desteyi Halil Edhem buldu, haritanın önemini ise Deissmann fark etti.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g17",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Deissmann'ın",
+     "gorsel": "g02",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "duygu": "sakin",
+   "metin": "[softly] Bilim insanı Celâl Şengör de bu tartışmaya kendi notunu düşer. Ona göre bulunuşun şerefi, Fatih'in coğrafya merakını fark edip bu yönde araştırma yaptıran kişiye aittir. Bu tarif, haritaların aranmasını isteyen Deissmann'ın anlattığı adımla örtüşüyor.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g06",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Deissmann'ın",
+     "gorsel": "g20",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "duygu": "merak",
+   "metin": "[serious] Ancak haritanın kime ait olduğunu kesin olarak söyleyebilecek bir uzman gerekiyordu. Deissmann haritayı, o sırada İstanbul'da bulunan Alman şarkiyatçı Paul Kahle'ye gösterdi. Bu, hikâyenin en isabetli adımlarından biri olacaktı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g08",
+     "hareket": "saga"
+    },
+    {
+     "kelime": "Kahle'ye",
+     "oge": {
+      "bilesen": "isim",
+      "props": {
+       "ust": "ALMAN ŞARKİYATÇI",
+       "ad": "Paul Kahle",
+       "alt": "Kitab-ı Bahriye uzmanı"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "duygu": "umut",
+   "metin": "[excited] Kahle, Piri Reis'in Kitab-ı Bahriye'sini Almancaya kazandırmış bir uzmandı. Yani Piri Reis'in dünyasını yakından tanıyordu. Haritanın Piri Reis'e ait olduğunu tespit eden de o oldu. Kahle, haritadaki Kolomb atfının ne kadar önemli olduğunu da fark etti.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g07",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "tespit",
+     "gorsel": "g01",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Kolomb",
+     "gorsel": "g11",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "duygu": "merak",
+   "metin": "[softly] Milliyet'te yayımlanan bir değerlendirmeye göre, Kahle'nin Kitab-ı Bahriye çalışması 3 ila 5 yıl gecikmiş olsaydı, bu haritadan belki hiç haberimiz olmayacaktı. Doğru bilgiye sahip kişi, tam doğru zamanda İstanbul'daydı. Tarih bazen böyle ince bir zamanlamaya bağlıdır.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g09",
+     "hareket": "sola"
+    },
+    {
+     "kelime": "Tarih",
+     "gorsel": "g02",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "duygu": "merak",
+   "metin": "[serious] Kaynaklar bu süreçte kimin kiminle çalıştığı konusunda farklı şeyler söyler. Türk Tarih Kurumu, Halil Edhem'in Kahle ile çalıştığını yazar. Başka anlatımlar Deissmann'ı öne çıkarır. Görünen o ki, üçü de bu sürecin bir parçasıydı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g17",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "üçü",
+     "gorsel": "g06",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "duygu": "gerilim",
+   "metin": "[dramatically] Kahle'nin dikkatini çeken, haritanın üzerindeki bir nottu. Piri Reis, Karayipler bölümünü bir Kristof Kolomb haritasından aldığını yazıyordu. Haritanın uluslararası ilgi görmesinin asıl nedeni de buydu. Çünkü o Kolomb haritası bugün kayıp.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g16",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Kolomb",
+     "gorsel": "g11",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "kayıp",
+     "gorsel": "g19",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "duygu": "gerilim",
+   "metin": "[serious] Bu not haritayı bir anda olağanüstü kıldı. Kolomb'un kendi çizimi elimizde değildi. Ama onun izleri, dolaylı yoldan da olsa, Topkapı'da duran bu Osmanlı parşömeninde yaşıyor olabilirdi. Haritanın değeri bir anda katlandı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g12",
+     "hareket": "saga"
+    },
+    {
+     "kelime": "Osmanlı",
+     "gorsel": "g01",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "duygu": "merak",
+   "metin": "[softly] Bu not, birçok yeni sorunun da başlangıcıydı. Piri Reis o Kolomb haritasına nasıl ulaşmıştı? Elimizdeki kaynaklar bu soruya kesin bir cevap vermiyor, biz de tahmin yürütmeyeceğiz. Ama sorunun kendisi, haritayı yeniden dünyanın gündemine taşımaya yetti.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g19",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "sorunun",
+     "gorsel": "g16",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "duygu": "umut",
+   "metin": "[serious] Kahle bulguyu 1931'de Leiden'de toplanan 18. Müsteşrikler Kongresi'nde bilim dünyasına duyurdu. Bildirisi İtalyanca ve İspanyolcaya çevrildi. Aynı yılın Aralık ayında Viyana Üniversitesi'nden Profesör Oberhummer da Viyana Akademisi'ne bu keşif hakkında bilgi verdi.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g10",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Leiden'de",
+     "oge": {
+      "bilesen": "harita",
+      "props": {
+       "noktalar": [
+        {
+         "ad": "İstanbul",
+         "lon": 28.98,
+         "lat": 41.01
+        },
+        {
+         "ad": "Leiden",
+         "lon": 4.49,
+         "lat": 52.16
+        }
+       ],
+       "rota": true,
+       "baslik": "Keşif bilim dünyasına ulaşıyor"
+      }
+     }
+    },
+    {
+     "kelime": "Viyana",
+     "gorsel": "g08",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "duygu": "gerilim",
+   "metin": "[serious] Basın da boş durmadı. Türk ve yabancı gazeteler haritayı 'Kristof Kolomb haritası' diye anmaya başladı. Türk Tarih Kurumu bu adlandırmayı ve hatalı yorumları düzeltmek için İngiliz dergisi The Illustrated London News'e fotoğraflı bir makale gönderdi. Kahle de Forschungen und Fortschritte dergisinde bir makale yayımladı.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g21",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Kolomb",
+     "gorsel": "g11",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Kahle",
+     "gorsel": "g09",
+     "hareket": "sola"
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "duygu": "umut",
+   "metin": "[serious] 1933'te Kahle, Geographical Review dergisinde 'A Lost Map of Columbus', yani 'Kolomb'un Kayıp Haritası' başlıklı makalesini yayımladı. Aynı yıl bu konuda Almanca bir kitap da çıkardı. Gelibolu'da çizilmiş bir harita, artık uluslararası bilim literatürünün konusuydu.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g19",
+     "hareket": "saga"
+    },
+    {
+     "kelime": "Gelibolu'da",
+     "gorsel": "g16",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "duygu": "umut",
+   "metin": "[serious] Ankara da haritayla yakından ilgilendi. Atatürk haritayı Ankara'ya getirtip bizzat inceledi ve Devlet Matbaası'nda tıpkıbasımının yapılmasını emretti. Harita üzerindeki metinlerin okunmasında Hasan Fehmi Turgal çalıştı. Harita bir kez daha yolculuğa çıkmıştı, bu kez İstanbul'dan Ankara'ya.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g13",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Atatürk",
+     "gorsel": "g14",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Matbaası'nda",
+     "gorsel": "g18",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "duygu": "sakin",
+   "metin": "[serious] 1935'te Türk Tarih Kurumu Başkanı Yusuf Akçura, haritayı tanıtan bir izahname yayımladı. Aynı yıla tarihlenen renkli tıpkıbasım bugün TBMM'nin açık erişim arşivinde bulunuyor. 400 yıl boyunca saklı kalan harita, artık herkesin inceleyebileceği bir belgeydi.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g01",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "izahname",
+     "gorsel": "g21",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "duygu": "sakin",
+   "metin": "[serious] Bu dönemle ilgili bir uyarı da yapalım. Bazı popüler anlatılar, Atatürk'ün haritaya ilgisini kayıp kıta efsaneleriyle ilişkilendirir. Bu iddiaların güvenilir bir dayanağı bulunmuyor. Kayıtlı olan, haritanın incelenmesi ve yayımlanması için gösterilen çabadır.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g13",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Kayıtlı",
+     "gorsel": "g18",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "duygu": "gerilim",
+   "metin": "[dramatically] Ancak haritanın hikâyesi 1966'da bambaşka bir yöne saptı. Charles Hapgood, Maps of the Ancient Sea Kings adlı kitabında haritanın güneyindeki kara parçasının buzsuz Antarktika olduğunu öne sürdü. Bu iddia kısa sürede popüler bir efsaneye dönüştü.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g16",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Antarktika",
+     "gorsel": "g15",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "duygu": "sakin",
+   "metin": "[serious] Akademik çevreler bu iddiayı reddetti. En yaygın açıklamaya göre Güney Amerika kıyısı, parşömene sığdırılmak için doğuya doğru kıvrılarak çizilmişti. Bu açıklamaya göre kıvrım, bir gizemden çok parşömenin sınırlarıyla ilgili bir çözümdü. Şunu da unutmamak gerekir: bu efsane 1929'daki bulunuşun değil, 1966'nın ürünüdür.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g01",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Güney",
+     "gorsel": "g16",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "duygu": "umut",
+   "metin": "[serious] Türkiye'nin önerisiyle UNESCO, haritanın 500. yılını 2013 anma programına aldı. 2013, Piri Reis Yılı olarak kutlandı. Harita bugün UNESCO Dünya Belleği listesinde yer alıyor. Yani 1929'da bir destenin içinden çıkan parşömen, artık insanlığın ortak belleğinin bir parçası.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g02",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Dünya",
+     "gorsel": "g01",
+     "hareket": "yakin"
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "duygu": "sakin",
+   "metin": "[softly] Harita bugün Topkapı Sarayı Müzesi Kütüphanesi'nde korunuyor. 2021'de sarayın üçüncü avlusundaki Üçüncü Ahmed Kütüphanesi'nde ziyaretçilere sergilendi. Bugün Topkapı'yı ziyaret edenler, bu hikâyenin geçtiği avlularda yürüyor. Yani haritanın yolculuğu, yeniden bulunduğu sarayda sürüyor.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g17",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "Üçüncü",
+     "gorsel": "g20",
+     "hareket": "uzak"
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "duygu": "umut",
+   "metin": "[slowly] 1513'te Gelibolu'da çizilen bir parşömen, 400 yılı aşkın süre sessiz kaldı. Onu yeniden konuşturan tek bir kahraman olmadı: Halil Edhem buldu, Deissmann fark etti, Kahle tanıdı. Belki de en büyük keşifler böyle yapılır, birlikte.",
+   "cekimler": [
+    {
+     "kelime": "",
+     "gorsel": "g04",
+     "hareket": "uzak"
+    },
+    {
+     "kelime": "Halil",
+     "gorsel": "g01",
+     "hareket": "yakin"
+    },
+    {
+     "kelime": "birlikte",
+     "oge": {
+      "bilesen": "kapanis",
+      "props": {
+       "baslik": "PİRİ REİS HARİTASI",
+       "alt": "Halil Edhem buldu · Deissmann fark etti · Kahle tanıdı"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "gorseller": [
+  {
+   "id": "g01",
+   "aciklama": "Piri Reis'in 1513 tarihli dünya haritası (Topkapı Sarayı Müzesi'ndeki parça)",
+   "arama": "Piri Reis map 1513",
+   "temsili": false
+  },
+  {
+   "id": "g02",
+   "aciklama": "Topkapı Sarayı'nın eski bir fotoğrafı",
+   "arama": "Topkapi Palace photograph",
+   "temsili": false
+  },
+  {
+   "id": "g03",
+   "aciklama": "Gelibolu'yu gösteren eski bir gravür",
+   "arama": "Gallipoli engraving",
+   "temsili": false
+  },
+  {
+   "id": "g04",
+   "aciklama": "Osmanlı kadırgasını gösteren gravür",
+   "arama": "Ottoman galley engraving",
+   "temsili": true
+  },
+  {
+   "id": "g05",
+   "aciklama": "Yavuz Sultan Selim'in tarihî portresi (gravür ya da minyatür)",
+   "arama": "Sultan Selim I portrait",
+   "temsili": false
+  },
+  {
+   "id": "g06",
+   "aciklama": "Osmanlı el yazması sayfası",
+   "arama": "Ottoman manuscript",
+   "temsili": true
+  },
+  {
+   "id": "g07",
+   "aciklama": "Piri Reis'in Kitab-ı Bahriye el yazmasından bir sayfa",
+   "arama": "Kitab-i Bahriye Piri Reis",
+   "temsili": false
+  },
+  {
+   "id": "g08",
+   "aciklama": "1920'lerden bir İstanbul fotoğrafı",
+   "arama": "Istanbul 1920s photograph",
+   "temsili": true
+  },
+  {
+   "id": "g09",
+   "aciklama": "16. yüzyıldan bir portolan deniz haritası",
+   "arama": "portolan chart",
+   "temsili": true
+  },
+  {
+   "id": "g10",
+   "aciklama": "Leiden kentinin 20. yüzyıl başına ait fotoğrafı",
+   "arama": "Leiden early 1900s",
+   "temsili": true
+  },
+  {
+   "id": "g11",
+   "aciklama": "Kristof Kolomb'un tarihî portresi",
+   "arama": "Christopher Columbus portrait",
+   "temsili": false
+  },
+  {
+   "id": "g12",
+   "aciklama": "Kolomb'un Amerika'ya varışını gösteren gravür",
+   "arama": "Columbus landing engraving",
+   "temsili": true
+  },
+  {
+   "id": "g13",
+   "aciklama": "1930'lardan bir Ankara fotoğrafı",
+   "arama": "Ankara 1930s photograph",
+   "temsili": true
+  },
+  {
+   "id": "g14",
+   "aciklama": "Mustafa Kemal Atatürk'ün dönem fotoğrafı",
+   "arama": "Mustafa Kemal Ataturk photograph",
+   "temsili": false
+  },
+  {
+   "id": "g15",
+   "aciklama": "Antarktika'yı gösteren 19. yüzyıl haritası",
+   "arama": "Antarctica map 19th century",
+   "temsili": true
+  },
+  {
+   "id": "g16",
+   "aciklama": "Piri Reis haritasında Güney Amerika ve Atlas Okyanusu'nu gösteren detay",
+   "arama": "Piri Reis map detail",
+   "temsili": false
+  },
+  {
+   "id": "g17",
+   "aciklama": "Topkapı Sarayı kapısının eski fotoğrafı",
+   "arama": "Topkapi gate photograph",
+   "temsili": false
+  },
+  {
+   "id": "g18",
+   "aciklama": "1930'lardan bir matbaa makinesi",
+   "arama": "printing press 1930s",
+   "temsili": true
+  },
+  {
+   "id": "g19",
+   "aciklama": "Karayipler'i gösteren 16. yüzyıl haritası",
+   "arama": "Caribbean map 16th century",
+   "temsili": true
+  },
+  {
+   "id": "g20",
+   "aciklama": "Topkapı Sarayı'ndaki Üçüncü Ahmed Kütüphanesi",
+   "arama": "Ahmed III library Topkapi",
+   "temsili": false
+  },
+  {
+   "id": "g21",
+   "aciklama": "1930'lardan bir resimli gazete sayfası",
+   "arama": "Illustrated London News 1932",
+   "temsili": true
+  }
+ ],
+ "shorts": {
+  "kanca": "400 yıl kayıp kalan harita",
+  "metin": "[excited] 1929'da Topkapı Sarayı'nda bir harita destesi açıldı ve içinden 400 yıllık bir sır çıktı. Bu, Piri Reis'in 1513'te Gelibolu'da ceylan derisi parşömene çizdiği dünya haritasıydı. Harita 1517'de Yavuz Sultan Selim'e sunulmuş, sonra kayıtlardan kaybolmuştu. 9 Ekim 1929'da Halil Edhem desteyi Alman ilahiyatçı Gustav Adolf Deissmann'a teslim etti. Deissmann haritanın önemini fark etti, şarkiyatçı Paul Kahle ise onun Piri Reis'e ait olduğunu tespit etti. Ama dünyayı asıl heyecanlandıran, haritanın üzerindeki bir nottu. Piri Reis, Karayipler bölümünü bugün kayıp olan bir Kristof Kolomb haritasından aldığını yazıyordu. Bu not, haritayı bir anda dünya basınının gündemine taşıdı. Gazeteler ona Kolomb haritası dedi, Atatürk ise tıpkıbasımının yapılmasını emretti. Peki haritayı gerçekte kim buldu, kim tanıdı? Tüm hikâye kanaldaki belgeselde.",
+  "cekimler": [
+   {
+    "kelime": "",
+    "gorsel": "g01",
+    "hareket": "yakin"
+   },
+   {
+    "kelime": "Ekim",
+    "oge": {
+     "bilesen": "tarih",
+     "props": {
+      "tarih": "9 Ekim 1929",
+      "yer": "TOPKAPI SARAYI",
+      "flas": true
+     }
+    }
+   },
+   {
+    "kelime": "Kolomb",
+    "gorsel": "g11",
+    "hareket": "yakin"
+   },
+   {
+    "kelime": "Atatürk",
+    "gorsel": "g14",
+    "hareket": "uzak"
+   }
+  ],
+  "son": "Tam belgesel kanalda"
+ },
+ "yayin": {
+  "title": "Piri Reis Haritası 1929'da Topkapı'da Nasıl Bulundu? | Kayıp Kolomb Haritasının İzi",
+  "description": "Piri Reis 1513'te Gelibolu'da ilk dünya haritasını çizdi ve 1517'de Yavuz Sultan Selim'e sundu. Ardından harita 400 yılı aşkın süre kayıtlardan kayboldu. 9 Ekim 1929'da Topkapı Sarayı müzeye dönüştürülürken Halil Edhem büyük bir harita destesini Alman ilahiyatçı Gustav Adolf Deissmann'a teslim etti. Haritanın önemini Deissmann fark etti, Piri Reis'e ait olduğunu ise şarkiyatçı Paul Kahle tespit etti.\n\nHaritayı dünyaya tanıtan, üzerindeki bir nottu: Piri Reis, Karayipler bölümünü bugün kayıp olan bir Kolomb haritasından aldığını yazıyordu. Bu belgeselde 1931 Leiden kongresini, basındaki 'Kolomb haritası' tartışmasını, Atatürk'ün emriyle yapılan tıpkıbasımı ve 1966'da doğan Antarktika efsanesini, kaynaklardaki çelişkilere de değinerek anlatıyoruz.\n\nKAYNAKLAR\n- Türk Tarih Kurumu, Pirî Reis Haritası Hakkında İzahnâme: https://ttk.gov.tr/piri-reis-haritasi-hakkinda-izahname/\n- Vikikaynak, Piri Reis' Map (TTK, Y. Akçura metni): https://en.wikisource.org/wiki/Piri_Reis'_Map\n- UNESCO Dünya Belleği, The Piri Reis World Map (1513): https://www.unesco.org/en/memory-world/piri-reis-world-map-1513\n- UNESCO aday dosyası: https://media.unesco.org/sites/default/files/webform/mow001/turkey_world_map_piri_reis_en.pdf\n- TBMM Açık Erişim, 1935 tıpkıbasımı: https://acikerisim.tbmm.gov.tr/items/8f8f8b83-4c6a-43a4-ac3e-e1ef0c03bf19\n- Milliyet, 500 yılın gizemi: https://milliyet.com.tr/500-yilin-gizemi---piri-reis-in-taninmasi-tesaduf-mu--gundem-1681389\n- Hürriyet Daily News, Piri Reis' world map on display at Topkapı Palace: https://www.hurriyetdailynews.com/piri-reis-world-map-on-display-at-topkapi-palace-169485\n- Hürriyet Daily News, Piri Reis and his maps rediscovered: https://www.hurriyetdailynews.com/piri-reis-and-his-maps-rediscovered-56979\n- Wikipedia, Piri Reis map: https://en.wikipedia.org/wiki/Piri_Reis_map\n- Wikipedia, Piri Reis: https://en.m.wikipedia.org/wiki/Piri_Reis\n- Vikipedi, Pîrî Reis Haritası: https://tr.wikipedia.org/wiki/P%C3%AEr%C3%AE_Reis_Haritas%C4%B1\n- İslam Düşünce Atlası, Pîrî Reis: https://islamdusunceatlasi.org/piri-reis/349\n- Saudi Aramco World, Piri Reis and the Columbus Map: https://archive.aramcoworld.com/issue/199203/piri.reis.and.the.columbus.map.htm\n- Ohio State University, 1513 Piri Reis: https://u.osu.edu/wagner.19/maps-to-know/1513-piri-reis/\n- Türkiye Turizm Ansiklopedisi: https://turkiyeturizmansiklopedisi.com/piri-reis-haritasi\n- Yetkin Report: https://yetkinreport.com/2020/09/18/piri-reis-kolomb-haritasini-nasil-aldi-deniz-devleti-osmanli/\n- Wikimedia Commons, Akçura 1935: https://commons.wikimedia.org/wiki/File:PiriReisMap_Akcura_1935.pdf\n- Wikipedia, Charles Hapgood: https://en.wikipedia.org/wiki/Charles_Hapgood",
+  "tags": [
+   "Piri Reis",
+   "Piri Reis haritası",
+   "Topkapı Sarayı",
+   "1929",
+   "Halil Edhem",
+   "Gustav Adolf Deissmann",
+   "Paul Kahle",
+   "Kristof Kolomb",
+   "Kolomb haritası",
+   "Kitab-ı Bahriye",
+   "Osmanlı tarihi",
+   "Osmanlı denizciliği",
+   "Gelibolu",
+   "Atatürk",
+   "Türk Tarih Kurumu",
+   "UNESCO Dünya Belleği",
+   "tarih belgeseli",
+   "Tarihten Notlar"
+  ],
+  "hashtags": [
+   "#PiriReis",
+   "#TopkapıSarayı",
+   "#OsmanlıTarihi",
+   "#TarihBelgeseli",
+   "#TarihtenNotlar"
+  ]
+ },
+ "kucuk_resim": {
+  "gorsel": "g01",
+  "ust": "1513 – 1929",
+  "baslik": "PİRİ REİS",
+  "vurgu": "400 YIL KAYIP",
+  "slogan": "Topkapı'da bir deste açıldı\nİçinden Kolomb'un izi çıktı"
+ }
+}
