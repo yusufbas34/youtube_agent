@@ -85,7 +85,12 @@ def _arka(chat_id, is_adi, f, *a):
         try:
             f(chat_id, *a)
         except Exception as e:
-            yaz(chat_id, f"❌ {is_adi} hatası: {e}")
+            try:
+                if _yukle().get("bekleyen"):
+                    _kaydet(bekleyen=None)
+            except Exception:
+                pass
+            yaz(chat_id, f"❌ {is_adi} hatası: {e}\nTekrar denemek için aynı komutu/numarayı yeniden gönderin.")
         finally:
             _kilit.release()
     threading.Thread(target=calis, daemon=True).start()
@@ -126,6 +131,7 @@ def _oneri_is(chat_id):
 
 
 def _hazirla_is(chat_id, konu):
+    _kaydet(bekleyen={"is": "hazirlik", "arg": konu, "chat": chat_id})
     yaz(chat_id, f"🔎 \"{konu}\" araştırılıyor ve metin yazılıyor (5-10 dk sürebilir)...")
     notlar = ai.arastir(konu)
     p = ai.metin_yaz(konu, notlar)
@@ -135,16 +141,18 @@ def _hazirla_is(chat_id, konu):
     p["slug"] = slug
     depo.yaz(f"projeler/{slug}/arastirma.md", notlar.encode(), f"belgesel {slug}: araştırma")
     _proje_kaydet(p, "metin")
-    _kaydet(asama="metin", slug=slug)
+    _kaydet(asama="metin", slug=slug, bekleyen=None)
     _metni_gonder(chat_id, p)
 
 
 def _duzelt_is(chat_id, talep):
+    _kaydet(bekleyen={"is": "duzeltme", "arg": talep, "chat": chat_id})
     yaz(chat_id, "✏️ Düzeltiliyor...")
     p = _proje()
     yeni = ai.duzelt(p, talep)
     yeni["slug"] = p["slug"]
     _proje_kaydet(yeni, "düzeltme")
+    _kaydet(bekleyen=None)
     _metni_gonder(chat_id, yeni)
 
 
@@ -187,6 +195,23 @@ def _uret_is(chat_id):
                  "Yaklaşık 1,5-2 saat sürer; ilerlemeyi buraya yazacağım, bitince linkleri göndereceğim.")
 
 
+def yarim_kalani_surdur():
+    """Sunucu (Railway) yeniden başlarsa yarıda kalan araştırma/düzeltmeyi baştan çalıştırır."""
+    try:
+        b = _yukle().get("bekleyen")
+    except Exception as e:
+        print(f"  ⚠ Belgesel durumu okunamadı: {e}")
+        return
+    if not b:
+        return
+    chat = b.get("chat")
+    yaz(chat, "🔄 Sunucu yeniden başladığı için yarıda kalan işlem baştan başlatılıyor...")
+    if b.get("is") == "hazirlik":
+        _arka(chat, "Hazırlık", _hazirla_is, b["arg"])
+    elif b.get("is") == "duzeltme":
+        _arka(chat, "Düzeltme", _duzelt_is, b["arg"])
+
+
 # ── telegram_bot.py'den çağrılanlar ──
 def komut(chat_id, komut_adi: str, args: str) -> bool:
     """Komutu işlediyse True döner."""
@@ -197,7 +222,9 @@ def komut(chat_id, komut_adi: str, args: str) -> bool:
             yaz(chat_id, "🛑 Belgesel akışı iptal edildi.")
         elif a.lower() == "durum":
             d = _yukle()
-            yaz(chat_id, f"Durum: {d.get('asama') or 'yok'} {d.get('slug') or ''}")
+            b = d.get("bekleyen")
+            ek = f"\nŞu an çalışan: {b['is']} ({b['arg'][:60]})" if b else ""
+            yaz(chat_id, f"Durum: {d.get('asama') or 'yok'} {d.get('slug') or ''}{ek}")
         elif a:
             _arka(chat_id, "Hazırlık", _hazirla_is, a)
         else:

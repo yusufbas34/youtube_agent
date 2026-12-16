@@ -572,6 +572,10 @@ def start_polling():
 def start_bot_thread():
     t = threading.Thread(target=start_polling, daemon=True, name="TelegramBot")
     t.start()
+    try:
+        _akis().yarim_kalani_surdur()
+    except Exception as e:
+        print(f"  ⚠ Belgesel sürdürme hatası: {e}")
     return t
 
 
