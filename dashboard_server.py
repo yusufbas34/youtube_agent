@@ -986,23 +986,28 @@ if __name__ == "__main__":
         print(f"  Ağ durumu okunamadı: {str(e)}")
 
     # Gece üretim zamanlayıcısı (04:00, 05:00, 06:00)
-    try:
-        from apscheduler.schedulers.background import BackgroundScheduler
-        import pytz
-        tz = pytz.timezone("Europe/Istanbul")
-        night_scheduler = BackgroundScheduler(timezone=tz)
-        # Tarih: 21:00->19:00, 22:00->15:00, 23:00->09:00 (ayni gece uret, sabah yayinla)
-        night_scheduler.add_job(lambda: run_nightly_production(21), "cron", hour=21, minute=0,  id="night_21")
-        night_scheduler.add_job(lambda: run_nightly_production(22), "cron", hour=22, minute=0,  id="night_22")
-        night_scheduler.add_job(lambda: run_nightly_production(23), "cron", hour=23, minute=0,  id="night_23")
-        # Haftada 2 kez (Pazartesi, Perşembe 20:00): 10dk'lık uzun format video.
-        # Günlük Shorts üretimine dokunmaz, ayrı ve daha az sıklıkta çalışır.
-        night_scheduler.add_job(run_weekly_long_production, "cron", day_of_week="mon,thu", hour=20, minute=0, id="weekly_long")
-        night_scheduler.start()
-        print("  🌙 Gece zamanlayıcısı: Tarih 21:00(19:00), 22:00(15:00), 23:00(09:00)")
-        print("  📅 Haftalık uzun format: Pazartesi, Perşembe 20:00")
-    except Exception as e:
-        print(f"  ⚠ Gece zamanlayıcısı kurulamadı: {e}")
+    # Şimdilik durduruldu: sadece Telegram'daki belgesel+shorts hattı çalışıyor.
+    # Tekrar açmak için Railway'de OTOMATIK_SHORTS=1 değişkeni eklenir.
+    if os.environ.get("OTOMATIK_SHORTS", "0") != "1":
+        print("  ⏸ Otomatik tarih shorts / haftalık uzun video üretimi durduruldu")
+    else:
+      try:
+          from apscheduler.schedulers.background import BackgroundScheduler
+          import pytz
+          tz = pytz.timezone("Europe/Istanbul")
+          night_scheduler = BackgroundScheduler(timezone=tz)
+          # Tarih: 21:00->19:00, 22:00->15:00, 23:00->09:00 (ayni gece uret, sabah yayinla)
+          night_scheduler.add_job(lambda: run_nightly_production(21), "cron", hour=21, minute=0,  id="night_21")
+          night_scheduler.add_job(lambda: run_nightly_production(22), "cron", hour=22, minute=0,  id="night_22")
+          night_scheduler.add_job(lambda: run_nightly_production(23), "cron", hour=23, minute=0,  id="night_23")
+          # Haftada 2 kez (Pazartesi, Perşembe 20:00): 10dk'lık uzun format video.
+          # Günlük Shorts üretimine dokunmaz, ayrı ve daha az sıklıkta çalışır.
+          night_scheduler.add_job(run_weekly_long_production, "cron", day_of_week="mon,thu", hour=20, minute=0, id="weekly_long")
+          night_scheduler.start()
+          print("  🌙 Gece zamanlayıcısı: Tarih 21:00(19:00), 22:00(15:00), 23:00(09:00)")
+          print("  📅 Haftalık uzun format: Pazartesi, Perşembe 20:00")
+      except Exception as e:
+          print(f"  ⚠ Gece zamanlayıcısı kurulamadı: {e}")
 
     # Telegram Bot — 5s gecikmeyle başlat
     import threading as _thr
