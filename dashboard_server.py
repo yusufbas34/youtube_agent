@@ -840,6 +840,10 @@ NIGHTLY_TOPICS = {
 
 
 def run_nightly_production(slot_hour=None):
+    from uretim_durumu import uretim_duraklatildi, MESAJ
+    if uretim_duraklatildi():
+        print(f"  ⏸ Gece üretimi atlandı. {MESAJ}")
+        return
     import threading as _thr
     now_hour = slot_hour if slot_hour is not None else datetime.now().hour
     slot = NIGHTLY_SLOTS.get(now_hour)
@@ -908,6 +912,10 @@ def run_nightly_production(slot_hour=None):
 def run_weekly_long_production():
     """Haftada 1-2 kez: 10 dakikalık uzun format (16:9) video üretir ve yükler.
     Günlük Shorts üretimine (run_nightly_production) dokunmaz, ayrı bir hat."""
+    from uretim_durumu import uretim_duraklatildi, MESAJ
+    if uretim_duraklatildi():
+        print(f"  ⏸ Haftalık uzun format atlandı. {MESAJ}")
+        return
     import threading as _thr
     send_telegram("Haftalık uzun format (10dk) üretim başladı")
 

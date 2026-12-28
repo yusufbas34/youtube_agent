@@ -44,6 +44,10 @@ def translate_content_to_english(turkish_content: dict, long: bool = False) -> d
     """Türkçe içeriği İngilizce'ye çevirir. Claude → Gemini → Groq.
     long=True: uzun format (10dk, 16-20 segment, 1300-1600 kelime) içerik —
     çıktı JSON'u kısa formatın çok üzerinde olduğu için token bütçesi artırılır."""
+    from uretim_durumu import uretim_duraklatildi, UretimDuraklatildi
+    if uretim_duraklatildi():
+        raise UretimDuraklatildi()
+
     prompt = _build_translate_prompt(turkish_content)
     max_tok = 8000 if long else 3000
 

@@ -156,6 +156,10 @@ def cmd_tarih(chat_id: str, topic: str = None):
 
 
 def _produce_tarih(chat_id: str, topic: str = None):
+    from uretim_durumu import uretim_duraklatildi, MESAJ
+    if uretim_duraklatildi():
+        send(MESAJ, chat_id)
+        return
     _running["tarih"] = True
     send(f"🎬 Tarih videosu üretimi başladı{(' — ' + topic) if topic else ''}...", chat_id)
 
@@ -254,6 +258,11 @@ def _produce_tarih_long(chat_id: str, topic: str = None, manual_content_path: st
     manual_content_path verilirse AI senaryo üretimi tamamen atlanır, o JSON dosyasındaki
     elle yazılmış içerik doğrudan render+yükleme adımlarına verilir (AI sağlayıcılarından
     bağımsız örnek/test videosu üretmek için)."""
+    if not manual_content_path:
+        from uretim_durumu import uretim_duraklatildi, MESAJ
+        if uretim_duraklatildi():
+            send(MESAJ + "\n\nAI kullanmayan /uzunornek komutu çalışmaya devam ediyor.", chat_id)
+            return
     if _running.get("tarih_long"):
         send("⚠️ Zaten bir uzun format üretim çalışıyor, bekleyin.", chat_id)
         return
@@ -374,7 +383,11 @@ def _save_history(channel: str, video_path: str, result: dict, title: str):
 
 
 def cmd_durum(chat_id: str):
+    from uretim_durumu import uretim_duraklatildi
     lines = ["📊 <b>Kanal Durumları</b>\n"]
+    if uretim_duraklatildi():
+        lines.append("⏸ <b>Üretim duraklatıldı</b> (token harcanmıyor)")
+        lines.append("Açmak: Railway → Variables → URETIM_DURAKLATILDI = 0\n")
     for ch, emoji in [("tarih","🏛")]:
         durum = "🔄 Çalışıyor" if _running.get(ch) else "✅ Boşta"
         lines.append(f"{emoji} <b>{ch.capitalize()}</b>: {durum}")
