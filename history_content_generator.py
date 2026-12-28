@@ -431,6 +431,10 @@ def _run_provider_cascade(prompt: str) -> dict:
     """Claude → Gemini → Groq sırayla dener. Boş yanıt veya JSON parse hatası
     da o sağlayıcının başarısız sayılmasına yol açar, bir sonrakine geçilir.
     Hepsi başarısız olursa anlaşılır bir Türkçe mesajla Exception fırlatır."""
+    from uretim_durumu import uretim_duraklatildi, UretimDuraklatildi
+    if uretim_duraklatildi():
+        raise UretimDuraklatildi()
+
     providers = [
         ("Claude", generate_with_claude),
         ("Gemini", generate_with_gemini),
